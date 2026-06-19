@@ -1,0 +1,24 @@
+body{
+    font-family: montserrat,Montserrat;
+    font-weight: 500;
+    }
+    .container{
+       width:1170px !important;
+    }
+.element-widget-container {
+padding: 10px 0 0;
+}
+.element-heading-title {
+color: #000;
+font-family: montserrat,Montserrat;
+font-size: 25px;
+font-weight: 700;
+text-transform: none;
+line-height: 1.6em;
+margin-bottom: 20px;
+}
+p{
+    font-size:14px;
+    text-align:justify;
+
+}

@@ -1,0 +1,28 @@
+<!-- <div class="main">
+  <div class="row">
+
+    <div class="col-md-2 col-xs-4 col-sm-4 c1 ">
+      Latest News
+
+    </div>
+    <div class="col-md-10 col-xs-8 col-sm-8 c2">
+
+      <marquee class="marq" [scrollAmount]="9" direction="left" loop="" onmouseover="this.stop();"
+        onmouseout="this.start();">
+        @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+        <a href="{{cl1.component_level1_link}}?5599">{{cl1.component_level1_title}}&nbsp; &nbsp;<b>|</b>&nbsp; &nbsp;</a>
+        }
+      </marquee>
+    </div>
+
+  </div>
+</div> -->
+
+
+<div class="stickyAnouncementBar d-none">
+  <marquee behavior="scroll" direction="left" scrollamount="10" onmouseover="this.stop();" onmouseout="this.start();">
+    @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+    <a href="{{cl1.component_level1_link}}">{{cl1.component_level1_title}}&nbsp; &nbsp;<b>|</b>&nbsp; &nbsp;</a>
+    }
+  </marquee>
+</div>

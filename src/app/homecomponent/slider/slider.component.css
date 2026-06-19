@@ -1,0 +1,85 @@
+.title {
+	color: #000;
+	font-family: montserrat, Montserrat;
+	font-size: 40px;
+	font-weight: 800;
+	text-transform: uppercase;
+	line-height: 1.6em;
+	text-align: center;
+	margin-top: 25px;
+	margin-bottom: 25px;
+}
+
+.carousel-item {
+	height: 100vh;
+	min-height: auto;
+	background: no-repeat center center scroll;
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	-o-background-size: cover;
+	background-size: cover;
+}
+
+.main-slider-three-placement {
+	height: auto !important;
+	min-height: auto !important;
+	max-height: auto !important;
+	aspect-ratio: inherit !important;
+}
+
+.carousel-caption {
+	bottom: 220px;
+}
+
+.carousel-caption h5 {
+	font-size: 45px;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	margin-top: 25px;
+	font-family: 'DM Sans';
+}
+
+.carousel-caption p {
+	width: 60%;
+	margin: auto;
+	font-size: 18px;
+	line-height: 1.9;
+	font-family: poppins;
+}
+
+.carousel-caption a {
+	text-transform: uppercase;
+	background: #cc1616;
+	padding: 10px 30px;
+	display: inline-block;
+	color: #fff;
+	margin-top: 15px;
+}
+
+.carousel-item {
+	height: auto !important;
+}
+
+@media (min-width:900px) {
+	.CarouselImg {
+		/* height: 700px; */
+		/* object-fit: cover; */
+		width: 100%;
+	}
+}
+
+/* prevent white screen when image is missing: show placeholder background */
+.CarouselImg {
+  /* min-height: 320px; */
+  background-color: #f6f6f6;
+  object-fit: cover;
+}
+
+.CarouselImg.img-placeholder {
+  opacity: 0.9;
+  filter: saturate(0.3) brightness(0.95);
+}
+
+/* section.main-slider-three.main-slider-three-placement img.CarouselImg {
+	height: auto !important;
+} */

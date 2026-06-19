@@ -1,0 +1,43 @@
+*{
+    box-sizing: border-box;
+    }
+    body{
+    font-family: Montserrat,Montserrat !important;
+    font-weight: 500;
+    background-color:#fff;
+    font-size: 14px;
+    color: #232323 !important;
+    line-height: 1.42857143;
+    }
+    .container{
+    max-width:1170px !important;
+    }
+    .element-section{
+       margin-top: 0;
+margin-bottom: 0;
+padding: 50px 0 10px;
+    }
+.heading-title {
+color: #000;
+font-family: montserrat,Montserrat;
+font-size: 25px;
+font-weight: 700;
+text-transform: none;
+line-height: 1.6em;
+}
+.top10 {
+margin-top: 10px;
+}
+.element-image{
+text-align: center;
+}
+.element-image img{
+vertical-align: middle;
+display: inline-block;
+height: auto;
+max-width: 100%;
+border: none;
+border-radius: 0;
+-webkit-box-shadow: none;
+box-shadow: none;
+}

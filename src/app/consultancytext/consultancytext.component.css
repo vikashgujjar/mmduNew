@@ -1,0 +1,200 @@
+/* ══ VARIANT A — headingwithicon (Adapted for Quote) ══ */
+.ct-hi-section {
+    padding: 0 0;
+}
+
+.hi-block {
+    display: flex;
+    align-items: stretch;
+    background: #f8f8f8;
+    border-left: 4px solid var(--solinom-base, #a10017);
+    position: relative;
+    overflow: hidden;
+    min-height: 64px;
+}
+
+/* diagonal stripe bg */
+.hi-block::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    bottom: 0;
+    width: 200px;
+    background: repeating-linear-gradient(-55deg,
+            rgba(161, 0, 23, .04) 0px, rgba(161, 0, 23, .04) 2px,
+            transparent 2px, transparent 14px);
+    pointer-events: none;
+}
+
+/* right cap */
+.hi-block::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--solinom-base, #a10017);
+}
+
+.hi-icon {
+    width: 64px;
+    background: var(--solinom-base, #a10017);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hi-icon i {
+    color: #fff;
+    font-size: 24px;
+}
+
+.hi-text {
+    flex: 1;
+    padding: 15px 24px;
+    display: flex;
+    align-items: center;
+}
+
+.ct-quote-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--solinom-text, #101D22);
+    margin: 0;
+    font-family: var(--solinom-heading-font, "Plus Jakarta Sans", 'Montserrat', sans-serif);
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/* ══ VARIANT B — overview ══ */
+.ov-section {
+    padding: 20px 0 36px;
+}
+
+.ov-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #efefef;
+    position: relative;
+}
+
+.ov-head::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 64px;
+    height: 2px;
+    background: var(--solinom-base, #a10017);
+}
+
+.ov-bar {
+    width: 4px;
+    background: var(--solinom-base, #a10017);
+    flex-shrink: 0;
+    align-self: stretch;
+    min-height: 32px;
+}
+
+.ov-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--solinom-text, #101D22);
+    letter-spacing: 0.01em;
+    margin: 0;
+    line-height: 1.2;
+    font-family: var(--solinom-heading-font, "Plus Jakarta Sans", 'Montserrat', sans-serif);
+}
+
+.ov-body-card {
+    background: #fafafa;
+    border: 1px solid #f0f0f0;
+    border-left: 3px solid var(--solinom-base, #a10017);
+    padding: 24px 28px;
+}
+
+.ov-body-card p {
+    font-size: 14.5px;
+    color: #5a5a5a;
+    line-height: 1.95;
+    font-weight: 500;
+    margin: 0;
+    text-align: justify;
+}
+
+/* Feature Lists */
+.ct-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ct-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.ct-list li i {
+    color: var(--solinom-base, #a10017);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.ct-list li span {
+    font-size: 14.5px;
+    color: #444;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Action Strip / Buttons */
+.ct-action-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.ov-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--solinom-base, #a10017);
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    padding: 12px 26px;
+    transition: background 0.3s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ov-btn:hover {
+    background: #700010;
+}
+
+.ov-btn-arr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, .2);
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.ov-btn:hover .ov-btn-arr {
+    transform: translateX(4px);
+}

@@ -1,0 +1,25 @@
+@if (this.eventPage != null && this.event_category_detail != null) {
+  <div class="container my-5">
+    <h2 class="mb-4 text-danger listing__heading">EVENTS</h2>
+    <div class="row gy-4">
+      @for (eventData of this.eventData; track eventData) {
+        <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+          <div class="event-card">
+            <a href="events/{{eventData.event_url}}"> <img loading="lazy" src="{{eventData.description}}"
+              alt="Workshop on High-Performance Computing">
+            </a>
+            <div class="event-card-body">
+              <a href="events/{{eventData.event_url}}">
+                <h5 class="event-card-title">{{eventData.event_title}}</h5>
+                <p class="event-card-date"><i class="fa-solid fa-calendar-days"></i>
+                {{eventData.event_start_date}}
+              </p>
+            </a>
+            <a href="events/{{eventData.event_url}}" class="btn-read-more">Read More</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+}

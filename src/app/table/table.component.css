@@ -1,0 +1,95 @@
+body {
+    font-family: montserrat, Montserrat;
+}
+
+section {
+    padding: 0px;
+}
+
+.heading-title {
+    color: #000;
+    font-family: montserrat, Montserrat;
+    font-size: 25px;
+    font-weight: 700;
+    text-transform: none;
+    line-height: 1.6em;
+}
+
+table th {
+    background: #d20021 !important;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tbody th,
+tbody td {
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+section.ResarchTableOuter {
+    background: #F0F0F0;
+}
+
+.ResarchTable {
+    background: #fff;
+    padding: 20px 20px 0;
+}
+
+.ResarchTable h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #232323;
+    font-family: montserrat, Montserrat;
+    margin-bottom: 20px;
+}
+
+tbody td p {
+    margin: 0 !important;
+}
+
+tbody td a {
+    color: #232323;
+}
+
+/* tbody td:nth-child(4) {
+    width: 180px !important;
+    max-width: 180px;
+} */
+.ResarchTableOuterTitle {
+    padding: 20px 20px;
+}
+
+.ResarchTableOuterTitle h2 {
+    color: #232323;
+    font-family: montserrat, Montserrat;
+    font-size: 25px;
+    font-weight: 700;
+    text-transform: capitalize;
+    margin: 0;
+}
+
+.ResarchTable {
+    overflow-x: scroll;
+}
+
+.ResarchTable::-webkit-scrollbar {
+    width: 0px;
+}
+
+.table-links a {
+    text-decoration: none;
+}
+
+@media (max-width: 576px) {
+    .container {
+        width: 100% !important;
+    }
+}

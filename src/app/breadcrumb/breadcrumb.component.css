@@ -1,0 +1,67 @@
+body {
+    font-family: 'Montserrat';
+    font-weight: 500;
+}
+
+section.dptbreadcrumb {
+    position: absolute;
+    margin-top: -95px;
+    background: #fff !important;
+    padding: 0px 5px;
+    right: 0;
+}
+
+.dptbreadcrumb {
+    background-color: #dedede;
+}
+
+.breadcrumb {
+    padding: 8px 0px;
+    list-style: none;
+}
+
+ol.breadcrumb {
+    margin: 0;
+    background-color: transparent;
+}
+
+.breadcrumb li {
+    display: inline-block;
+}
+
+ol.breadcrumb .breadcrumb-item a, ol.breadcrumb .breadcrumb-item span {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.breadcrumb-item h1 {
+    font-size: 12px;
+    padding: 3.2px 15px;
+    margin: 0px;
+    color: #232323;
+}
+
+ol.breadcrumb .breadcrumb-item a, ol.breadcrumb .breadcrumb-item span {
+    font-size: 12px;
+    box-shadow: none;
+    text-decoration: none;
+    color: #232323;
+}
+
+section.dptbreadcrumb {
+    position: absolute;
+    margin-top: -95px;
+    background: #fff !important;
+    padding: 0px 5px;
+    right: 0;
+}
+
+@media (max-width: 767px) {
+    @media (max-width: 767px) {
+        section.dptbreadcrumb {
+            position: relative;
+            margin-top: 0;
+            background: #f9f6ef !important;
+        }
+    }
+}

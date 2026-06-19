@@ -1,0 +1,58 @@
+@if (componentData.component_sub[0].component_level1) {
+<div
+  [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+  <section>
+    <div class="container my-5">
+      <p class="element-title">{{componentData.component_title}}</p>
+      <div class="row">
+        <div class="col-lg-6 border-right">
+          <p class="heading-title">{{componentData.component_sub[0].component_level1[0].component_level1_title}}
+          </p>
+          <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+              <div class="carousel-item" [ngClass]="(i === 0) ? 'active' : ''">
+                <img loading="lazy" src="{{cl1.component_level1_link}}" class="d-block w-100 rounded-3" alt="...">
+              </div>
+              }
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+              data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+              data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <p class="heading-title">{{componentData.component_sub[1].component_level1[0].component_level1_title}}
+          </p>
+          <div id="carouselExampleControls1" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              @for (cl1 of componentData.component_sub[1].component_level1; track cl1; let i = $index) {
+              <div class="carousel-item" [ngClass]="(i === 0) ? 'active' : ''">
+                <img loading="lazy" src="{{cl1.component_level1_link}}" class="d-block w-100  rounded-3" alt="...">
+              </div>
+              }
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls1"
+              data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls1"
+              data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+}

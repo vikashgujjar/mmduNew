@@ -1,0 +1,12 @@
+{
+    "/api": {
+      "target": "https://web.mm-edu.in",
+      "secure": false,
+      "changeOrigin": true,
+      "logLevel": "debug",
+      "pathRewrite": {
+        "^/api": ""
+      }
+    }
+  }
+  

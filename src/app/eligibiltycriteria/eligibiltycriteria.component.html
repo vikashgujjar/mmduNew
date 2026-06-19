@@ -1,0 +1,25 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="curriculum pt-0"  id="{{componentData.description2}}">
+    <div class="container">
+      <div class="row mt-4">
+        <div class="col-12">
+          <hr>
+          </div>
+          <div class="col-12 mt-4">
+            <div class="eligibilitycontent">
+              <h3 [innerHTML]="componentData.component_sub[0].component_level1[0].component_level1_title"></h3>
+              <p [innerHTML]="componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title">
+                <!-- <strong>Duration: 4 yrs.</strong>
+                <p>
+                  The Candidates should have passed Senior Secondary (10+2) or an equivalent Examination in five subjects taken together including compulsory subjects of Physics, Mathematics and one subject of chemistry/ Biotechnology/ Biology/ Computer Science & English with 60% marks in aggregate (40% marks in the case of SC/ ST Category).
+                </p>
+                <p>Or</p>
+                <p>
+                  Passed Diploma examination with at least 60% marks (40% in case of candidates belonging to reserved category), subject to vacancies in the First Year, in case the vacancies at lateral entry are exhausted
+                </p> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    }

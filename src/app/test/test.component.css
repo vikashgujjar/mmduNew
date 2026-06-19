@@ -1,0 +1,145 @@
+.bg-grey{
+	background-color:#D2D3D5;
+	transition: background .3s,border .3s,border-radius .3s,box-shadow .3s;
+    padding: 50px 0;
+	position: relative;
+}
+
+.column-gap-default{
+	display: flex;
+    margin-right: auto;
+    margin-left: auto;
+    position: relative;
+}
+
+.text-editor{
+	color: #1c1c27;
+    font-size: 29px;
+    font-weight: 600;
+    text-transform: uppercase;
+	font-family: montserrat,Montserrat;
+}
+.section-row{
+	background-color: #32323c;
+    transition: background .3s,border .3s,border-radius .3s,box-shadow .3s;
+	position: relative;
+	display: flex;
+	flex-flow:  row nowrap;
+	width: 100%;
+	padding: 40px 40px 40px 40px;
+
+}
+.container1{
+	display: flex;
+    margin-right: auto;
+    margin-left: auto;
+max-width:1170px;
+
+}
+.button-link {
+    font-size: 13px;
+    font-weight: 700;
+    fill: #000;
+    color: #000;
+    background-color: #ffffff !important;
+    padding: 0;
+	border-radius: 2px;
+	width: 100%;
+	display: inline-block;
+	line-height: 1;
+	margin-bottom: 20px;
+}
+.button-content-wrapper{
+	text-decoration: inherit;
+    display: flex;
+    -webkit-box-pack: center;
+    justify-content: center;
+	font-size: 13px;
+    font-weight: 700;
+    fill: #000;
+    color: #000;
+	line-height: 1;
+	text-align: center;
+
+}
+.button-text{
+    text-align: left;
+    padding: 10px;
+	-webkit-box-flex: 1;
+	flex-grow: 1;
+	-webkit-box-ordinal-group: 11;
+	order: 10;
+    display: inline-block;
+}
+
+.icon-right{
+    padding: 10px 12px;
+    background: red;
+    color: #fff;
+	margin-left: 5px;
+    -webkit-box-ordinal-group: 16;
+    -ms-flex-order: 15;
+    order: 15;
+}
+
+a{
+	text-decoration:none !important;
+}
+.courses img {
+    height: auto;
+    max-width: 100%;
+    border: none;
+    -webkit-border-radius: 0;
+    border-radius: 0;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+.courses img {
+    vertical-align: middle;
+    display: inline-block;
+}
+.widget-wrap {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.widget-wrap {
+    position: relative;
+    width: 100%;
+    flex-wrap: wrap;
+	flex-flow:  row;
+    align-content: flex-start;
+}
+
+.column-wrap {
+    width: 100%;
+    display: flex;
+	 flex-flow:  column nowrap;
+	padding: 10px;
+
+}
+@media only screen and (max-width: 600px) {
+  .widget-wrap{
+    width: 750%;
+	display: flex;
+	flex-flow:  column nowrap;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .courses img{
+   display:none;
+   
+  }
+  .text-editor{
+    font-size: 20px;
+    line-height: 1.3em;
+    margin-left:10px;
+    margin-right:10px
+  }
+}
+@media (max-width:767px) 
+{
+    .section-row{
+        flex-flow:  row wrap;
+    }
+}

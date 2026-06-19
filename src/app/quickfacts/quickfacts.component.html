@@ -1,0 +1,57 @@
+
+@if (componentData.component_sub[0].component_level1) {
+  <div class="container">
+    <div class="row">
+      <div class="col-md-2 col-sm-6 col-xs-6">
+        <p class="text-center dptfacts m-0">{{componentData.component_title}} </p>
+      </div>
+      <div class="reda.one">
+      </div>
+      @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+        <div class="col-md-2 col-sm-6 col-xs-6 no-padding text-center d-flex align-items-center justify-content-center">
+          <p class="text-center dptfactstxt p-text  m-0 w-100 facts_count">
+            <span class="dptfactsnum">{{cl1.component_level1_title}}</span>
+            <span [innerHTML] = "cl1.component_level2[0].component_level2_title"></span>
+          </p>
+          <!-- <br>Success <br> Stories -->
+        </div>
+      }
+      <!-- <div class="col-md-2 col-sm-6 col-xs-6 no-padding"  > -->
+      <!-- <div class="text-center dptfactstxt p-text" *ngFor="let cl2 of componentData.component_sub[0].component_level1[0].component_level2;">
+      <br>{{cl2.component_level2_title}}
+      </div> -->
+    <!-- </div>> -->
+    <!-- <br> enabled campus</p> -->
+  <!-- </div> -->
+  <!-- <div class="col-md-2 col-sm-6 col-xs-6 no-padding">
+  <p class="text-center dptfactstxt p-text">
+    <span class="dptfactsnum">50000+</span>
+    <br>Success <br> Stories</p>
+  </div>
+  <div class="col-md-2 col-sm-6 col-xs-6 no-padding">
+    <p class="text-center dptfactstxt p-text">
+      <span class="dptfactsnum">93%</span>
+      <br>Over All <br> Placement</p>
+    </div>
+    <div class="col-md-2 col-sm-6 col-xs-6 no-padding">
+      <p class="text-center dptfactstxt p-text">
+        <span class="dptfactsnum">534+</span>
+        <br>Prime <br> Recruiters</p>
+      </div>
+      <div class="col-md-2 col-sm-6 col-xs-6 no-padding">
+        <p class="text-center dptfactstxt p-text">
+          <span class="dptfactsnum">42 Lacs</span>
+          <br>Highest <br> Package Offered</p>
+        </div> -->
+      </div>
+    </div>
+  }
+
+
+
+  <!-- <div class="col-md-2 col-sm-6 col-xs-6 no-padding" *ngFor="let cl1 of componentData.component_sub[0].component_level1[0].component_level2; ">
+  <p class="text-center dptfactstxt p-text"><span class="dptfactsnum">  {{cl1.component_level1_title}}</span>
+
+  <br>{{cl1.component_level1_title}}  {{cl1.component_level2[0].component_level2_title}}
+  </p>
+</div> -->

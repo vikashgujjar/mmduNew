@@ -1,0 +1,242 @@
+<!-- Single Component Template with Updated Flow -->
+
+<!-- INSTITUTES VIEW -->
+@if (isInstitutesView) {
+<div class="institutes-section py-5">
+  @if (instituteData && instituteData.length > 0) {
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 col-12 mb-3">
+        <a href="https://www.mmumullana.org/facilities-for-e-content-development" target="_blank">
+          <div class="test">
+            <img loading="lazy" class="image" src="https://www.mmumullana.org/wp-content/uploads/2020/03/banner-min.jpg" />
+            <div class="detailOuter">
+              <div class="text">Facilities for e-content Development</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="row">
+      @for (institute of instituteData; track institute.institute_id) {
+      <div class="col-md-4 col-12 mb-3">
+        <div class="test" (click)="onInstituteClick(institute)">
+          <img loading="lazy" class="image" src="https://www.mmumullana.org/wp-content/uploads/2020/03/banner-min.jpg"
+            alt="{{institute.institute_name}}">
+          <div class="detailOuter">
+            <div class="text">{{institute.institute_name}}</div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+  } @else {
+  <div class="container py-5">
+    <div class="text-center">
+      @if (loading.institute) {
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading institutes...</span>
+      </div>
+      <p class="mt-2">Loading institutes...</p>
+      } @else {
+      <p class="text-muted">No institutes found.</p>
+      <button class="btn btn-primary" (click)="loadInstituteDetails()">
+        Retry Loading
+      </button>
+      }
+    </div>
+  </div>
+  }
+</div>
+}
+
+<!-- DEPARTMENTS VIEW -->
+@if (isDepartmentsView) {
+<div class="departments-section py-5">
+  <div class="container">
+    @if (departmentData && departmentData.length > 0) {
+    <div class="row">
+      @for (department of departmentData; track department.department_id) {
+      <div class="col-md-4 col-12 mb-3">
+        <div class="test" (click)="onDepartmentClick(department)">
+          <img loading="lazy" class="image" src="https://www.mmumullana.org/wp-content/uploads/2020/03/banner-min.jpg"
+            alt="{{department.department_name}}">
+          <div class="detailOuter">
+            <div class="text">{{department.department_name}}</div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+    @if (loading.department) {
+    <div class="text-center">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading departments...</span>
+      </div>
+    </div>
+    }
+
+    @if (!loading.department && (!departmentData || departmentData.length === 0)) {
+    <div class="text-center">
+      <div class="empty-state">
+        <h4>No Departments Found</h4>
+        <p class="text-muted">This institute doesn't have any departments available.</p>
+        <button class="btn btn-primary" (click)="goBackToInstitutes()">
+          Go Back to Institutes
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}
+
+<!-- CONTENT VIEW -->
+@if (isContentView) {
+<div class="content-view-container">
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Left Sidebar - Faculty Tabs -->
+      <div class="col-md-3 col-lg-2 faculty-sidebar">
+        <div class="sidebar-header">
+          <h4>{{currentDepartmentName || 'E-Content Description'}}</h4>
+          <button class="btn btn-outline-primary btn-sm back-btn" (click)="goBackToDepartments()">
+            ← Back to Departments
+          </button>
+        </div>
+
+        <div class="faculty-list">
+          @if (contentData && contentData.length > 0) {
+          @for (faculty of contentData; track faculty.faculty_name) {
+          <div class="faculty-tab" [class.active]="selectedFaculty?.faculty_name === faculty.faculty_name"
+            (click)="selectFaculty(faculty)">
+            <div class="faculty-name">{{faculty.faculty_name}}</div>
+            <div class="video-count">
+              {{faculty.video_content_url.length}}
+              {{faculty.video_content_url.length === 1 ? 'Video' : 'Videos'}}
+            </div>
+          </div>
+          }
+          } @else {
+          <div class="no-faculty">
+            <p class="text-muted">No faculty content available</p>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="col-md-9 col-lg-10 main-content">
+
+        @if (selectedFaculty) {
+        <!-- Faculty Header -->
+        <div class="content-header">
+          <div class="faculty-info">
+            <h2>{{selectedFaculty.faculty_name}}</h2>
+            <p class="text-muted">
+              {{selectedFaculty.video_content_url.length}} video content(s) available
+            </p>
+          </div>
+        </div>
+
+        <!-- Video Content Grid -->
+        <div class="video-content-section">
+          <div class="row">
+            @for (videoUrl of selectedFaculty.video_content_url; track $index) {
+            <div class="col-lg-6 col-xl-4 mb-4">
+              <div class="video-card">
+                <div class="video-thumbnail" (click)="playVideo(videoUrl, $index)">
+                  <img loading="lazy" class="image" src="https://www.mmumullana.org/wp-content/uploads/2020/03/banner-min.jpg" />
+                  <div class="play-overlay end-0 bottom-0 start-0 top-0 d-flex align-items-center justify-content-center">
+                    <div class="play-button">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="video-title-overlay">
+                    <h6>{{selectedFaculty.video_content_topic_name[$index] || 'Video Content'}}</h6>
+                  </div>
+                </div>
+
+                <div class="video-info">
+                  <h6 class="video-title">
+                    {{selectedFaculty.video_content_topic_name[$index] || 'Video Content'}}
+                  </h6>
+                  <p class="video-faculty">{{selectedFaculty.faculty_name}}</p>
+
+                  <div class="video-actions">
+                    <button class="btn btn-primary btn-sm" (click)="playVideo(videoUrl, $index)">
+                      ▶ Play Video
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" (click)="downloadVideo(videoUrl)">
+                      ⬇ Download
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+
+        } @else {
+        <!-- No Faculty Selected -->
+        <div class="no-selection">
+          <div class="text-center">
+            <div class="no-selection-icon">🎥</div>
+            <h3>Select Faculty</h3>
+            <p class="text-muted">Choose a faculty member from the left sidebar to view their video content.</p>
+          </div>
+        </div>
+        }
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  @if (currentVideo) {
+  <div class="video-modal" (click)="closeVideo()">
+    <div class="video-modal-content" (click)="$event.stopPropagation()">
+      <div class="video-modal-header">
+        <h5>{{currentVideoTitle}}</h5>
+        <button class="close-btn" (click)="closeVideo()">×</button>
+      </div>
+      <div class="video-container">
+        <video controls autoplay [src]="currentVideo" class="video-player">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+  }
+</div>
+}
+
+<!-- Loading State for Content -->
+@if (loading.content) {
+<div class="container">
+  <div class="text-center loading-content">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading content...</span>
+    </div>
+    <p class="mt-2">Loading faculty content...</p>
+  </div>
+</div>
+}
+
+<!-- Loading Overlay (if needed for global loading) -->
+@if (isAnyLoading) {
+<div class="loading-overlay">
+  <div class="loading-content">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,60 @@
+<div [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+    <section class="ChartSection">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="SectionDetails text-center">
+                        <h2 class="uppercase">
+                            PLACEMENT STATISTICS
+                        </h2>
+                        <div class="TitleDivider">
+                            <span class="hdgtag">
+                                PLACEMENT
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                    <div class="DreamPackage PieChartSection">
+                        <div class="PieChartTitle">
+                            <h2>Dream Packages (LPA)</h2>
+                        </div>
+                        <div id="divChart">
+                            <canvas id="DreamChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-5 pt-lg-0 pt-md-0 pt-5">
+                    <div class="DreamPackage PieChartSection">
+                        <div class="PieChartTitle">
+                            <h2>Department Wise Placements (%age)</h2>
+                        </div>
+                        <div id="divChart">
+                            <canvas id="DreamPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 mt-lg-5 mt-md-5 mt-5 pt-lg-5 pt-md-5 pt-5">
+                    <div class="DreamPackage PieChartSection">
+                        <div class="PieChartTitle">
+                            <h2>Students Placed</h2>
+                        </div>
+                        <div id="divChart">
+                            <canvas id="StudentPlaced"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 mt-lg-5 mt-md-5 mt-5 pt-lg-5 pt-md-5 pt-5">
+                    <div class="DreamPackage PieChartSection">
+                        <div class="PieChartTitle">
+                            <h2>No. of Companies Visited</h2>
+                        </div>
+                        <div id="divChart">
+                            <canvas id="CompaniesVisited"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,100 @@
+:root {
+  --solinom-font: "Plus Jakarta Sans", sans-serif;
+  --solinom-heading-font: "Plus Jakarta Sans", sans-serif;
+  --solinom-special-font: "DM Sans", sans-serif;
+  --solinom-text: #101D22;
+  --solinom-text-rgb: 16, 29, 34;
+  --solinom-text-dark: #15262C;
+  --solinom-text-dark-rgb: 21, 38, 44;
+  --solinom-text-gray: #7D8B90;
+  --solinom-text-gray-rgb: 125, 139, 144;
+  --solinom-base: #FF0000;
+  --solinom-base-rgb: 255, 0, 0;
+  --solinom-gray: #000929;
+  --solinom-gray-rgb: 28, 47, 54;
+  --solinom-gray2: #283E46;
+  --solinom-gray2-rgb: 40, 62, 70;
+  --solinom-white: #fff;
+  --solinom-white-rgb: 255, 255, 255;
+  --solinom-black: #000;
+  --solinom-black-rgb: 0, 0, 0;
+  --solinom-border-color: #fff5f5;
+  --solinom-border-color-rgb: 250, 246, 240;
+  --solinom-letter-space: 0.1em;
+  --solinom-letter-space-xl: 0.2em;
+}
+
+body {
+  font-family: var(--solinom-font, "Plus Jakarta Sans", sans-serif);
+  color: var(--solinom-text, #101D22);
+  font-size: 16px;
+  line-height: 2.125;
+  font-weight: 500;
+}
+
+a {
+  color: var(--solinom-base, #CBA36B);
+  transition: all 400ms ease;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--solinom-heading-font, "Plus Jakarta Sans", sans-serif);
+  color: var(--solinom-text, #101D22);
+}
+
+.page-wrapper {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 300px;
+  overflow: hidden;
+}
+
+.container {
+  padding-left: 15px;
+  padding-right: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Critical Header Styles */
+.main-header {
+  position: relative;
+  background-color: #fff;
+  z-index: 991;
+}
+
+.main-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.main-header__logo img {
+  height: 70px;
+  width: auto;
+}
+
+.main-menu .main-menu__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-menu .main-menu__list > li {
+  position: relative;
+  padding: 25px 0;
+  margin-left: 35px;
+}
+
+.main-menu .main-menu__list > li > a {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--solinom-text, #101D22);
+  text-transform: uppercase;
+  transition: 500ms;
+}

@@ -1,0 +1,173 @@
+*{
+    box-sizing: border-box;
+    }
+    body{
+    font-family: Montserrat,Montserrat !important;
+    font-weight: 500;
+    background-color:#fff;
+    font-size: 14px;
+    color: #232323 !important;
+    line-height: 1.42857143;
+    }
+    .container{
+    max-width:1170px !important;
+    }
+   .element-section{
+       background-color: #000b3e;
+       transition: background .3s,border .3s,border-radius .3s,box-shadow .3s;
+padding: 30px 10px;
+position: relative;
+   }
+   .heading-title {
+color: #fff;
+font-family: montserrat,Montserrat;
+font-size: 25px;
+font-weight: 700;
+text-transform: none;
+line-height: 1.7em;
+margin-bottom: 20px;
+}
+p{
+color: #fff;
+font-family: montserrat,Montserrat;
+font-size: 14px;
+line-height: 24px;
+}
+.uni-txt {
+list-style: none;
+padding-left: 15px;
+font-family: montserrat;
+font-size: 14px;
+line-height: 25px;
+font-weight: 500;
+color:#fff;
+}
+.uni-txt li {
+padding-bottom: 10px;
+}
+.uni-txt li::before {
+content: "\2022";
+color: #cf0011;
+font-weight: 700;
+display: inline-block;
+width: 1em;
+margin-left: -1em;
+font-size: 14px;
+}
+.element-image {
+text-align: center;
+vertical-align: middle;
+display: inline-block;
+height: auto;
+max-width: 100%;
+border: none;
+border-radius: 0;
+box-shadow: none;
+}
+.element-button {
+background-color: #e22328;
+display: inline-block;
+line-height: 1;
+font-size: 15px !important;
+padding: 12px 24px;
+border-radius: 3px;
+color: #fff;
+fill: #fff;
+width:auto;
+}
+.element-button-wrapper{
+text-align:center !important;
+}
+.element-button-wrapper a:hover{
+text-decoration:none;
+color:#fff;
+}
+
+/* =========================================
+   CONSULTING CONTENT & HEADINGS UI (DARK MODE)
+   ========================================= */
+.ConsultingContent {
+    position: relative;
+}
+
+.ConsultingContent .PageHeading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.heading-accent-bar {
+    flex-shrink: 0;
+    width: 4px;
+    min-height: 38px;
+    align-self: stretch;
+    background: linear-gradient(180deg, #FF0000 0%, #c9a84c 100%);
+    border-radius: 4px;
+    margin-top: 3px;
+}
+
+.PageHeading h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.35em;
+    letter-spacing: -0.3px;
+    text-transform: none;
+    margin: 0;
+}
+
+.PageBodyContent p, .PageBodyContent ul, .PageBodyContent strong {
+    font-family: 'DM Sans', 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #ffffff;
+    margin: 0 0 16px;
+    letter-spacing: 0.01em;
+}
+
+.content-bottom-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #FF0000, #c9a84c);
+    border-radius: 2px;
+    margin-top: 28px;
+}
+
+/* =========================================
+   JOURNALS CAROUSEL CARD STYLES
+   ========================================= */
+.JournalsCarousel {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.2);
+    background: #111;
+    transition: box-shadow 0.3s ease;
+    border-left: 4px solid #FF0000;
+}
+
+.JournalsCarousel:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.JournalsCarousel img {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+@media (max-width: 991px) {
+    .JournalsCarousel img {
+        height: 300px;
+    }
+}
+
+@media (max-width: 767px) {
+    .JournalsCarousel img {
+        height: 240px;
+    }
+}

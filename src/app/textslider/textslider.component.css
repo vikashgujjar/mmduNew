@@ -1,0 +1,48 @@
+body{
+    font-family: montserrat,Montserrat;
+    font-weight: 500;
+    font-size: 14px;
+    }
+    .container{
+       width:1170px !important;
+    }
+    
+section.ResearchBanner {
+background-image: url(https://www.mmumullana.org/wp-content/uploads/2019/06/banner.jpg);
+background-position: bottom center;
+background-size: cover;
+}
+
+.ResearchOverlay {
+padding: 200px 0 140px;
+background-color: rgba(0, 0, 0, .35);
+opacity: 1;
+transition: background .3s, border-radius .3s, opacity .3s;
+}
+
+.PageHeadgin h2 {
+color: #fff;
+font-family: montserrat, Montserrat;
+font-size: 40px;
+font-weight: 500;
+position: relative;
+padding-bottom: 20px;
+margin: 0;
+}
+
+.PageHeadgin h2:after {
+position: absolute;
+content: "";
+background-color: #fff;
+height: 3px;
+width: 70px;
+left: 0;
+right: 0;
+margin: auto;
+bottom: 0;
+}
+@media (max-width: 576px) {  
+    .container {
+        width: 100% !important;
+    }
+  }

@@ -1,0 +1,18 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="dptdetails">
+    <div class="container">
+      <div class="owl-carousel owl-theme">
+        @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+          <div class="item">
+            <a class="nav-link active" href="#">{{cl1.component_level1_title}}</a>
+          </div>
+        }
+      </div>
+      <!-- <ul class="nav dptdetailsul">
+      <li class="nav-item" *ngFor="let cl1 of componentData.component_sub[0].component_level1; ">
+        <a class="nav-link active" href="#">{{cl1.component_level1_title}}</a>
+      </li>
+    </ul> -->
+  </div>
+</section>
+}

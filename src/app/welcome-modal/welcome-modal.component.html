@@ -1,0 +1,12 @@
+@if(isModal == true && componentData.description1 == 1){
+<div class="WelcomeModal">
+     <div class="container position-relative">
+          <button (click)="closeModal()">
+               <i class="fa-solid fa-x"></i>
+          </button>
+          <a href="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_link}}" target="_blank">
+          <img loading="lazy" src="{{componentData.component_sub[0].component_level1[0].component_level1_link}}?5588" alt="">
+          </a>
+     </div>
+</div>
+}

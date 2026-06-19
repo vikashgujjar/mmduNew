@@ -1,0 +1,179 @@
+.faculty-section {
+  padding: 100px 0;
+  background-color: #ffffff;
+  position: relative;
+}
+
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 30px;
+}
+
+.faculty-card {
+  background: #ffffff;
+  padding: 0;
+  position: relative;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid #f0f0f0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Elite "Slide-Under" Accent Bar */
+.faculty-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: #e31e24;
+  transition: width 0.4s ease;
+  z-index: 0;
+}
+
+.faculty-card:hover {
+  transform: scale(1.02);
+  border-color: #e31e24;
+  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.05);
+}
+
+.faculty-card:hover::before {
+  width: 6px;
+}
+
+/* Image Wrapper with Sheen Effect */
+.img-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.faculty-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+/* The "Sheen" Glint Animation */
+.img-wrapper::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  transform: rotate(30deg);
+  transition: all 0.6s ease;
+  z-index: 2;
+}
+
+.faculty-card:hover .img-wrapper::after {
+  left: 150%;
+}
+
+.faculty-card:hover .faculty-img {
+  transform: scale(1.1);
+}
+
+/* Detailed Information Area */
+.info-area {
+  padding: 20px;
+  background: #fff;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.faculty-name {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+.faculty-designation {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e31e24;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.faculty-designation::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: #e31e24;
+}
+
+/* Grid-style Metadata */
+.faculty-data {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #f5f5f5;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.data-item {
+  font-size: 0.75rem;
+  color: #666;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.data-item i {
+  color: #e31e24;
+  font-size: 0.9rem;
+}
+
+.citation-pill {
+  margin-top: 15px;
+  background: #1a1a1a;
+  color: #fff;
+  padding: 8px 15px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  align-self: flex-start;
+  transition: all 0.3s ease;
+}
+
+.faculty-card:hover .citation-pill {
+  background: #e31e24;
+  transform: translateX(5px);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .faculty-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-area {
+    padding: 20px;
+  }
+}

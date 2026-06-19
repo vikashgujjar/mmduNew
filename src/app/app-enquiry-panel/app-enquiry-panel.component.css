@@ -1,0 +1,83 @@
+#enquiry-box {
+    min-height: 420px;
+}
+
+#enquiry-tab {
+    background: #bf1e2e;
+    color: #fff;
+    font-weight: 700;
+    padding: 12px 2px;
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    border-radius: 0 8px 8px 0;
+    border: solid 2px #ffffff;
+}
+
+#enquiry-panel.enquiry-open {
+    right: 0;
+}
+
+#enquiry-panel {
+    position: fixed;
+    top: 140px;
+    right: -420px;
+    display: flex;
+    align-items: flex-start;
+    z-index: 9999;
+    transition: right .4s ease;
+}
+
+#enquiry-box {
+    width: 420px;
+    background: #fff;
+    box-shadow: -5px 0 20px #00000026;
+    padding: 20px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+}
+
+@media (max-width: 767px) {
+    #enquiry-box {
+        width: 340px;
+        padding: 15px;
+    }
+
+    #enquiry-panel {
+        top: 120px;
+        right: -340px;
+    }
+}
+
+
+.text-center.center-link.al-Login {
+    background: #bf1e2e;
+    color: #fff !important;
+    font-weight: 700;
+    padding: 8px 8px;
+    cursor: pointer;
+    border: solid 2px #ffffff;
+    touch-action: manipulation;
+}
+
+.text-center.center-link.al-Login a {
+    color: #fff !important;
+}
+
+.text-center.center-link a {
+    font-size: 13px;
+    opacity: .7;
+    font-weight: 600;
+}
+
+.text-center.center-link:hover a {
+    opacity: 1;
+}
+
+@media (min-width: 1099px) {
+    .center-link {
+        text-align: center;
+        display: block;
+        position: relative;
+    }
+}

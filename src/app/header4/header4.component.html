@@ -1,0 +1,159 @@
+<ng-container *ngIf="componentData.description1 == 'S2' else interNavNewBloc">
+    <nav class="navbar InternationHeaderNav navbar-expand-lg container bg-red p-2 on_mobile " id="myHeader">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav m-auto">
+                <li class="nav-item dropdown" *ngFor="let CL1 of componentData.component_sub[0].component_level1;">
+                    <a class="nav-link right-border header-nav-link" id="navbarDropdown" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                        [innerHTML]="CL1.component_level1_title">
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-4  border-right">
+                                    <ul class="nav flex-column">
+                                        <li class="nav-item" *ngFor="let CL2 of CL1.component_level2;let i=index;">
+                                            <ng-container
+                                                *ngIf="CL2.component_level2_link.split(':')[0]===('https') else internalBlock">
+                                                <a class="nav-link active item-red L2"
+                                                    id="L2_{{CL2.component_level2_id}}"
+                                                    href="{{CL2.component_level2_link}}"
+                                                    [innerHTML]="CL2.component_level2_title"></a>
+                                            </ng-container>
+                                            <ng-template #internalBlock1>
+                                                <ng-container
+                                                    *ngIf="CL2.component_level2_link.split(':')[0]===('http') else internalBlock">
+                                                    <a class="nav-link active item-red L2"
+                                                        id="L2_{{CL2.component_level2_id}}"
+                                                        href="{{CL2.component_level2_link}}"
+                                                        [innerHTML]="CL2.component_level2_title"></a>
+                                                </ng-container>
+                                            </ng-template>
+                                            <ng-template #internalBlock>
+                                                <a class="nav-link active item-red L2"
+                                                    routerLink="{{CL2.component_level2_link}}"
+                                                    id="L2_{{CL2.component_level2_id}}" routerLinkActive="active-link"
+                                                    [innerHTML]="CL2.component_level2_title"></a>
+                                            </ng-template>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- /.col-md-4  -->
+                                <div class="col-md-4 border-right scroll">
+                                    <ul class="nav flex-column L3" id="L3_{{CL2.component_level2_id}}"
+                                        *ngFor="let CL2 of CL1.component_level2;">
+                                        <li class="nav-item " *ngFor="let CL3 of CL2.component_level3;">
+                                            <a class="nav-link active sub_heading" href="{{CL3.component_level3_link}}">
+                                                <h3 class="font-heading">{{CL3.component_level3_title}}</h3>
+                                            </a>
+                                            <ul style="list-style:none; margin-left:-40px;">
+                                                <li *ngFor="let CL4 of CL3.component_level4;"><a class="dropdown-item"
+                                                        href="{{CL4.component_level4_link}}">{{CL4.component_level4_title}}</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <!-- /.col-md-4  -->
+                                <div class="col-md-4">
+                                    <a href="https://www.mmumullana.org">
+                                        <img src="{{CL1.component_level1_link}}" alt="navbar-image" style="height:100%"
+                                            class="img-fluid"  loading="lazy">
+                                    </a>
+                                    <p class="text-white">Short image call to action</p>
+
+                                </div>
+                                <!-- /.col-md-4  -->
+                            </div>
+                        </div>
+                        <!--  /.container  -->
+
+
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</ng-container>
+
+<ng-template #interNavNewBloc>
+    <nav class="navbar navbar-expand-lg container bg-red p-2 on_mobile " id="myHeader">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav m-auto">
+                <li class="nav-item dropdown" *ngFor="let CL1 of componentData.component_sub[0].component_level1;">
+                    <a class="nav-link right-border header-nav-link" id="navbarDropdown" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                        [innerHTML]="CL1.component_level1_title">
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-4  border-right">
+                                    <ul class="nav flex-column">
+                                        <li class="nav-item" *ngFor="let CL2 of CL1.component_level2;let i=index;">
+                                            <ng-container
+                                                *ngIf="CL2.component_level2_link.split(':')[0]===('https') else internalBlock">
+                                                <a class="nav-link active item-red L2"
+                                                    id="L2_{{CL2.component_level2_id}}"
+                                                    href="{{CL2.component_level2_link}}"
+                                                    [innerHTML]="CL2.component_level2_title"></a>
+                                            </ng-container>
+                                            <ng-template #internalBlock1>
+                                                <ng-container
+                                                    *ngIf="CL2.component_level2_link.split(':')[0]===('http') else internalBlock">
+                                                    <a class="nav-link active item-red L2"
+                                                        id="L2_{{CL2.component_level2_id}}"
+                                                        href="{{CL2.component_level2_link}}"
+                                                        [innerHTML]="CL2.component_level2_title"></a>
+                                                </ng-container>
+                                            </ng-template>
+                                            <ng-template #internalBlock>
+                                                <a class="nav-link active item-red L2"
+                                                    routerLink="{{CL2.component_level2_link}}"
+                                                    id="L2_{{CL2.component_level2_id}}" routerLinkActive="active-link"
+                                                    [innerHTML]="CL2.component_level2_title"></a>
+                                            </ng-template>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- /.col-md-4  -->
+                                <div class="col-md-4 border-right scroll">
+                                    <ul class="nav flex-column L3" id="L3_{{CL2.component_level2_id}}"
+                                        *ngFor="let CL2 of CL1.component_level2;">
+                                        <li class="nav-item " *ngFor="let CL3 of CL2.component_level3;">
+                                            <a class="nav-link active sub_heading" href="{{CL3.component_level3_link}}">
+                                                <h3 class="font-heading">{{CL3.component_level3_title}}</h3>
+                                            </a>
+                                            <ul style="list-style:none; margin-left:-40px;">
+                                                <li *ngFor="let CL4 of CL3.component_level4;"><a class="dropdown-item"
+                                                        href="{{CL4.component_level4_link}}">{{CL4.component_level4_title}}</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <!-- /.col-md-4  -->
+                                <div class="col-md-4">
+                                    <a href="https://www.mmumullana.org">
+                                        <img src="{{CL1.component_level1_link}}" alt="navbar-image" style="height:100%"
+                                            class="img-fluid"  loading="lazy">
+                                    </a>
+                                    <p class="text-white">Short image call to action</p>
+
+                                </div>
+                                <!-- /.col-md-4  -->
+                            </div>
+                        </div>
+                        <!--  /.container  -->
+
+
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+
+    </nav>
+</ng-template>

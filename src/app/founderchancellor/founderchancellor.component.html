@@ -1,0 +1,61 @@
+<section class="element-section pb-5">
+  <div class="container">
+    <div class="row flex-lg-row flex-md-row flex-sm-column-reverse flex-column-reverse">
+      @for (CL1 of componentData.component_sub[0].component_level1; track CL1; let i = $index) {
+        <div class="col-lg-7 col-md-6 col-sm-12 col-12"
+          >
+          <span>
+            <p class="heading-title mt-lg-0 mt-md-0 mt-sm-4 mt-4">{{CL1.component_level1_title}}</p>
+          </span>
+          @for (CL2 of CL1.component_level2; track CL2; let i = $index) {
+            <div>
+              <p class="top10 mb-0 text-justify" innerHTML="{{CL2.component_level2_title}}"></p>
+            </div>
+          }
+          <!-- <p class="top10 mb-0 text-justify">Academic excellence beyond boundaries, that’s what makes MM(DU) the
+          educational
+        institution for the World.</p>
+        <p class="top10 mb-0 text-justify">In fact, MM(DU) is more than just being a University, it’s the
+          engaging,
+          intellectually
+          vibrant place where growth-minded people share the platform as well as the passion to enrich human
+        lives with their knowledge and benefit from a unique, progressive and world-class education.</p>
+        <p class="top10 mb-0 text-justify">As India’s fastest growing education institution, MM(DU) is the only
+          campus in North
+          India that focuses on ‘real-world experiential knowledge’, on the strong footing of distinct
+        academicians, course planning, student development programs, and global reputation.</p> -->
+      </div>
+    }
+    @for (CL1 of componentData.component_sub[0].component_level1; track CL1; let i = $index) {
+      <div class="col-lg-5 col-md-6 col-sm-12 col-12"
+        >
+        <div class="element-image">
+          <span>
+            <img width="100%" src="{{CL1.component_level1_link}}" class="attachment-large img-fluid" alt=""
+              loading="eager" data-lazy-loaded="1">
+              @for (CL2 of CL1.component_level2; track CL2; let i = $index) {
+                <div>
+                  @if (CL2.component_level2_link) {
+                    <a target="_blank" class="btn btn-primary w-100 mt-3"
+                    href="{{CL2.component_level2_link}}?55">See Profile</a>
+                  }
+                </div>
+              }
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+    <!-- <p class="top10  text-justify">We, at MM(DU), strive to shape the destiny of India’s youth so that they emerge
+    as truly
+    confident, knowledgeable and wise people with a conscience that reminds them of their responsibility as
+  well.</p>
+  <p class=" text-justify">Spearheading education revolution through MM(DU) has been an evolving journey for me in
+    last 25 years in
+    which I witnessed students from small town scripting big success stories. Their commitment to career and
+    society and the balance they maintained between the both is how MM(DU) enriched them. The name and fame they
+    brought for the University is how they reciprocated. And in this process of give and take, I feel honoured
+    to be a part of trailblazer MM(DU) which revolutionized the education momentum in North India. This is
+  indeed, the biggest satisfaction and achievement of my life.</p> -->
+</div>
+</section>

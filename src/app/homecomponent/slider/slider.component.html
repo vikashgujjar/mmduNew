@@ -1,0 +1,39 @@
+<section class="main-slider-three" [ngClass]="{'main-slider-three-placement': pageUrl.includes('placement')}"
+  [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+  <!-- Static Fallback: Show first image immediately for LCP -->
+  @if (componentData?.component_sub?.[0]?.component_level1 && !isSlickLoaded) {
+  <div class="main-slider-three__item static-lcp-item">
+    <div class="container-fluide">
+      <div class="row">
+        <div class="col-xl-12">
+          <img [ngSrc]="componentData.component_sub[0].component_level1[0].component_level1_link" priority width="1920"
+            height="625" sizes="100vw" class="d-block w-100 CarouselImg"
+            [alt]="componentData.component_sub[0].component_level1[0].component_level1_title || 'MMDU Banner'"
+            style="width: 100%; height: auto;" (error)="onImgError($event)" />
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (componentData?.component_sub?.[0]?.component_level1 && isSlickLoaded) {
+  <ngx-slick-carousel class="main-slider-three__carousel solinom-slick__carousel" #slickModal="slick-carousel"
+    [config]="slideConfig">
+    @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+    <div ngxSlickItem class="main-slider-three__item">
+      <div class="container-fluide">
+        <div class="row">
+          <div class="col-xl-12">
+            @if(cl1?.component_level1_link) {
+            <img [ngSrc]="cl1.component_level1_link" [priority]="i === 0" width="1920" height="625" sizes="100vw"
+              class="d-block w-100 CarouselImg" [alt]="cl1?.component_level1_title || 'MMDU Banner'"
+              style="width: 100%; height: auto;" (error)="onImgError($event)" />
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </ngx-slick-carousel>
+  }
+</section>

@@ -1,0 +1,294 @@
+<!-- <div class="bg-grey">
+  <div class="column-gap-default container1">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="text-editor" innerHTML="{{componentData.component_title}}"></div>
+      </div>
+    </div>
+  </div>
+  <div class="container1 mt-4 ">
+    <div class="section-row">
+      <div class="widget-wrap">
+        <div class="column-wrap">
+          @for (CL1 of componentData.component_sub[0].component_level1[0].component_level2; track CL1) {
+          <a href="{{CL1.component_level2_link}}" class="button-link" role="link">
+            <span class="button-content-wrapper">
+              <span class="icon-right">
+                <i aria-hidden="true" class="fa fa-chevron-right">
+                </i></span>
+              <span class="button-text">{{CL1.component_level2_title}}</span>
+            </span>
+          </a>
+          }
+
+
+
+        </div>
+        <div class="column-wrap">
+          @for (CL1 of componentData.component_sub[0].component_level1[1].component_level2; track CL1) {
+          <a href="{{CL1.component_level2_link}}" class="button-link" role="link">
+            <span class="button-content-wrapper">
+              <span class="icon-right">
+                <i aria-hidden="true" class="fa fa-chevron-right">
+                </i></span>
+              <span class="button-text">{{CL1.component_level2_title}}</span>
+            </span>
+          </a>
+          }
+
+
+        </div>
+      </div>
+      <div class="column-wrap">
+        <div class="courses">
+          @if (innerWidth > 500 ) {
+          <img src="{{componentData.component_sub[1].component_level1[0].component_level1_link}}" alt="courses-offered"
+            class=" img-fluid" loading="lazy">
+          } @else {
+          <img
+            src="{{componentData.component_sub[1].component_level1[0].component_level1_link.replace('web','img_mb')}}"
+            alt="courses-offered" class=" img-fluid" loading="lazy">
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- Benefit Section Start -->
+<section class="advantages-one">
+  <div class="advantages-one__bg"
+    style="background-image: url(../../assets/image/AmenitiesBg.webp?5599);background-attachment: fixed;opacity: 0.65;">
+  </div>
+  <div class="container">
+    <div class="row flex-lg-row flex-md-row flex-column-reverse">
+      <div class="col-lg-3 d-flex align-items-end justify-content-start">
+        <div class="sec-title">
+          <div class="One_tours-one__top__inner">
+            <div class="One_tours-one__nav ms-auto me-0">
+              <button class="One_tours-one__carousel__nav--left" aria-label="Previous slide"><span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path fill="currentColor" d="m14 18l-6-6l6-6l1.4 1.4l-4.6 4.6l4.6 4.6z" />
+                  </svg>
+                </span></button>
+              <button class="One_tours-one__carousel__nav--right" aria-label="Next slide"><span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path fill="currentColor" d="M12.6 12L8 7.4L9.4 6l6 6l-6 6L8 16.6z" />
+                  </svg>
+                </span></button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="sec-title text-start">
+          <p class="sec-title__tagline bw-split-in-right" innerHTML="{{componentData.component_name}}"></p>
+
+          <h3 class="sec-title__title bw-split-in-up" innerHTML="{{componentData.component_title}}"></h3>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-9 col-md-12">
+        <div
+          class="One_tours-one__carousel solinom-owl__carousel solinom-owl__carousel--custom-nav owl-carousel owl-theme"
+          data-owl-nav-prev=".One_tours-one__carousel__nav--left"
+          data-owl-nav-next=".One_tours-one__carousel__nav--right">
+          @for (CL1 of componentData.component_sub[0].component_level1[0].component_level2; track CL1) {
+          <div class="item">
+            <div class="row gutter-y-20 gutter-x-20">
+              @for (CL2 of CL1.component_level3; track CL2) {
+              <div class="col-md-12 mb-20">
+                <div class="advantages-one__item wow fadeInUp" style="min-height: 250px;" data-wow-duration='1500ms'
+                  data-wow-delay='300ms'>
+                  <div class="advantages-one__item__top">
+                    <div class="advantages-one__item__icon">
+                      @if(CL2.component_level4[0].component_level4_link === 'material-symbols:engineering'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M1.05 21v-2.8q0-.825.425-1.55t1.175-1.1q1.275-.65 2.875-1.1T9.05 14t3.525.45t2.875 1.1q.75.375 1.175 1.1t.425 1.55V21zm5.175-9.175Q5.05 10.65 5.05 9H4.8q-.225 0-.362-.137T4.3 8.5t.138-.363T4.8 8h.25q0-1.125.55-2.025T7.05 4.55v.95q0 .225.138.363T7.55 6t.363-.137t.137-.363V4.15q.225-.075.475-.112T9.05 4t.525.038t.475.112V5.5q0 .225.138.363T10.55 6t.363-.137t.137-.363v-.95q.9.525 1.45 1.425T13.05 8h.25q.225 0 .363.138t.137.362t-.137.363T13.3 9h-.25q0 1.65-1.175 2.825T9.05 13t-2.825-1.175m4.238-1.412q.587-.588.587-1.413h-4q0 .825.588 1.413T9.05 11t1.413-.587M16.55 15l-.15-.75q-.15-.05-.287-.112t-.263-.188l-.7.25l-.5-.9l.55-.5v-.6l-.55-.5l.5-.9l.7.25q.1-.1.25-.175t.3-.125l.15-.75h1l.15.75q.15.05.3.125t.25.175l.7-.25l.5.9l-.55.5v.6l.55.5l-.5.9l-.7-.25q-.125.125-.262.188t-.288.112l-.15.75zm1.025-1.975q.225-.225.225-.525t-.225-.525t-.525-.225t-.525.225t-.225.525t.225.525t.525.225t.525-.225M18.85 10l-.2-1.05q-.225-.075-.413-.187T17.9 8.5l-1.05.35l-.7-1.2l.85-.75q-.05-.125-.05-.2v-.4q0-.075.05-.2l-.85-.75l.7-1.2l1.05.35q.15-.15.338-.263t.412-.187l.2-1.05h1.4l.2 1.05q.225.075.413.188t.337.262l1.05-.35l.7 1.2l-.85.75q.05.125.05.2v.4q0 .075-.05.2l.85.75l-.7 1.2l-1.05-.35q-.15.15-.337.263t-.413.187l-.2 1.05zm1.587-2.613q.363-.362.363-.887t-.363-.888t-.887-.362t-.888.363t-.362.887t.363.888t.887.362t.888-.363" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'mingcute:dental-fill'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <g fill="none" fill-rule="evenodd">
+                          <path
+                            d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+                          <path fill="currentColor"
+                            d="M5.41 3.654C6.143 3.219 7.011 3 8 3c.976 0 1.808.493 2.382.833c.486.29 1.03.667 1.618.667s1.132-.378 1.618-.667C14.193 3.494 15.025 3 16 3c.99 0 1.858.219 2.59.654s1.273 1.054 1.656 1.768c.75 1.396.92 3.192.817 4.94c-.105 1.775-.5 3.631-1.001 5.245c-.498 1.601-1.124 3.038-1.73 3.948c-.696 1.043-1.663 1.562-2.688 1.418c-.941-.132-1.672-.793-2.038-1.526c-.391-.782-.572-1.655-.915-2.458q-.256-.593-.485-.845c-.16-.176-.257-.171-.411 0q-.23.252-.486.845c-.343.803-.523 1.676-.914 2.458c-.367.733-1.098 1.394-2.038 1.526c-1.026.144-1.993-.375-2.689-1.418c-.606-.91-1.232-2.347-1.73-3.948c-.501-1.614-.896-3.47-1-5.244c-.104-1.75.066-3.545.816-4.941c.383-.714.924-1.333 1.656-1.768" />
+                        </g>
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'fa6-solid:computer'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1em" viewBox="0 0 640 512">
+                        <path d="M0 0h640v512H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M384 96v224H64V96zM64 32C28.7 32 0 60.7 0 96v224c0 35.3 28.7 64 64 64h117.3l-10.7 32H96c-17.7 0-32 14.3-32 32s14.3 32 32 32h256c17.7 0 32-14.3 32-32s-14.3-32-32-32h-74.7l-10.7-32H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm464 0c-26.5 0-48 21.5-48 48v352c0 26.5 21.5 48 48 48h64c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm16 64h32c8.8 0 16 7.2 16 16s-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16s7.2-16 16-16m-16 80c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16s-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16m32 160a32 32 0 1 1 0 64a32 32 0 1 1 0-64" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link ===
+                      'streamline-ultimate:science-molecule-bold'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M20.94 11.69c1.64-2 2.38-4.08 1.45-5.69s-3.08-2-5.65-1.59a.49.49 0 0 1-.54-.31C15.27 1.67 13.86 0 12 0S8.73 1.67 7.8 4.1a.49.49 0 0 1-.54.31C4.69 4 2.54 4.39 1.61 6s-.19 3.67 1.45 5.69a.48.48 0 0 1 0 .62C1.42 14.33.68 16.39 1.61 18c.7 1.22 2.11 1.74 3.88 1.74a11 11 0 0 0 1.77-.15a.49.49 0 0 1 .54.31c.93 2.43 2.34 4.1 4.2 4.1s3.27-1.67 4.2-4.1a.49.49 0 0 1 .54-.31a11 11 0 0 0 1.77.15c1.77 0 3.18-.52 3.88-1.74c.93-1.61.19-3.67-1.45-5.69a.48.48 0 0 1 0-.62M3.34 7c.27-.47 1-.75 2.19-.75a8 8 0 0 1 1 .07a.5.5 0 0 1 .47.59c-.12.59-.22 1.19-.3 1.81a.45.45 0 0 1-.19.33c-.49.38-1 .77-1.42 1.16a.47.47 0 0 1-.38.12a.5.5 0 0 1-.35-.19C3.33 8.76 3 7.6 3.34 7m3.57 10.48a.47.47 0 0 1-.34.2c-1.71.21-2.88-.07-3.23-.68s0-1.76 1-3.14a.5.5 0 0 1 .35-.19a.47.47 0 0 1 .38.12c.45.39.93.78 1.42 1.16a.45.45 0 0 1 .19.33c.08.62.18 1.22.3 1.81a.46.46 0 0 1-.07.39m2.88-13C10.47 2.87 11.3 2 12 2s1.53.87 2.21 2.45a.51.51 0 0 1-.31.68c-.56.18-1.14.4-1.71.64a.5.5 0 0 1-.38 0c-.57-.24-1.15-.46-1.71-.65a.5.5 0 0 1-.3-.26a.53.53 0 0 1-.01-.41Zm4.42 15.1C13.53 21.13 12.7 22 12 22s-1.53-.87-2.21-2.45a.51.51 0 0 1 .31-.68c.56-.18 1.14-.4 1.71-.64a.5.5 0 0 1 .38 0c.57.24 1.15.46 1.71.64a.5.5 0 0 1 .3.27a.53.53 0 0 1 .01.41Zm1.23-5.82a.51.51 0 0 1-.22.39c-.46.3-1 .61-1.47.91s-1 .57-1.53.82a.49.49 0 0 1-.44 0c-.5-.25-1-.52-1.53-.82s-1-.61-1.47-.91a.51.51 0 0 1-.22-.39c0-.55-.06-1.13-.06-1.73s0-1.18.06-1.73a.51.51 0 0 1 .22-.39c.46-.3 1-.61 1.47-.91s1-.57 1.53-.82a.49.49 0 0 1 .44 0c.5.25 1 .52 1.53.82s1 .61 1.47.91a.51.51 0 0 1 .22.39c0 .55.06 1.13.06 1.73s-.02 1.15-.06 1.7ZM20.66 17c-.35.6-1.52.89-3.23.68a.5.5 0 0 1-.43-.59c.12-.59.22-1.19.3-1.81a.45.45 0 0 1 .19-.33c.49-.38 1-.77 1.42-1.16a.47.47 0 0 1 .38-.12a.5.5 0 0 1 .35.19C20.67 15.24 21 16.4 20.66 17m-1-6.86a.5.5 0 0 1-.35.19a.47.47 0 0 1-.38-.12c-.45-.39-.93-.78-1.42-1.16a.45.45 0 0 1-.19-.33c-.08-.62-.18-1.22-.3-1.81a.5.5 0 0 1 .43-.59a8 8 0 0 1 1-.07c1.14 0 1.92.28 2.19.75s.03 1.76-1 3.14Z" />
+                        <path fill="currentColor" d="M10.04 12a1.96 1.91 0 1 0 3.92 0a1.96 1.91 0 1 0-3.92 0" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'arcticons:atomic-science'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
+                        <path d="M0 0h48v48H0z" fill="none" />
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                          d="M39.5 15.5h-9a2 2 0 0 1-2-2v-9h-16a4 4 0 0 0-4 4v31a4 4 0 0 0 4 4h23a4 4 0 0 0 4-4zm-11-11l11 11" />
+                        <ellipse cx="24" cy="28.247" fill="none" stroke="currentColor" stroke-linecap="round"
+                          stroke-linejoin="round" rx="4.822" ry="11.5" />
+                        <ellipse cx="24" cy="28.247" fill="none" stroke="currentColor" stroke-linecap="round"
+                          stroke-linejoin="round" rx="11.5" ry="4.822" transform="rotate(-30 24 28.247)" />
+                        <ellipse cx="24" cy="28.247" fill="none" stroke="currentColor" stroke-linecap="round"
+                          stroke-linejoin="round" rx="4.822" ry="11.5" transform="rotate(-60 24 28.247)" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'mdi:pharmaceutical-off'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M22.1 21.5L2.4 1.7L1.1 3L8 9.9l-3.9 3.9l2.1 2.1L3.1 19v2.8l4.5-4.5l2.1 2.1l3.9-3.9l7.2 7.2zm-10.9-6.3l-1.4 1.4L7 13.8l2.5-2.5l1.4 1.4l-1.1 1.1zm.7-6.5l-1.4-1.4L14 3.9L16.1 6l1.4-1.4l-1.4-1.4l1.4-1.4L21.8 6l-1.4 1.4L18.9 6l-1.4 1.4l2.1 2.1l-3.4 3.5l-2.8-2.8l.6-.7l1.4 1.4l1.4-1.4L14 6.7z" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'fontisto:nursing-home'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="m0 8.853l2.886 10.115c2.738-.403 5.899-.633 9.113-.633s6.375.23 9.467.675l-.353-.042l2.886-10.115C14.497 4.628 8.858 4.405 0 8.853m14.918 4.276h-2.071V15.2h-1.686v-2.071H9.09v-1.686h2.071V9.371h1.686v2.072h2.071z" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link ===
+                      'fluent:people-communication-16-filled'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+                        <path d="M0 0h16v16H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M8.317 8.318a4.5 4.5 0 0 1 6.365 6.364a.5.5 0 1 1-.707-.707a3.5 3.5 0 1 0-4.95 0a.5.5 0 1 1-.708.707a4.5 4.5 0 0 1 0-6.364m1.414 1.414a2.5 2.5 0 1 1 3.536 3.536a.5.5 0 0 1-.707-.708a1.5 1.5 0 1 0-2.122 0a.5.5 0 0 1-.707.708a2.5 2.5 0 0 1 0-3.536M7.258 8A5.48 5.48 0 0 0 6 11.5c0 .485.062.955.18 1.402A7 7 0 0 1 5 13c-1.175 0-2.27-.272-3.089-.77C1.091 11.73.5 10.965.5 10a2 2 0 0 1 2-2zM5 1.5A2.75 2.75 0 1 1 5 7a2.75 2.75 0 0 1 0-5.5m6.502.997a2.25 2.25 0 0 1 2.252 2.251a2.24 2.24 0 0 1-.586 1.51A5.5 5.5 0 0 0 11.5 6a5.5 5.5 0 0 0-1.667.257a2.251 2.251 0 0 1 1.669-3.76" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'fluent-mdl2:workforce-management'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 2048 2048">
+                        <path d="M0 0h2048v2048H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M1792 1280h256v768H1024v-768h256v-256h512zm-384 0h256v-128h-256zm512 384h-128v128h-128v-128h-256v128h-128v-128h-128v256h768zm-768-256v128h768v-128zM896 896q0 93-41 174t-117 136q45 23 85 53t73 67v338q0-79-30-149t-82-122t-123-83t-149-30q-80 0-149 30t-122 82t-83 123t-30 149H0q0-73 20-141t57-129t91-108t118-81q-75-54-116-135t-42-174q0-79 30-149t82-122t122-83t150-30q72 0 137 25t119 74q32-29 71-51q-34-35-52-81t-19-95q0-53 20-99t55-82t81-55t100-20q53 0 99 20t82 55t55 81t20 100q0 49-18 95t-53 81q83 46 135 124q52-78 135-124q-34-35-52-81t-19-95q0-53 20-99t55-82t81-55t100-20q53 0 99 20t82 55t55 81t20 100q0 49-18 95t-53 81q46 25 83 61t62 79t40 94t14 102h-128q0-53-20-99t-55-82t-81-55t-100-20q-53 0-99 20t-82 55t-55 81t-20 100h-128q0-53-20-99t-55-82t-81-55t-100-20q-49 0-95 18t-81 53q24 42 36 89t12 96m768-640q-27 0-50 10t-40 27t-28 41t-10 50q0 27 10 50t27 40t41 28t50 10q27 0 50-10t40-27t28-41t10-50q0-27-10-50t-27-40t-41-28t-50-10m-640 0q-27 0-50 10t-40 27t-28 41t-10 50q0 27 10 50t27 40t41 28t50 10q27 0 50-10t40-27t28-41t10-50q0-27-10-50t-27-40t-41-28t-50-10m-512 896q53 0 99-20t82-55t55-81t20-100q0-53-20-99t-55-82t-81-55t-100-20q-53 0-99 20t-82 55t-55 81t-20 100q0 53 20 99t55 82t81 55t100 20" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'ri:hotel-line'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M22 21H2v-2h1V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v5h2v10h1zm-5-2h2v-8h-6v8h2v-6h2zm0-10V5H5v14h6V9zM7 11h2v2H7zm0 4h2v2H7zm0-8h2v2H7z" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'map:physiotherapist'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 50 50">
+                        <path d="M0 0h50v50H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M35.101 10.454c1.879 0 3.399-1.563 3.399-3.495c0-1.92-1.521-3.484-3.399-3.484c-1.865 0-3.387 1.563-3.387 3.484c0 1.932 1.521 3.495 3.387 3.495m2.526.782h-4.951l-8.438-8.681a1.69 1.69 0 0 0-2.448-.058a1.815 1.815 0 0 0-.066 2.518l8.818 9.083V44.2c0 1.092.85 1.965 1.9 1.965c1.062 0 1.911-.873 1.911-1.965V27.873h1.542l.012 16.328c0 1.092.86 1.965 1.91 1.965c1.053 0 1.901-.873 1.901-1.965L39.707 14.1l8.819-9.083a1.817 1.817 0 0 0-.068-2.518a1.687 1.687 0 0 0-2.448.058zm-17.939 13.28a2.74 2.74 0 0 0-2-.862h-7.099c-.782 0-1.486.322-1.989.862l-7.121 7.325a1.817 1.817 0 0 0 .057 2.518c.692.678 1.8.655 2.448-.058l5.521-5.68v7.588H3.313c-1.139 0-2.058.942-2.058 2.116c0 .609.224 1.15.627 1.541l6.974 7.174c.615.932 1.822 1.231 2.784.655c1.016-.597 1.353-1.919.771-2.953l-3.979-4.083l.078.011h11.423l-3.99 4.082c-.57 1.035-.235 2.357.77 2.954c.962.576 2.181.278 2.796-.654l6.974-7.174a2.12 2.12 0 0 0 .626-1.541c0-1.174-.917-2.115-2.056-2.115h-6.182v-7.509l5.421 5.599c.66.714 1.754.737 2.447.058a1.815 1.815 0 0 0 .057-2.517zm-5.476-1.61c1.866 0 3.375-1.562 3.375-3.484c0-1.932-1.509-3.484-3.375-3.484c-1.868 0-3.389 1.552-3.389 3.484c0 1.922 1.522 3.484 3.389 3.484" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'codicon:law'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+                        <path d="M0 0h16v16H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="m10.039 7.307l-.003.007l-.004.012l-.011.031l-.003.012l-.011.052l-.004.03q-.002.024-.002.049c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5l-.002-.049l-.004-.03l-.003-.017l-.008-.035l-.003-.012l-.011-.031l-.004-.012l-.003-.007v-.003l-1.722-4.305h.761a.5.5 0 0 0 0-1H3a.5.5 0 0 0 0 1h.761L2.039 7.304v.003l-.003.007l-.004.012l-.011.031l-.003.012l-.011.052l-.004.03q-.002.024-.002.049c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5l-.002-.049l-.004-.03l-.003-.017l-.008-.035l-.003-.012l-.011-.031l-.004-.012l-.003-.007v-.003L5.241 2.999h2.761v8h-2.5c-.827 0-1.5.673-1.5 1.5s.673 1.5 1.5 1.5h6c.827 0 1.5-.673 1.5-1.5s-.673-1.5-1.5-1.5h-2.5V3h2.761l-1.722 4.305v.003zM4.5 3.846L5.762 7H3.239zM4.5 9a1.5 1.5 0 0 1-1.414-1h2.828c-.207.582-.762 1-1.414 1m7.5 3.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h6a.5.5 0 0 1 .5.5m.5-3.5a1.5 1.5 0 0 1-1.414-1h2.828c-.207.582-.762 1-1.414 1m-1.262-2L12.5 3.846L13.762 7z" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'healthicons:agriculture'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
+                        <path d="M0 0h48v48H0z" fill="none" />
+                        <g fill="currentColor" fill-rule="evenodd" clip-rule="evenodd">
+                          <path
+                            d="M19.176 21.647a1 1 0 0 0-.33 1.376c.919 1.498 1.7 2.985 2.22 4.336a1 1 0 0 0 1.867-.718c-.578-1.504-1.426-3.105-2.382-4.664a1 1 0 0 0-1.375-.33m10.414-.954a1 1 0 0 1 .217 1.397c-1.157 1.583-2.176 3.7-2.893 5.316a1 1 0 1 1-1.828-.812c.724-1.63 1.814-3.916 3.107-5.684a1 1 0 0 1 1.397-.217" />
+                          <path
+                            d="M27.24 12.037C29.582 9.359 42.105 6 42.105 6s-2.129 13.395-4.002 15.537c-1.395 1.596-5.84.599-8.018-.014c1.628-2.497 3.515-4.936 5.174-6.872a1 1 0 0 0-1.518-1.302c-1.673 1.952-3.612 4.45-5.31 7.047c-.954-1.776-3.043-6.242-1.191-8.36M11 30H6v12h5v-2.043c1.02-.042 2.526-.096 3.047-.075c1.787.073 3.12.499 4.47.93c1.258.401 2.529.807 4.192.934c.418.032.825.073 1.22.112c1.423.144 2.686.272 3.73-.112c1.332-.49 8.946-4.217 9.898-5.198c.952-.98.476-3.628-2.475-3.138c-1.456.242-3.143.938-4.674 1.569c-1.571.647-2.977 1.227-3.797 1.177c-1.618-.098-5.9-.882-5.9-.882l4.917.06s.695.036 1.65-.649s1.808-2.648.38-2.648s-2.95-.49-2.95-.49l-6.092-1.373s-2.094-.392-2.95 0c-.706.323-3.648 1.377-4.666 1.74zM8.878 9.67s10.335 2.772 12.267 4.981c1.493 1.707-.116 5.262-.926 6.792a58 58 0 0 0-3.434-4.829a1 1 0 1 0-1.57 1.239a56 56 0 0 1 3.336 4.695c-1.868.506-5.27 1.203-6.37-.056c-1.546-1.768-3.303-12.823-3.303-12.823" />
+                        </g>
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'icon-park-solid:medical-files'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
+                        <path d="M0 0h48v48H0z" fill="none" />
+                        <g fill="none" stroke="currentColor" stroke-width="4">
+                          <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M23 42H9a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v11.5" />
+                          <path stroke-linejoin="round"
+                            d="M36.636 27C39.046 27 41 28.88 41 31.2c0 3.02-2.91 5.6-4.364 7Q35.182 39.6 33 41q-2.182-1.4-3.636-2.8C27.909 36.8 25 34.22 25 31.2c0-2.32 1.954-4.2 4.364-4.2c1.517 0 2.854.746 3.636 1.878A4.4 4.4 0 0 1 36.636 27Z" />
+                          <path stroke-linecap="round" d="M15 14h16" />
+                        </g>
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'mdi:nutrition'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M22 18a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-2h12zM4 3h10a2 2 0 0 1 2 2v9H8v5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m0 3v2h2V6zm10 2V6H8v2zM4 10v2h2v-2zm4 0v2h6v-2zm-4 4v2h2v-2z" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'tabler:math'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2" d="M19 5h-7L8 19l-3-6H3m11 0l6 6m-6 0l6-6" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'healthicons:bio-pharma'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
+                        <path d="M0 0h48v48H0z" fill="none" />
+                        <path fill="currentColor" fill-rule="evenodd"
+                          d="M20.437 6.104L18.333 4L17.03 5.303l1.954 1.954L7.257 18.984L5.303 17.03L4 18.333l2.104 2.104a15.58 15.58 0 0 0 13.265 4.4q.225-.996.57-1.972c-2.015.423-4.08.382-6.046-.092l8.88-8.88a13.7 13.7 0 0 1-.585 8.295l-.006.015q-.067.164-.136.327c-.387 1.09-.277.803-.277.803l-.074.208L16 29.235l9.024 9.024a9.36 9.36 0 0 0 13.235 0a9.36 9.36 0 0 0 0-13.235L29.235 16l-4.637 4.637a15.58 15.58 0 0 0-4.161-14.533m-8.514 16.032l10.214-10.213a13.7 13.7 0 0 0-1.918-3.294l-11.59 11.59a13.7 13.7 0 0 0 3.294 1.917m10.79 6.163l5.27 5.37c.912.928 1.948 1.372 2.928 1.397c.972.025 1.985-.359 2.875-1.267l1.428 1.401c-1.244 1.268-2.78 1.906-4.354 1.865c-1.569-.04-3.08-.75-4.303-1.995l-5.27-5.37z"
+                          clip-rule="evenodd" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'wpf:online'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 26 26">
+                        <path d="M0 0h26v26H0z" fill="none" />
+                        <path fill="currentColor"
+                          d="M20.281 4.063a1.5 1.5 0 0 0-.906 2.593A8.94 8.94 0 0 1 22 13a8.95 8.95 0 0 1-2.625 6.344a1.503 1.503 0 1 0 2.125 2.125a11.995 11.995 0 0 0 0-16.938a1.5 1.5 0 0 0-1.063-.469a2 2 0 0 0-.156 0zm-14.906.03a1.5 1.5 0 0 0-.875.438a11.995 11.995 0 0 0 0 16.938a1.503 1.503 0 1 0 2.125-2.125A8.94 8.94 0 0 1 4 13a8.95 8.95 0 0 1 2.625-6.344a1.5 1.5 0 0 0-1.25-2.562zm3.813 3.313a1.5 1.5 0 0 0-.876.407A7 7 0 0 0 6 13c0 2.048.87 3.91 2.281 5.188a1.504 1.504 0 1 0 2.031-2.22A3.98 3.98 0 0 1 9 13a3.98 3.98 0 0 1 1.313-2.969a1.5 1.5 0 0 0-1.126-2.625zm7.406 0a1.5 1.5 0 0 0-.907 2.625A3.98 3.98 0 0 1 17 13a3.98 3.98 0 0 1-1.313 2.969a1.5 1.5 0 1 0 2 2.219A7 7 0 0 0 20 13a6.98 6.98 0 0 0-2.281-5.188a1.5 1.5 0 0 0-1.125-.406M13 11.188A1.812 1.812 0 1 0 14.813 13A1.81 1.81 0 0 0 13 11.187z" />
+                      </svg>
+                      }
+                      @else if(CL2.component_level4[0].component_level4_link === 'picon:student'){
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 8 8">
+                        <path d="M0 0h8v8H0z" fill="none" />
+                        <path fill="currentColor" d="M0 3h1v4m1-1V4h4v2M0 3l4-2l4 2l-4 2" />
+                      </svg>
+                      }
+                      @else{
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 8 8">
+                        <path d="M0 0h8v8H0z" fill="none" />
+                        <path fill="currentColor" d="M0 3h1v4m1-1V4h4v2M0 3l4-2l4 2l-4 2" />
+                      </svg>
+                      }
+                    </div>
+                    <h4 class="advantages-one__item__title"><a href="{{CL2.component_level3_link}}">
+                        {{CL2.component_level3_title}}</a></h4>
+                  </div>
+                  <p class="advantages-one__item__text">
+                    {{CL2.component_level4[0].component_level4_title}}
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="advantages-one__element">
+    <img loading="lazy" src="assets/image/advantages-shape-1-1.webp?5599" alt>
+  </div>
+  <div class="advantages-one__man d-lg-block d-md-block d-none">
+    <img [ngSrc]="componentData.component_sub[1].component_level1[0].component_level1_link"
+      sizes="(max-width: 768px) 100vw, 33vw" width="524" height="769" alt>
+  </div>
+</section>
+<!-- Benefit Section End -->

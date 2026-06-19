@@ -1,0 +1,56 @@
+@if (componentData) {
+  <section class="main-element PageSection OverViewSection" id="{{componentData.description2}}">
+    <div class="container">
+      <!-- <div class="widget-wrap">
+      <div class="widget-container">
+        <div class="pdgmrgnspce">
+          <h3 class="uppercase">{{componentData.component_title}}
+            <span class="color_red">|</span> <span class="hdgtag">{{componentData.component_sub[0].component_level1[0].component_level1_title}} </span>
+          </h3>
+        </div>
+      </div>
+      <div class="widget-text-editor">
+        <div class="widget-container">
+          <p innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}" ></p>
+        </div>
+      </div>
+    </div> -->
+    <div class="row">
+      <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+        <div class="OverViewImg">
+          <div class="row align-items-center" >
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12 LeftImgCol px-lg-2 d-flex align-items-center">
+              <div class="FirstImg">
+                <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level1_link}}" alt="" width="100%">
+              </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12 RightImgCol px-lg-2 mt-lg-0 mt-md-5 mt-2 pt-lg-0 pt-md-0 pt-2">
+              <div class="FirstImg">
+                <img loading="lazy" src="{{componentData.component_sub[1].component_level1[1].component_level1_link}}" alt="" width="100%">
+              </div>
+              <div class="LastImg pt-2 mt-2">
+                <img loading="lazy" src="{{componentData.component_sub[1].component_level1[2].component_level1_link}}" alt="" width="100%">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 col-sm-12 col-12 mt-lg-0 mt-md-5 mt-4 d-flex align-items-center">
+        <div class="SectionDetails pl-lg-4">
+          <h2 class="uppercase">
+            {{componentData.component_title}}
+          </h2>
+          <div class="TitleDivider">
+            <span class="hdgtag">
+              {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+            </span>
+          </div>
+          <div class="SectionDiscription">
+            <p innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}" ></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

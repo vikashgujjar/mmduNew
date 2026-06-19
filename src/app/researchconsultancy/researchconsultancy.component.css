@@ -1,0 +1,193 @@
+/* Core Section */
+.rc-elegant-section {
+  background: #a10017;
+  /* Deep, rich radial gradient for a premium studio feel */
+  background: radial-gradient(circle at center 20%, #b8001a 0%, #a10017 40%, #5c000d 100%);
+  padding: 80px 20px;
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+}
+
+.rc-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.rc-box-link {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+.rc-box-link:hover,
+.rc-box-link:focus {
+  text-decoration: none;
+}
+
+/* Elegant Box */
+.rc-box {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Top Accent Line */
+.rc-box-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: #fff;
+  transition: width 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Hover States for Box */
+.rc-box:hover {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.rc-box:hover .rc-box-accent {
+  width: 100%;
+}
+
+/* Content Area */
+.rc-box-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Icon */
+.rc-icon-container {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s ease;
+}
+
+.rc-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.rc-box:hover .rc-icon-container {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.rc-box:hover .rc-icon {
+  transform: scale(1.1);
+}
+
+/* Title */
+.rc-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+  transition: color 0.3s ease;
+}
+
+.rc-box:hover .rc-title {
+  color: #ffcccc;
+}
+
+/* Description */
+.rc-desc {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rc-box:hover .rc-desc {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Footer & Arrow */
+.rc-box-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rc-footer-text {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.4s ease;
+}
+
+.rc-arrow-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 0.4s ease;
+}
+
+.rc-box:hover .rc-footer-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rc-box:hover .rc-arrow-circle {
+  background: #fff;
+  color: #a10017;
+}
+
+.rc-box:hover .rc-arrow-circle svg {
+  transform: translateX(2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1199px) {
+  .rc-title { font-size: 16px; }
+  .rc-box { padding: 30px 20px; }
+  .rc-icon-container { width: 56px; height: 56px; margin-bottom: 20px; }
+}
+
+@media (max-width: 767px) {
+  .rc-elegant-section { padding: 50px 15px; }
+  .rc-box { padding: 30px 20px; }
+  .rc-title { font-size: 18px; }
+}

@@ -1,0 +1,143 @@
+body {
+	font-family: montserrat, Montserrat;
+	font-weight: 500;
+	background-color: #F0F0F0;
+}
+
+.main-element {
+
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.widget-wrap {
+    width: 100%;
+}
+
+.widget-text-editor {
+    width: 100%;
+    padding: 5px;
+	margin-left:10px;
+    display: inline-block;
+}
+
+
+.widget-container {
+	margin-top: 10px;
+	padding: 0px;
+
+}
+.widget-container1 {
+	margin: 0px;
+	padding: 0px;
+
+}
+.widget-container .pdgmrgnspce {
+	margin: 0px 0 !important;
+	padding:0px !important;
+
+}
+
+.pdgmrgnspce {
+	padding: 0 !important;
+}
+
+.uppercase {
+	font-size: 25px;
+	font-weight: 700;
+}
+
+.color_red {
+	font-weight: normal;
+}
+
+.hdgtag {
+	font-size: 12px;
+	vertical-align: middle;
+	font-weight: 500;
+}
+
+.elementor-widget-container {
+	margin: 0;
+	background-color: #fff;
+}
+
+.overviewtxt p {
+	padding-top: 8px;
+	line-height: 24px !important;
+	font-size: 14px !important;
+	color: #232323 !important;
+	font-weight: 510;
+}
+ul{
+	padding-left:0px;
+}
+ul.key_list {
+	padding-left: 10px !important;
+	margin: 0;
+}
+
+ul.key_list li::marker {
+	color: #cf0011;
+	font-size: 21px;
+}
+
+.institute_list_wraper .widget-text-editor {
+	FONT-VARIANT: JIS04;
+	background: #fff;
+	box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+}
+
+.institute_list_wraper .widget-text-editor .widget-container {
+	padding: 0;
+	margin: 0;
+}
+
+.institute_list_wraper .widget-text-editor .widget-container p:last-child {
+	margin: 0;
+}
+
+.institute_list_wraper {
+	width: 100%;
+}
+
+.widget-container.title_wiget {
+	margin: 30px 0 !important;
+	padding: 0 20px !important;
+}
+
+section#KeyFeature .widget-text-editor {
+	padding: 5px;
+	margin-left:10px;
+	FONT-VARIANT: JIS04;
+	background: #fff;
+	width: 100%;
+}
+section#KeyFeature .widget-wrap 
+{
+	width: 100%;
+}
+.element-button {
+    font-family: montserrat,Montserrat;
+    font-size: 14px;
+    fill: #fff;
+    color: #fff;
+    background-color: #cf0011;
+    border-radius: 0 0 0 0;
+	padding: 15px 30px;
+}
+.element-button-wrapper{
+    padding: 40px 0;
+	text-align: left;
+
+}
+.element-button-wrapper a:hover{
+color:#fff;
+    text-decoration: none;
+
+}
+@media (max-width: 576px) {  
+	.container {
+		width: 100% !important;
+	}
+  }

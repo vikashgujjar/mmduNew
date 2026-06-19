@@ -1,0 +1,9 @@
+<div class="container py-5">
+  <h2 class="text-center mb-4">{{componentData.component_sub[0].component_level1[0].component_level1_title}}</h2>
+  <div class="grid-wrapper" [ngClass]="this.pageUrl === '/expert-talks' || '/industrial-visits' ? 'expretGallery':''">
+    @for (leader of componentData.component_sub[0].component_level1; track leader) {
+    <div>
+      <img loading="lazy" src="{{leader.component_level1_link}}" alt="{{leader.component_level1_title}}" />
+    </div>
+    }
+  </div>

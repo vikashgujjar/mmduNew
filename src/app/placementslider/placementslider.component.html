@@ -1,0 +1,19 @@
+@if (componentData.component_sub[0].component_level1) {
+  <div id="placementSliderCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+        <div class="carousel-item" [class.active]="i === 0">
+          <img loading="lazy" src="{{cl1.component_level1_link}}" alt="" style="width:100%;">
+        </div>
+      }
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#placementSliderCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#placementSliderCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+}

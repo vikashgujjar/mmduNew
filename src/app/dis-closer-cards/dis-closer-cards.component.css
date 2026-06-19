@@ -1,0 +1,42 @@
+.card {
+     min-height: 320px;
+     transition: 0.3s;
+}
+
+.card h5 {
+     text-decoration: none !important;
+}
+
+a {
+     text-decoration: none;
+}
+
+.col-lg-3:nth-child(even) .card {
+     background: #ffdede;
+}
+
+.col-lg-2:nth-child(odd) .card {
+     background: #ffdede;
+}
+.card:hover {
+     border-color: transparent;
+     transition: 0.3s;
+     box-shadow: 0 0 18px 0 #6a69694f;
+     background-color: red !important;
+     color: #fff;
+}
+
+.card:hover *
+{
+     color: #fff !important;
+}
+
+.rankingCards .card {
+     min-height: auto;
+     transition: 0.3s;
+}
+
+
+.rankingCards .card:hover img {
+     filter: invert(1);
+}

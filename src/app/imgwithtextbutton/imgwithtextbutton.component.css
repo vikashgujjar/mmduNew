@@ -1,0 +1,118 @@
+/*==section design ==*/
+section.OverviewCourses {
+    padding: 60px 0px 60px 0px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.OverviewCoursesImg {
+    /* background-image: url(http://techneuvo.in/mmdu/wp-content/uploads/2022/06/Computer-Science-Engineering.png); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 100px;*/
+    height: 100%;
+    /* border-radius: 5px; */
+    width: 100%;
+}
+
+.OverviewCoursesImg img {
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.title_art {
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 22px;
+    font-family: 'Poppins';
+    color: #CF0011;
+    position: relative;
+    display: inline-block;
+    margin: auto;
+    padding: 0 50px;
+}
+
+.title_art::after {
+    position: absolute;
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: #CF0011;
+    left: 0%;
+    bottom: 0;
+    top: 0;
+    margin: auto 15px auto 0;
+}
+
+.title_art::before {
+    position: absolute;
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: #CF0011;
+    right: 0%;
+    bottom: 0;
+    top: 0;
+    margin: auto 0 auto 15px;
+}
+
+.OverviewCoursesContent h4 {
+    color: #4F4F4F;
+    font-size: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 0px;
+    font-family: 'Poppins';
+}
+
+.OverviewCoursesContent h1 {
+    color: #3A3A3A;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 40px;
+    margin-bottom: 16px;
+}
+
+.OverviewCoursesContent p {
+    font-size: 15px;
+    line-height: 25px;
+    font-weight: 500;
+    color: #4F4F4F;
+    font-family: 'Poppins';
+}
+
+.btn.btn-primary {
+    width: 140px;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    display: inline-flex;
+    font-family: 'Poppins';
+    font-size: 15px;
+    font-weight: 600;
+    background-color: #CF0011;
+    border-style: solid;
+    border-color: #CF0011;
+    border-width: 1px 1px 1px 1px;
+    border-radius: 5px 5px 5px 5px;
+    padding: 11px 0px 11px 0px;
+}
+
+.btn.btn-primary:hover {
+    background-color: transparent;
+    color: #CF0011;
+}
+
+.OverviewCoursesContent {
+    box-shadow: 3px 3px 15px 0px rgb(0 0 0 / 10%);
+    margin: 30px 0px 30px -50px;
+    padding: 30px 30px 30px 50px;
+    background: #fff;
+    border-radius: 5px;
+}

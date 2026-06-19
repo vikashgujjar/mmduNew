@@ -1,0 +1,49 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section class="element-section">
+  <div class="container">
+    <div class="content-area">
+      <h2 class="heading-title mb-4"
+        innerHTML="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title}}"> </h2>
+      <p class="content-p"
+        innerHTML="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level2_title}}">
+        The Literary Club is meant to polish the language and creative expression skills of students, thereby helping
+        them to be a part of ever-growing corporate culture of India.<br>
+      <div class="row  no-gutters">
+        <div class="col-lg-6">
+          <ul class="uni-txt top20">
+            @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2) {
+            @for (cl2 of componentData.component_sub[0].component_level1[0].component_level2; track cl2) {
+            <li>{{cl2?.component_level2_title}}</li>
+            }
+            }
+          </ul>
+        </div>
+        <div class="col-lg-6 mt-4">
+          <div id="literaryCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3) {
+              @for (cl1 of componentData.component_sub[0].component_level1[0].component_level2[0].component_level3;
+              track cl1; let i = $index) {
+              <div class="carousel-item" [ngClass]="(i === 0) ? 'active' : ''">
+                <img loading="lazy" src="{{cl1?.component_level3_link}}" class="d-block w-100" alt="...">
+              </div>
+              }
+              }
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#literaryCarousel"
+              data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#literaryCarousel"
+              data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

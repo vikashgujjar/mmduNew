@@ -1,0 +1,84 @@
+@if (componentData.component_title == 'VideoGallery') {
+
+  <section class="py-5 iframeSec video-gallery-section" id="video-gallery-section"
+    [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+    <div class="container">
+
+      <!-- Video grid — only renders visibleVideos (better perf than hiding iframes) -->
+      <div class="row g-4">
+        @for (CL1 of visibleVideos; track CL1) {
+          <div class="col-lg-4 col-md-6 col-sm-12 col-12 video-card-wrap">
+            <div class="video-card">
+              <div class="video-thumb-wrap">
+                <iframe
+                  [src]="(CL1.component_level1_link) | safe"
+                  [title]="CL1.component_level1_title"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+              @if (CL1.component_level1_title) {
+                <p class="video-caption">{{ CL1.component_level1_title }}</p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Load More / Show Less controls -->
+      @if (totalVideos > 6) {
+        <div class="video-load-more">
+
+          @if (hasMore) {
+            <div class="load-more-info">
+              Showing {{ visibleVideos.length }} of {{ totalVideos }} videos
+            </div>
+            <div class="load-more-actions">
+              <button class="btn-load-more" (click)="loadMore()">
+                <i class="fa fa-play-circle me-2"></i>
+                Load More
+                <span class="badge-count">+{{ remainingCount > 6 ? 6 : remainingCount }}</span>
+              </button>
+              @if (remainingCount > 6) {
+                <button class="btn-show-all" (click)="showAll()">
+                  Show All {{ totalVideos }} Videos
+                </button>
+              }
+            </div>
+          }
+
+          @if (!hasMore && totalVideos > 6) {
+            <div class="load-more-info">All {{ totalVideos }} videos loaded</div>
+            <button class="btn-show-less" (click)="showLess()">
+              <i class="fa fa-chevron-up me-2"></i>
+              Show Less
+            </button>
+          }
+
+        </div>
+      }
+
+    </div>
+  </section>
+
+} @else {
+
+  <section class="iframeSec" [ngClass]="componentData.component_title == 'Map' ? 'py-0' : 'py-5'"
+    [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+    <div [ngClass]="componentData.component_title == 'Map' ? 'container-fluid px-0' : 'container'">
+      <div class="row">
+        @for (CL1 of componentData.component_sub[0].component_level1; track CL1) {
+          <div class="col-12">
+            <div class="iframer w-100">
+              <iframe [src]="(CL1.component_level1_link) | safe"
+                style="width: 100%; height: 650px;" frameborder="0"></iframe>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+}

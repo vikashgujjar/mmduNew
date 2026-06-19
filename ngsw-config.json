@@ -1,0 +1,64 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app-shell",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/favicon.ico",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/*.js"
+        ]
+      }
+    },
+    {
+      "name": "fonts-and-assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/assets/**",
+          "/webfonts/**",
+          "/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|otf|ttf|woff|woff2)"
+        ]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "origin-images",
+      "urls": [
+        "https://web.mm-edu.in/uploads/**",
+        "https://www.mmumullana.org/wp-content/uploads/**"
+      ],
+      "cacheConfig": {
+        "maxSize": 300,
+        "maxAge": "7d",
+        "timeout": "8s",
+        "strategy": "performance"
+      }
+    },
+    {
+      "name": "third-party-trackers",
+      "urls": [
+        "https://connect.facebook.net/**",
+        "https://www.google-analytics.com/**",
+        "https://cdn.npfs.co/**",
+        "https://widgets.nopaperforms.com/**",
+        "https://trc.taboola.com/**",
+        "https://static.cloudflareinsights.com/**"
+      ],
+      "cacheConfig": {
+        "maxSize": 30,
+        "maxAge": "7d",
+        "timeout": "10s",
+        "strategy": "performance"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+body {
+    font-family: montserrat, Montserrat;
+    font-weight: 500;
+}
+
+.title {
+    color: #000;
+    font-family: montserrat, Montserrat;
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.6em;
+    margin-top: 15px !important;
+    margin-bottom: 15px !important;
+}
+
+.main-element {
+
+    margin-top: 0;
+    margin-bottom: 40px;
+    padding: 20px 0 0;
+}
+
+.container {
+    max-width: 1170px;
+
+}
+
+.widget-container {
+    margin: 20px 0 10px;
+    padding: 0 0 0 10px;
+
+}
+
+.pdgmrgnspce {
+    padding: 0 !important;
+}
+
+.uppercase {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.color_red {
+    font-weight: normal;
+}
+
+.hdgtag {
+    font-size: 12px;
+    vertical-align: middle;
+    font-weight: 500;
+    margin-left: 6px;
+}
+
+.image img {
+    height: auto;
+    max-width: 100%;
+    border: none;
+    -webkit-border-radius: 0;
+    border-radius: 0;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    margin-left: -5px;
+}
+
+.view-more-wrapper {
+    margin: 20px 0;
+}
+
+.view-more-btn {
+    background-color: #e50020;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.view-more-btn:hover {
+    background-color: #c4001b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.level3-image-container {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    transition: max-height 0.8s ease-in-out, opacity 0.8s ease-in-out !important;
+    opacity: 0 !important;
+}
+
+.level3-image-container.show {
+    max-height: 6000px !important;
+    /* large enough to handle full image height */
+    opacity: 1 !important;
+}

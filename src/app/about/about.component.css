@@ -1,0 +1,196 @@
+.section {
+  font-family: 'Montserrat';
+}
+
+.row {
+  margin-top: 20px;
+  margin-bottom: 10px;
+
+}
+
+iframe {
+  border-radius: 10px;
+
+
+
+}
+
+.text {
+  padding-top: 5px;
+
+  padding-left: 60px;
+}
+
+
+.header-title1 {
+  color: #cc1616;
+
+}
+
+
+.par1 {
+  font-weight: 600PX;
+  font-size: 16px;
+  justify-content: center;
+
+}
+
+.par2 {
+  font-weight: 1000px;
+  font-size: 14px;
+}
+
+@media (max-width:767px) {
+  .text {
+    padding-top: 5px;
+
+    padding-left: 15px;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+
+  iframe {
+    width: 100%;
+    height: 300px;
+
+  }
+
+  .header-title1 {
+    /* font-size: 60%; */
+    padding-right: 10px;
+    margin-left: 0px;
+  }
+
+  h2 {
+    font-size: 120%;
+    padding-right: 20px;
+    margin-left: 0px;
+  }
+
+
+  .par1 {
+    font-size: 100%;
+    padding-right: 10px;
+    margin-left: 0px;
+
+  }
+
+  .par2 {
+    font-size: 90%;
+  }
+
+  .cnd {
+    margin-top: -40px !important;
+  }
+}
+
+
+
+.view {
+  background-color: #000;
+  color: #fff;
+}
+
+a>.view {
+  text-decoration: none;
+
+}
+
+@media (max-width: 767px) {
+  .MobileDirectionFlip {
+    flex-direction: column-reverse;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-npf-enquiry{
+  z-index: 2;
+    transform: rotate(90deg);
+    position: fixed;
+    bottom: 40%;
+    left: 0;
+    float: left;
+    margin-left: -83px;
+}
+.button-npf {
+    font-size: 15px;
+    text-transform: uppercase;
+    fill: #fff;
+    color: #fff;
+    background-color: #11183f;
+    border-radius: 10px 10px 0 0;
+    display: inline-block;
+    line-height: 1;
+    padding: 12px 24px;
+    text-align: center;
+}
+.widget-container{
+transition: background .3s,border .3s,border-radius .3s,box-shadow .3s,-webkit-border-radius .3s,-webkit-box-shadow .3s;
+}
+.animation-buzz-out:hover {
+  animation-name: animation-buzz-out;
+    animation-duration: .75s;
+    animation-timing-function: linear;
+    animation-iteration-count: 1;
+
+}
+@keyframes animation-buzz-out {
+    10% {
+    transform: translateX(3px) rotate(2deg);
+    }
+    20% {
+        transform: translateX(-3px) rotate(-2deg);
+    }
+    30% {
+        transform: translateX(3px) rotate(2deg);
+    }
+    40% {
+        transform: translateX(-3px) rotate(-2deg);
+    }
+    50% {
+        transform: translateX(2px) rotate(1deg);
+    }
+    60% {
+        transform: translateX(-2px) rotate(-1deg);
+    }
+    70% {
+        transform: translateX(2px) rotate(1deg);
+    }
+    80% {
+        transform: translateX(-2px) rotate(-1deg);
+    }
+    90% {
+        transform: translateX(1px) rotate(0);
+    }
+    100% {
+        transform: translateX(-1px) rotate(0);
+    }
+}
+
+  .modal-content{
+    background-color:#11183F;
+    max-width: 400px;
+  }
+  .modal-title
+  {
+    color:red;
+  }
+  .modal-header .close {
+    color: white !important;
+  }
+  .modal-header {
+    border-bottom: 1px solid red !important;
+}

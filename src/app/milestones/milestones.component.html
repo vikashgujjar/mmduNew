@@ -1,0 +1,35 @@
+@if (componentData.component_sub[0].component_level1) {
+  <div [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+    <section class="main-element">
+      <div class="container">
+        <div class="widget-wrap">
+          <div class="widget-container"
+            style="margin-bottom: 25px !important; text-align: center !important;">
+            <div class="pdgmrgnspce">
+              <h2 class="uppercase">{{componentData.component_title}}
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container justify-content-center">
+        <div class="row w-100 g-4 justify-content-between">
+          @for (cl2 of componentData.component_sub[0].component_level1; track cl2) {
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12 CounterCol">
+              <span class="text-counter">
+                <span class="counter count">
+                  {{cl2.component_level1_title.split('_')[0] }}
+                </span>
+                <span>
+                  {{cl2.component_level1_title.split('_')[1] }}
+                </span>
+              </span>
+              <div class="counter-title">{{cl2.component_level2[0].component_level2_title}}
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+}

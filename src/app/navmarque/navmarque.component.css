@@ -1,0 +1,60 @@
+.main {
+  text-align: center;
+  
+
+  
+}
+
+.c1{
+  background-color: #cc1616;
+  padding-top:5px ;
+  padding-bottom: 5px;
+  color: #fff;
+
+}
+.c2{
+  
+  background: #000;
+  padding-top: 5px;
+  padding-bottom: 5px;color: #fff;
+
+  
+  
+}
+a {
+ 
+  text-decoration: none;
+  color: #fff;
+  
+
+}
+
+
+
+@media only screen and (min-width: 412px )and (max-width:915px){
+  .c1{
+    width: 20%;
+  }
+  .c2
+  {
+    font-size: 60%;
+    width: 90%;
+    padding-bottom: 0px;
+  
+  }
+  
+  
+  }
+  @media only screen and (max-width: 600px) {
+    .c1{
+    
+      width: 100% !important; 
+    }
+    .c2
+  {
+    font-size: 60%;
+    width: 100%;
+    padding-bottom: 0px;
+  
+  }
+  }

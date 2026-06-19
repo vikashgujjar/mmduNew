@@ -1,0 +1,224 @@
+
+/* Nearest Tourist Sights - Modern Premium Design */
+:host {
+    --primary-color: #9b0a0a; /* University Red */
+    --primary-light: #ffefef;
+    --secondary-color: #f39c12; /* Gold/Accent */
+    --text-main: #2c3e50;
+    --text-muted: #576574;
+    --bg-light: #f8f9fa;
+    --bg-white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.12);
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: block;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.tourist-section {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.tourist-section.alt-bg {
+    background-color: var(--bg-light);
+}
+
+.tourist-section.image-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+}
+
+.tourist-section.image-bg .section-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+    z-index: 1;
+}
+
+.tourist-section.image-bg .container {
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+.col-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.col-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Typography */
+.section-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--primary-light);
+    color: var(--primary-color);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.image-bg .section-tag {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    backdrop-filter: blur(5px);
+}
+
+.heading-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--text-main);
+    position: relative;
+}
+
+.image-bg .heading-title {
+    color: #fff;
+}
+
+.heading-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+.image-bg .heading-title::after {
+    background: var(--secondary-color);
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.image-bg .description {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Image Visuals */
+.image-wrapper {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-smooth);
+}
+
+.image-wrapper:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: var(--transition-smooth);
+}
+
+.image-wrapper:hover img {
+    transform: scale(1.1);
+}
+
+/* Carousel Overrides */
+.carousel {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+}
+
+.carousel-item img {
+    height: 450px;
+    object-fit: cover;
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 15px;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.carousel-control-prev:hover, .carousel-control-next:hover {
+    background: var(--primary-color);
+}
+
+/* Glass Card for Content on Image BG */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: var(--shadow-premium);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .tourist-section {
+        padding: 60px 0;
+    }
+    .row {
+        flex-direction: column;
+    }
+    .row.reverse {
+        flex-direction: column-reverse;
+    }
+    .heading-title {
+        font-size: 32px;
+    }
+    .carousel-item img {
+        height: 300px;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tourist-section {
+    animation: fadeIn 0.8s ease-out forwards;
+}

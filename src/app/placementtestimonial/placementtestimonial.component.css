@@ -1,0 +1,33 @@
+
+         *::before,
+         *::after {
+         box-sizing: content-box; 
+         }
+         body{
+         font-family: montserrat,Montserrat;
+         font-weight: 500;
+         background-color:#fff;
+         line-height: 1.42857143;
+         box-sizing: none;
+         }
+		 .element-title{
+		    color: #000;
+			font-family: montserrat,Montserrat;
+			font-size: 40px;
+			font-weight: 800;
+			text-transform: uppercase;
+			line-height: 1.6em;
+			text-align:center;
+		 }
+		 .heading-title{
+			    color: #e22328;
+				font-family: montserrat,Montserrat;
+				font-size: 24px !important;
+				font-weight: 800;
+				text-transform: uppercase;
+				line-height: 1.6em;
+				text-align:center;
+		 }
+		 .border-right{
+			border-right:2px solid #000!important;;
+		 }

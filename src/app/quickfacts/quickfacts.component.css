@@ -1,0 +1,46 @@
+body {
+    font-family: Montserrat;
+}
+
+.p-text {
+    font-size: 14px;
+}
+
+.dptfacts {
+    background-color: #cf0011;
+    color: #fff;
+    min-height: 84px;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 27px 0;
+}
+
+.dptfactstxt {
+    padding: 8px 10px;
+    line-height: 19px;
+    border-right: 1px solid #eee;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.dptfactsnum {
+    font-size: 24px;
+    font-weight: 600;
+    padding: 5px 0;
+    color: #232323;
+    line-height: 19px;
+}
+
+.no-padding {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.dptfactstxt span.dptfactsnum {
+    font-size: 14px !important;
+    color: #232323;
+    line-height: 19px !important;
+    font-weight: 300 !important;
+}

@@ -1,0 +1,231 @@
+@if (componentData.component_sub[0].component_level1) {
+  @for (getSec of componentData.component_sub; track getSec) {
+    @if (getSec.component_sub_title == 'textWithImg') {
+      <section class="innovationDetails py-5">
+        <div class="container">
+          <div class="row g-3">
+            <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+              <img loading="lazy" src="{{componentData.component_sub[0].component_level1[0].component_level1_link}}"
+                class="w-100 rounded-3 h-100" style="object-fit: cover;" alt="">
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-flex align-items-center">
+              <div>
+                <h6 class="card-title h3 fw-semibold mb-2">
+                  {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+                </h6>
+                @for (discription of componentData.component_sub[0].component_level1[0].component_level2; track discription) {
+                  <div
+                    >
+                    <p class="text-justify mb-2" [innerHTML]="discription.component_level2_title">
+                    </p>
+                  </div>
+                }
+                @if (componentData.component_sub[0].component_level1[0].component_level2[0].component_level3) {
+                  <i><b>{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</b></i>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+    @if (getSec.component_sub_title == 'listWithText' && getSec.component_level1) {
+      <section class="py-5" style="background-color: #f3f3f3;"
+        >
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              @for (listDetail of getSec.component_level1[0].component_level2; track listDetail) {
+                <p class="text-muted"
+                  >
+                  @if (listDetail.component_level2_link == 'heading') {
+                    <span
+                    class="card-title h3 fw-semibold mb-2 text-dark">{{listDetail.component_level2_title}}</span>
+                  } @else {
+                    {{listDetail.component_level2_title}}
+                  }
+                </p>
+              }
+              @for (listDetail of getSec.component_level1[0].component_level2; track listDetail) {
+                <ul class="m-0 ps-3">
+                  @for (listData of listDetail.component_level3; track listData) {
+                    @if (listData.component_level3_title) {
+                      <li class="text-muted">
+                        {{listData.component_level3_title}}
+                      </li>
+                    }
+                  }
+                </ul>
+                @for (listData of listDetail.component_level3; track listData) {
+                  @for (finalDetail of listData.component_level4; track finalDetail) {
+                    <p class="text-muted mt-3"
+                      >
+                      {{finalDetail.component_level4_title}}
+                    </p>
+                  }
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+    @if (getSec.component_sub_title == 'SliderWithText' && getSec.component_level1) {
+      <section class="py-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 d-flex align-items-center mb-3">
+              <div>
+                <h6 class="card-title h3 fw-semibold mb-2">
+                  Integration of IDEA Lab with existing facilities:
+                </h6>
+                <div>
+                  <p class="text-justify">
+                    Leveraging and expanding existing resources like FabLab, AI, Machine
+                    learning, IOT, Electric vehicles, Alternative energy sources etc
+                    integrating the IDEA Lab with existing facilities improves the overall
+                    educational experience for technological, economic, and social development.
+                    The lab offers practical, experimental space that fosters interdisciplinary
+                    collaboration, complementing traditional classrooms and research
+                    facilities. The IDEA Lab can easily integrate cutting-edge tools and
+                    technology into academic programs by coordinating with already-existing
+                    facilities. The facilities of the lab can also be used to supplement
+                    current research endeavours, encouraging interdisciplinary collaboration
+                    and creativity. This effort optimizes the use of available resources,
+                    fosters the exchange of knowledge to creates learning atmosphere. These
+                    resources will be integrated to enable the transformation of innovative
+                    ideas into working models and systems. The IDEA Lab becomes a focal point
+                    by combining with existing facilities, strengthening the educational
+                    framework and fostering an innovative and collaborative culture throughout
+                    the university.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="carouselCard card sahdow border-0 rounded-3 p-3">
+                <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                  <div class="carousel-inner">
+                    @for (Carousel of getSec.component_level1; track Carousel; let i = $index) {
+                      <div class="carousel-item" [ngClass]="{ 'active': i === 0 }"
+                        >
+                        <div class="row g-4">
+                          <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+                            <img loading="lazy" [src]="Carousel.component_level1_link"
+                              class="w-100 rounded-3"
+                              style="width: 100%; height: 400px;object-fit: contain;"
+                              alt="" />
+                          </div>
+                          <div
+                            class="col-lg-6 col-md-12 col-sm-12 col-12 d-flex align-items-center">
+                            <div>
+                              <h5 class="card-title h5 fw-bold mb-3">
+                                {{ Carousel.component_level1_title }}
+                              </h5>
+                              <ul class="m-0 ps-3">
+                                @for (indicator of Carousel.component_level2; track indicator) {
+                                  <li class="text-muted"
+                                    >
+                                    {{ indicator.component_level2_title }}
+                                  </li>
+                                }
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                  <button class="carousel-control-prev" type="button"
+                    data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next" type="button"
+                    data-bs-target="#carouselExampleControls" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+    @if (getSec.component_sub_title == 'textCard') {
+      <section class="increatableCenter py-5">
+        <div class="container">
+          <div class="row g-3">
+            @for (indicatorD of getSec.component_level1; track indicatorD) {
+              <div class="col-lg-4 col-md-6 col-12">
+                <div class="card sahdow border-0 rounded-3 p-3">
+                  <h5 class="card-title h4 fw-semibold text-danger">
+                  {{indicatorD.component_level1_title}}</h5>
+                  @for (indicator of indicatorD.component_level2; track indicator) {
+                    <p>
+                      {{indicator.component_level2_title}}
+                    </p>
+                  }
+                  <!-- <p class="m-0">Activities pics of Pre-Incubation Center at different institutes</p> -->
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+    @if (getSec.component_sub_title == 'facultyDetail') {
+      <section class="memebrCard py-5"
+        style="background-color: #f3f3f3;">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 mb-3">
+              <h6 class="card-title h3 fw-semibold mb-1">{{getSec.component_sub_link}}</h6>
+            </div>
+          </div>
+          <div class="row g-3">
+            @for (indicatorD of getSec.component_level1; track indicatorD) {
+              <div class="col-lg-3 col-md-6 col-sm-12 col-12"
+                >
+                <div class="card sahdow border-0 rounded-4 p-2">
+                  @if (indicatorD.component_level2[0].component_level2_link) {
+                    <img loading="lazy" src="{{indicatorD.component_level2[0].component_level2_link}}"
+                      class="rounded-3  mb-3"
+                      style="height: 280px;object-fit: cover;object-position:top;" alt=""
+                      >
+                  }
+                  <h6 class="card-title h6 fw-bold mb-1">{{indicatorD.component_level1_title}}
+                  </h6>
+                  <h6 class="card-title h6 fw-semibold mt-0 mb-0">{{indicatorD.component_level1_link}}
+                  </h6>
+                  <p class="m-0 text-danger">{{indicatorD.component_level2[0].component_level2_title}}
+                  </p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+    @if (getSec.component_sub_title == 'contactInfo') {
+      <section class="memebrCard"
+        [ngClass]="{'pb-5': getSec.component_sub_title === 'contactInfo', 'py-5': getSec.component_sub_title !== 'contactInfo'}"
+        style="background-color: #f3f3f3;">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 mt-0">
+              @for (indicatorD of getSec.component_level1; track indicatorD) {
+                @for (indicatorC of indicatorD.component_level2; track indicatorC) {
+                  <p class="text-muted">
+                    {{indicatorC.component_level2_title}}
+                  </p>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+  <section class="dptdetails InnerNavOuter">
+    <div class="container">
+      <div class="row dragscroll" style="cursor: grab; cursor : -o-grab; cursor : -moz-grab; cursor : -webkit-grab;">
+        @if (isCarouselLoaded) {
+        <div #owlCarousel class="owl-carousel owl-theme">
+          @for (cl1 of componentData?.component_sub?.[0]?.component_level1; track cl1) {
+            <div class="item">
+              <div class="InnerNavCard">
+                <!-- <a class="nav-link active" href="#">{{cl1.component_level1_title}}</a> -->
+                <a href="{{componentData?.pageurl}}#{{cl1?.component_level2?.[0]?.component_level2_link}}" class="InnerNavButton" id="BTN_{{cl1?.component_level2?.[0]?.component_level2_link}}">
+                  <img loading="lazy" src="{{cl1?.component_level1_link}}" alt="" class="m-auto">
+                  <p [innerHTML]="cl1?.component_level1_title"></p>
+                </a>
+              </div>
+            </div>
+          }
+        </div>
+        }
+        <!-- <div class="col-2 items" *ngFor="let cl1 of componentData.component_sub[0].component_level1; ">
+        <div class="InnerNavCard">
+          <a href="{{componentData.pageurl}}#{{cl1.component_level2[0].component_level2_link}}" class="InnerNavButton" id="BTN_{{cl1.component_level2[0].component_level2_link}}">
+            <img loading="lazy" src="{{cl1.component_level1_link}}" alt="">
+            <p [innerHTML]="cl1.component_level1_title"></p>
+          </a>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+}

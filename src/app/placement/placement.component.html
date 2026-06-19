@@ -1,0 +1,25 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="main-element" id="{{componentData.description2}}">
+    <div class="container">
+      <div class="heading-title">{{componentData.component_title}} </div>
+    </div>
+    <div class="container1">
+      <div class="row">
+        @for (cl2 of componentData.component_sub[0].component_level1; track cl2) {
+          <div class="col-md-4">
+            <span class="text-counter">
+              <span class="counterPlace">
+                {{cl2.component_level1_title.split('_')[0]}}
+              </span>
+              <span>
+                {{cl2.component_level1_title.split('_')[1]}}
+              </span>
+            </span>
+            <div class="counter-title">{{cl2.component_level2[0].component_level2_title}}
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

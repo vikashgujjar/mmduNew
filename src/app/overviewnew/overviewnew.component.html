@@ -1,0 +1,68 @@
+@if (componentData.description1 == 'headingwithicon') {
+@if (componentData.component_sub[0].component_level1) {
+<section class="element-d03f4ed hi-section">
+  <div class="container">
+    <div class="hi-block">
+
+      @if (componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_link) {
+      <a href="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_link}}">
+        <div class="hi-icon">
+          <i class="{{componentData.component_sub[0].component_level1[0].component_level1_link}}"></i>
+        </div>
+        <div class="hi-text">
+          <h2 class="hi-title">
+            {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+          </h2>
+        </div>
+      </a>
+      } @else {
+      <div class="hi-icon">
+        <i class="{{componentData.component_sub[0].component_level1[0].component_level1_link}}"></i>
+      </div>
+      <div class="hi-text">
+        <h2 class="hi-title">
+          {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+        </h2>
+      </div>
+      }
+
+    </div>
+  </div>
+</section>
+}
+
+} @else {
+@if (componentData.component_sub[0].component_level1) {
+<section class="element-d03f4ed ov-section mt-4 mb-3">
+  <div class="container">
+    @if(componentData.component_sub[0].component_level1[0].component_level1_title){
+    <div class="ov-head">
+      <div class="ov-bar"></div>
+      <h2 class="ov-title">
+        {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+      </h2>
+    </div>
+    }
+
+    <div class="ov-body-card">
+      <p innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}">
+      </p>
+    </div>
+
+    @if (componentData.description1 == 'S2') {
+    <div class="ov-action-strip">
+      <div class="ov-action-strip__text">
+        <strong>{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</strong>
+      </div>
+      <a href="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_link}}"
+        class="ov-btn heading-title2">
+        {{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}
+        <span class="ov-btn-arr">→</span>
+      </a>
+    </div>
+    }
+
+  </div>
+</section>
+}
+}

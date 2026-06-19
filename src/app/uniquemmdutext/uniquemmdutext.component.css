@@ -1,0 +1,49 @@
+body{
+    font-family: montserrat,Montserrat;
+    font-weight: 500;
+    }
+    .container{
+       width:1170px !important;
+    }
+.element-widget-container {
+padding: 10px 0 0;
+}
+.element-heading-title {
+color: #000;
+font-family: montserrat,Montserrat;
+font-size: 25px;
+font-weight: 700;
+text-transform: none;
+line-height: 1.6em;
+margin-bottom: 20px;
+}
+.element p{
+    font-size:14px;
+    text-align: justify;
+}
+.uni-txt {
+list-style: none;
+padding-left: 15px;
+font-family: montserrat;
+font-size: 14px;
+line-height: 25px;
+font-weight: 500;
+color:#000;
+}
+.uni-txt li {
+padding-bottom: 10px;
+}
+.uni-txt li::before {
+content: "\2022";
+color: #cf0011;
+font-weight: 700;
+display: inline-block;
+width: 1em;
+margin-left: -1em;
+font-size: 14px;
+}
+@media (max-width: 576px) {  
+    .container {
+        width: 100% !important;
+    }
+  }

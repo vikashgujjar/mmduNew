@@ -1,0 +1,177 @@
+<!-- <ng-container *ngIf="componentData.component_sub[0].component_level1">
+
+<section style="height: 100%;">
+  <div class="bxx">
+    <div class="row">
+      <div class="container">
+        <div class="section_title ">
+          <p innerHTML="{{componentData.component_title}}"></p>
+
+        </div>
+        <div class="section_title2">
+          <p innerHTML="{{componentData.description1}}" class="PreparingSubTitle"></p>
+        </div>
+
+      </div>
+
+    </div>
+    <div class=" container  mt-5 ">
+      <div class="row mb-5 ">
+        <div class="col-md-6 col-sx-6">
+          <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level1_link}}" alt="fac-image">
+
+        </div>
+        <div class="col-md-6 col-sx-6 container box d-flex" >
+          <div class="row"  >
+            <div class="col-md-4 col-4 PreparingDetails" *ngFor="let CL1 of componentData.component_sub[0].component_level1;let i=index" [ngClass]="{'box1':0===i%2,'box2':0!==i%2}">
+              <h3>
+                {{CL1.component_level1_title}}
+              </h3>
+              <p> {{CL1.component_level2[0].component_level2_title}}</p>
+            </div>
+
+
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+</ng-container> -->
+
+@if (componentData.component_sub[0].component_level1) {
+  <section class="conservativeDepartment" id="{{componentData.description2}}">
+    <div class="container">
+      <div class="row">
+        <div class="col-xxl-9 col-xl-9 col-lg-9 col-md-12 col-ms-12 col-12">
+          <div class="container">
+            <div class="widget-container" style="margin-bottom: 25px !important;">
+              <div class="pdgmrgnspce">
+                <h3 class="uppercase">{{componentData.component_title}}
+                  <span class="color_red">|</span> <span class="hdgtag">
+                  <!-- {{componentData.component_sub[0].component_level1[0].component_level1_title}} -->
+                </span>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="conservativeDepartmentContent me-lg-3 pe-lg-2">
+          <!-- <div class="DepartmentContentHeading">
+          <h2>Preparing You for The Real World
+          </h2>
+          <div class="title_art my-3">
+            MMDU
+          </div>
+        </div> -->
+        <div class="DepartmentContentcontent">
+          <p innerHTML="{{componentData.description1}}"></p>
+        </div>
+      </div>
+      <!-- <div class="row mt-4">
+      <div class="col-lg-4 col-md-12 col-sm-12 col-12 d-flex align-items-centers mb-4" *ngFor="let CL1 of componentData.component_sub[0].component_level1;">
+        <div class="PlacementCard text-center w-100">
+          <h3> {{CL1.component_level1_title}}</h3>
+          <p class="m-0">{{CL1.component_level2[0].component_level2_title}}</p>
+        </div>
+        <div class="PlacementCard text-center mt-4">
+          <h3>91%</h3>
+          <p class="m-0">OVERALL PLACEMENT HIGHEST PACKAGE OFFERED 21 LACS</p>
+        </div>
+        <div class="PlacementCard text-center mt-4">
+          <h3>91%</h3>
+          <p class="m-0">OVERALL PLACEMENT HIGHEST PACKAGE OFFERED 21 LACS</p>
+        </div>
+        <div class="PlacementCard text-center mt-4">
+          <h3>91%</h3>
+          <p class="m-0">OVERALL PLACEMENT HIGHEST PACKAGE OFFERED 21 LACS</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-12 col-sm-12 col-12 d-flex align-items-center">
+        <div class="w-100">
+          <div class="PlacementCard text-center mt-4">
+            <h3>150+</h3>
+            <p class="m-0">SMART CLASSES FULLY WI-FI CAMPUS</p>
+          </div>
+          <div class="PlacementCard text-center mt-4">
+            <p class="m-0">STUDENTS FROM <span class="red">40+</span> COUNTRIES</p>
+          </div>
+          <div class="PlacementCard text-center mt-4">
+            <p class="m-0">MORDEN SPORTS INFRASTRUCTURE</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-12 col-sm-12 col-12 d-flex align-items-center">
+        <div class="w-100">
+          <div class="PlacementCard text-center mt-4">
+            <h3>50+</h3>
+            <p class="m-0">HITECH LABS IN DIFFERENT DEPARTMENTSs</p>
+          </div>
+          <div class="PlacementCard text-center mt-4">
+            <h3>12</h3>
+            <p class="m-0">LIBRARIES INCLUDING ONE CENTRAL LIBRARY</p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+    <div class="row mt-4">
+      <div class="col-lg-4 col-md-12 col-sm-12 col-12">
+        <div class="PlacementCard text-center">
+          <h3>{{componentData.component_sub[0].component_level1[0].component_level1_title}}</h3>
+          <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title"></p>
+        </div>
+        <div class="PlacementCard text-center mt-4">
+          <h3>{{componentData.component_sub[0].component_level1[1].component_level1_title}}</h3>
+          <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[1].component_level2[0].component_level2_title"></p>
+        </div>
+        <div class="PlacementCard text-center mt-4">
+          <h3>{{componentData.component_sub[0].component_level1[2].component_level1_title}}</h3>
+          <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[2].component_level2[0].component_level2_title"></p>
+        </div>
+        <div class="PlacementCard text-center mt-4">
+          <h3>{{componentData.component_sub[0].component_level1[3].component_level1_title}}</h3>
+          <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[3].component_level2[0].component_level2_title"></p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-12 col-sm-12 col-12 d-flex align-items-end">
+        <div class="w-100">
+          <div class="PlacementCard text-center mt-4">
+            <h3>{{componentData.component_sub[0].component_level1[4].component_level1_title}}</h3>
+            <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[4].component_level2[0].component_level2_title"></p>
+          </div>
+          <div class="PlacementCard text-center mt-4">
+            <h3>{{componentData.component_sub[0].component_level1[5].component_level1_title}}</h3>
+            <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[5].component_level2[0].component_level2_title"></p>
+          </div>
+          <div class="PlacementCard text-center mt-4">
+            <h3>{{componentData.component_sub[0].component_level1[6].component_level1_title}}</h3>
+            <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[6].component_level2[0].component_level2_title"></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-12 col-sm-12 col-12 d-flex align-items-end">
+        <div class="w-100">
+          <div class="PlacementCard text-center mt-4">
+            <h3>{{componentData.component_sub[0].component_level1[8].component_level1_title}}</h3>
+            <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[8].component_level2[0].component_level2_title"></p>
+          </div>
+          <div class="PlacementCard text-center mt-4">
+            <h3>{{componentData.component_sub[0].component_level1[7].component_level1_title}}</h3>
+            <p class="m-0" [innerHTML]="componentData.component_sub[0].component_level1[7].component_level2[0].component_level2_title"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-12 col-ms-12 col-12 position-relative">
+    <div class="WorkMap">
+      <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level1_link}}" width="100%"/>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+}

@@ -1,0 +1,150 @@
+<!-- <section>
+  <div class="container">
+    <div class="row MobileDirectionFlip">
+      <div class="col-md-12 col-lg-6 mt-3 mb-5 ">
+        <iframe srcdoc="
+                <style>
+                  body, .full {
+                    width: 100%;
+                    height: 100%;
+                    margin: 0;
+                    position: absolute;
+                    display: flex;
+                    justify-content: center;
+                  }
+                </style>
+                <a
+                  href='https://www.youtube.com/embed/KaLusPAxTNQ?si=gQdB4--w7WjNRqmP?autoplay=1'
+                  class='full' onmouseover='this.click()'>
+                  <img loading="lazy"
+                      src='https://i.ytimg.com/vi/KaLusPAxTNQ/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-DoACuAiKAgwIABABGGUgSihDMA8=&rs=AOn4CLDy3D71BUFiiquKjxyNqP1YX7Niwg'
+                      class='full' style='object-fit: cover;'
+                    />
+                    <svg
+                      version='1.1'
+                      viewBox='0 0 68 48'
+                      width='68px'
+                      style='position: relative;'
+                    >
+                      <path d='M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z' fill='#f00'></path>
+                      <path d='M 45,24 27,14 27,34' fill='#fff'></path>
+                    </svg>
+                  </a>
+        " style="max-width: 640px; width: 100%; aspect-ratio: 16/9;" frameborder="0"></iframe>
+
+      </div>
+      <div class="col-md-12 col-lg-6 text mt-3 mb-3">
+
+        <h1 class="header-title1"
+          innerHTML="{{componentData.component_sub[1].component_level1[0].component_level1_title}}"></h1>
+        <h3 class="header_title2"
+          innerHTML="{{componentData.component_sub[1].component_level1[1].component_level1_title}}"></h3>
+        <p class="par1" innerHTML="{{componentData.component_sub[1].component_level1[2].component_level1_title}}"></p>
+        <a href="{{componentData.component_sub[1].component_level1[3].component_level1_link}}"> <button
+            class="btn view">{{componentData.component_sub[1].component_level1[3].component_level1_title}}</button></a>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<div class="about-one" id="about">
+  @if(componentData?.component_sub?.[0]?.component_level1) {
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="about-one__thumb wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='300ms'>
+          <div class="about-one__thumb__item">
+            @if(componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_link) {
+            <img [ngSrc]="componentData.component_sub[0].component_level1[0].component_level1_link" class="rounded-2"
+              sizes="(max-width: 768px) 100vw, 50vw" alt="solinom about" width="480" height="630">
+            }
+          </div>
+          <div class="about-one__thumb__line">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="about-one__thumb__element">
+            <div class="about-one__thumb__shape">
+              <a href="https://www.youtube.com/watch?v=KaLusPAxTNQ" target="_blank"
+                class="benefit-one__video__item aboutPlayer video-popup" aria-label="Play Video">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor"
+                    d="M6 4v16a1 1 0 0 0 1.524.852l13-8a1 1 0 0 0 0-1.704l-13-8A1 1 0 0 0 6 4" />
+                </svg>
+                <span class="sr-only">Play Video</span>
+              </a>
+              @if(componentData?.component_sub?.[0]?.component_level1?.[1]?.component_level1_link) {
+              <img [ngSrc]="componentData.component_sub[0].component_level1[1].component_level1_link" width="150"
+                height="313" sizes="150px" alt="solinom image">
+              }
+            </div>
+            <div class="about-one__thumb__shape-two" style="z-index: -1;">
+              <img loading="lazy" src="assets/image/shapes/about-shape-1-2.webp?5599" alt>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 d-flex align-items-center">
+        <div class="about-one__content wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='300ms'>
+          <div class="sec-title text-start">
+            @if(componentData?.component_sub?.[1]?.component_level1?.[0]?.component_level1_title) {
+            <p class="sec-title__tagline bw-split-in-right"
+              innerHTML="{{componentData.component_sub[1].component_level1[0].component_level1_title}}"></p>
+            }
+
+            @if(componentData?.component_sub?.[1]?.component_level1?.[1]?.component_level1_title) {
+            <h3 class="sec-title__title bw-split-in-up"
+              innerHTML="{{componentData.component_sub[1].component_level1[1].component_level1_title}}"></h3>
+            }
+          </div>
+
+          @if(componentData?.component_sub?.[1]?.component_level1?.[2]?.component_level1_title) {
+          <p class="about-one__content__text"
+            innerHTML="{{componentData.component_sub[1].component_level1[2].component_level1_title}}"></p>
+          }
+
+          <div class="about-one__feature">
+            @if(componentData?.component_sub?.[1]?.component_level1?.[0]?.component_level2?.length) {
+            @for (CL2 of componentData.component_sub[1].component_level1[0].component_level2; track CL2) {
+            <div class="about-one__feature__item">
+              <div class="about-one__feature__left">
+                <div class="about-one__feature__icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+                      <path d="M6.5 9h-1m5 0h-1m-3-3h-1m5 0h-1m9 9h-1m1-4h-1" />
+                      <path stroke-linejoin="round"
+                        d="M14 8v14h4c1.886 0 2.828 0 3.414-.586S22 19.886 22 18v-6c0-1.886 0-2.828-.586-3.414S19.886 8 18 8zm0 0c0-2.828 0-4.243-.879-5.121C12.243 2 10.828 2 8 2s-4.243 0-5.121.879C2 3.757 2 5.172 2 8v2" />
+                      <path
+                        d="M8.025 13.955a2 2 0 1 1-3.999-.002a2 2 0 0 1 3.999.002ZM2.07 20.21c1.058-1.628 2.739-2.238 3.955-2.237s2.847.609 3.906 2.237c.068.105.087.235.025.344c-.247.439-1.016 1.31-1.57 1.368c-.639.068-2.307.078-2.36.078s-1.773-.01-2.41-.078c-.556-.059-1.324-.929-1.572-1.368a.33.33 0 0 1 .026-.344Z" />
+                    </g>
+                  </svg>
+                </div>
+                <h4 class="about-one__feature__title" style="min-width: 270px;">
+                  <a href="javascript:void">
+                    {{ CL2?.component_level2_title }}
+                  </a>
+                </h4>
+              </div>
+              <p class="about-one__feature__text">
+                {{ CL2?.component_level2_link }}
+              </p>
+            </div>
+            }
+            }
+          </div>
+
+          @if(componentData?.component_sub?.[1]?.component_level1?.[3]?.component_level1_link) {
+          <a href="{{componentData.component_sub[1].component_level1[3].component_level1_link}}"
+            class="about-one__btn solinom-btn solinom-btn--base">
+            {{componentData.component_sub[1].component_level1[3].component_level1_title}}
+          </a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>

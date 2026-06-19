@@ -1,0 +1,24 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="element-d03f4ed" [hidden]="pageUrl !== '/centre-of-excellence'">
+  <div class="container">
+    @if (componentData.description1 =='S1') {
+    <h2 class="element-heading-title ml-4">{{componentData.component_title}}</h2>
+    }
+    <div class="row justify-content-center">
+      @for (cl1 of componentData.component_sub[0].component_level1 ; track cl1) {
+      <div class="col-6 col-sm-6 col-md-4 col-lg-3 mt-3">
+        <div class="element-image-box-wrapper">
+          <figure class="element-image-box-img">
+            <a href="{{cl1.component_level2[0].component_level2_link}}">
+              <img width="210" height="210" src="{{cl1.component_level1_link}}"
+                class="attachment-full size-full etpack-lazy-image jetpack-lazy-image--handled" alt="" loading="eager"
+                data-lazy-loaded="1">
+            </a>
+          </figure>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+}

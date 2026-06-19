@@ -1,0 +1,96 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="main-element" id="{{componentData.description2}}">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="widget-container">
+          <section class="dptoverviewbg" id="dptfacilities">
+            <div class="container">
+              <div class="row">
+                <div class="col-xs-12 pdgmrgnspce">
+                  <h3 class="uppercase">Academic Activities <span class="color_red">|</span> <span
+                      class="hdgtag">Maharishi Markandeshwar (Deemed to be University),
+                      Mullana</span></h3>
+                </div>
+              </div>
+              <div class="row dpttxtbg">
+                <div class="col-xs-12 bottom20 top20 no-padding ">
+                  <div class="board">
+                    <div class="board-inner">
+                      <!-- <div class="liner"> </div> -->
+                      <ul class="nav nav-tabs text-center facilities-tabs" id="myTab">
+                        <div class="liner">
+                        </div>
+                        @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+                        <li id="{{cl1.component_level1_link}}" class="academicactivity" data-toggle="tab"
+                          style="cursor:pointer" [ngClass]="(i === 0) ? 'active' : ''">
+                          <span class="facilities-active">{{cl1.component_level1_title}}</span>
+                          <a data-toggle="tab"
+                            href="{{componentData.pageurl}}#{{cl1.component_level2[0].component_level2_link}}"
+                            role="link" aria-expanded="true"
+                            (click)="$event.preventDefault()">
+                            <span class="round-tabs one"><i class="fa fa-circle"></i></span>
+                          </a>
+                        </li>
+                        }
+                      </ul>
+                    </div>
+                    <div class="tab-content padding_right25 padding_left25">
+                      @for (CL1 of componentData.component_sub[1].component_level1; track CL1; let i = $index) {
+                      <div class="tab-pane academicactivitydata fade show" id="{{CL1.component_level1_link}}data"
+                        [ngClass]="(i === 0) ? 'active' : ''">
+                        <div class="row dpttxtbg container">
+                          <div class="col-xs-12 bottom20 top20 ListWithTabTable overflow-auto">
+                            <table class="table table-bordered w-100">
+                              <thead>
+                                <tr>
+                                  <!-- <th>
+                                    Sr. No.
+                                  </th> -->
+                                  @for (cl3 of CL1.component_level2[0].component_level3; track cl3) {
+                                  @if (cl3.component_level3_title) {
+                                  <th class="text-nowrap">
+                                    {{cl3.component_level3_title}}
+                                  </th>
+                                  }
+                                  }
+                                  <!-- <th>
+                                  Description
+                                </th> -->
+                                </tr>
+                              </thead>
+                              <tbody>
+                                @for (cl2 of CL1.component_level2; track cl2) {
+                                <tr>
+                                  @for (cl3 of cl2.component_level3; track cl3) {
+                                  <td>
+                                    @if (cl3.component_level3_link == 'nowrap') {
+                                    <span class="text-nowrap">
+                                      {{cl3.component_level4[0].component_level4_title}}
+                                    </span>
+                                    } @else {
+                                    {{cl3.component_level4[0].component_level4_title}}
+                                    }
+                                  </td>
+                                  }
+                                </tr>
+                                }
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                      }
+                      <div class="clearfix">&nbsp;</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

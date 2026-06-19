@@ -1,0 +1,34 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section class="main-element" id="{{componentData?.description2}}">
+  <div class="container p-3">
+    <div class="row">
+      <div class="col-12">
+        <div class="pdgmrgnspce">
+          <h3 class="uppercase">{{componentData?.component_title}}
+            <span class="color_red">|</span> <span
+              class="hdgtag">{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title}}</span>
+          </h3>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-lg-4 mt-md-4">
+      @for (CL1 of componentData.component_sub[0].component_level1; track CL1) {
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mb-lg-0 mb-md-4 mb-4">
+        <div class="specialization-widget-container mb-3">
+          <div class="image-box-wrapper">
+            <figure class="image-box-img">
+              @if (CL1?.component_level2?.[0]) {
+              <img loading="lazy" width="400" height="267" src="{{CL1.component_level2[0].component_level2_link}}">
+              }
+            </figure>
+            <div class="image-box-content">
+              <h3 class="image-box-title"> {{CL1?.component_level2?.[0]?.component_level2_title}}</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+}

@@ -1,0 +1,33 @@
+<div class="parallax-wrapper">
+  <div class="back01 desktop-only py-5" id="component-id"
+    [style.background]="'url('+componentData.component_sub[0].component_level1[0].component_level1_link+')'">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-5 col-sm-12 col-12">
+          <div class="card p-3 rounded-3">
+            <h4 class="card-title text-center h4 fw-bold m-0">
+              {{componentData.component_sub[1].component_level1[0].component_level1_title}} <span style="color: #cc1616;">{{componentData.component_sub[1].component_level1[0].component_level1_link}}</span>
+            </h4>
+            <hr />
+            <marquee behavior="scroll" direction="up" height="250px" onmouseover="this.stop();"
+              onmouseout="this.start();">
+              <ul class="marqueelist">
+                @for (circular of componentData.component_sub[1].component_level1; track circular) {
+                  <li >
+                    <a href="{{circular.component_level2[0].component_level2_link}}?5" target="_blank">
+                      {{circular.component_level2[0].component_level2_title}}
+                    </a>
+                  </li>
+                }
+              </ul>
+            </marquee>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="back012 mobile-only" id="component-id-mb"
+    [style.background]="'url('+componentData.component_sub[0].component_level1[0].component_level1_link.replace('img','img_mb')+')'">
+  </div>
+</div>

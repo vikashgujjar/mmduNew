@@ -1,0 +1,41 @@
+
+body{
+	font-family: 'Montserrat', sans-serif;
+	overflow-x:hidden;
+}
+
+
+#top-nav-2 nav{
+background-color:#000000;
+}
+#top-nav-2 nav a{
+color:#ffffff;
+text-decoration:none;
+font-size:13px;
+}
+.social-icons-wrapper{
+	margin-left:10px;
+	margin-right:10px;
+}
+.social-icons-wrapper  .grid-item i {
+	margin-left:10px;
+	margin-right:10px;
+}
+.search-bar{
+	color: #fff;
+  }
+  button{
+	background-color:transparent;
+	color: #fff;
+  border-color: transparent;
+  }
+
+
+ 
+@media (max-width: 960px) 
+{
+	div#top-nav-2 
+	{
+		display: none;
+	}
+}

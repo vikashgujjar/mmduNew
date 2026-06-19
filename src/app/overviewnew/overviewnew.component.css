@@ -1,0 +1,206 @@
+/* ══ VARIANT A — headingwithicon ══ */
+.hi-section {
+    padding: 0 0;
+}
+
+.hi-block {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #f8f8f8;
+    border-left: 4px solid var(--solinom-base, #FF0000);
+    position: relative;
+    overflow: hidden;
+}
+
+/* diagonal stripe bg */
+.hi-block::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    bottom: 0;
+    width: 200px;
+    background: repeating-linear-gradient(-55deg,
+            rgba(255, 0, 0, .04) 0px, rgba(255, 0, 0, .04) 2px,
+            transparent 2px, transparent 14px);
+    pointer-events: none;
+}
+
+/* right cap */
+.hi-block::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--solinom-base, #FF0000);
+}
+
+.hi-block a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex: 1;
+    height: 64px;
+}
+
+.hi-block a:hover .hi-title {
+    color: var(--solinom-base, #FF0000);
+}
+
+.hi-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--solinom-base, #FF0000);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hi-icon i {
+    color: #fff;
+    font-size: 24px;
+}
+
+.hi-text {
+    flex: 1;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hi-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--solinom-text, #101D22);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+    font-family: var(--solinom-heading-font, "Plus Jakarta Sans", sans-serif);
+    transition: color 0.3s;
+}
+
+/* ══ VARIANT B — overview ══ */
+.ov-section {
+    padding: 40px 0 36px;
+}
+
+.ov-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #efefef;
+    position: relative;
+}
+
+.ov-head::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 64px;
+    height: 2px;
+    background: var(--solinom-base, #FF0000);
+}
+
+.ov-bar {
+    width: 4px;
+    background: var(--solinom-base, #FF0000);
+    flex-shrink: 0;
+    align-self: stretch;
+    min-height: 32px;
+}
+
+.ov-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--solinom-text, #101D22);
+    letter-spacing: 0.01em;
+    margin: 0;
+    line-height: 1.2;
+    font-family: var(--solinom-heading-font, "Plus Jakarta Sans", sans-serif);
+}
+
+.ov-body-card {
+    background: #fafafa;
+    border: 1px solid #f0f0f0;
+    border-left: 3px solid var(--solinom-base, #FF0000);
+    padding: 24px 28px;
+}
+
+.ov-body-card p {
+    font-size: 14.5px;
+    color: #5a5a5a;
+    line-height: 1.95;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* action strip (S2 only) */
+.ov-action-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--solinom-gray, #000929);
+    padding: 18px 28px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ov-action-strip__text {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .7);
+    letter-spacing: 0.02em;
+}
+
+.ov-action-strip__text strong {
+    color: #fff;
+    font-weight: 800;
+    display: block;
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.ov-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--solinom-base, #FF0000);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 26px;
+    transition: background 0.3s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ov-btn:hover {
+    background: #cc0000;
+    color: #fff;
+}
+
+.ov-btn-arr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, .2);
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.ov-btn:hover .ov-btn-arr {
+    transform: translateX(4px);
+}

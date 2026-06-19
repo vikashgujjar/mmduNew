@@ -1,0 +1,21 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="main-element" id="{{componentData.description2}}">
+    <div class="container">
+      <div class="widget-wrap institute_list_wraper">
+        <div class="widget-container title_wiget">
+          <div class="pdgmrgnspce">
+            <h3 class="uppercase">{{componentData.component_title}}
+              <span class="color_red">|</span> <span class="hdgtag">{{componentData.component_sub[0].component_level1[0].component_level1_title}} </span>
+            </h3>
+          </div>
+        </div>
+        <div class="widget-text-editor">
+          <div class="widget-container py-2">
+            <p innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}" ></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+

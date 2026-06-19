@@ -1,0 +1,9 @@
+.dynamic-sections {
+    display: block;
+}
+
+/* Optimization: Skip rendering for off-screen components to reduce Main Thread work */
+.dynamic-sections > ::ng-deep * {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 500px;
+}

@@ -1,0 +1,24 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="ResearchBanner"
+    [style.backgroundImage]="'url(' + componentData.component_sub[0].component_level1[0].component_level1_link + ')'">
+    <div class="ResearchOverlay">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="PageHeadgin text-center">
+              <h2>{{componentData.component_sub[0].component_level1[0].component_level1_title}}
+              </h2>
+              <p style="color:#fff; margin-top:20px;">
+                {{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}
+              </p>
+              <span
+              style="color:#fff;">{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</span><br>
+              <span
+              style="color:#fff;">{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level4[0].component_level4_title}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}

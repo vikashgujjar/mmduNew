@@ -1,0 +1,102 @@
+body{
+	font-family: 'Montserrat', sans-serif;
+	overflow-x:hidden;
+}
+#top-nav-1 nav{
+background-color:#F6E3AB;
+}
+#top-nav-1 nav a{
+color:#000000;
+text-decoration:none;
+font-size:13px;
+}
+#top-nav-1 .right-border {
+  border-right: 1px solid #000000;
+  line-height: 8px;
+  margin-top: 5px;
+  font-weight:bold;
+}
+
+#top-nav-2 nav{
+background-color:#000000;
+}
+#top-nav-2 nav a{
+color:#ffffff;
+text-decoration:none;
+font-size:13px;
+}
+
+/* adds some margin below the link sets  */
+ #main-nav .navbar .dropdown-menu div[class*="col"] {
+   margin-bottom:1rem;
+}
+#main-nav .bg-red{
+	margin-left:280px;
+	background-image:linear-gradient(110deg,rgba(255,255,255,0) 15%,#e22328 0%);
+}
+#main-nav .header-nav-link{
+	color:#ffffff !important;
+	font-weight:bold;
+}
+#main-nav .navbar .dropdown-menu {
+  border:none;
+  background-color:#ffffff!important;
+}
+
+/* breakpoint and up - mega dropdown styles */
+@media screen and (min-width: 992px) {
+  
+
+
+/* remove the padding from the nav-item and add some margin to give some breathing room on hovers */
+#main-nav .navbar .nav-item {
+  color:#000000;
+}
+
+/* makes the dropdown full width  */
+#main-nav .navbar .dropdown {position:static;}
+
+#main-nav .navbar .dropdown-menu {
+margin-top:20px;
+  width:90%;
+  left:13%;
+  right:0;
+/*  height of nav-item  */
+  top:40px;
+  display:block;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s, opacity 0.3s linear;
+  color:red !important;
+  
+}
+
+  /* shows the dropdown menu on hover */
+#main-nav .navbar .dropdown:hover .dropdown-menu, .navbar .dropdown .dropdown-menu:hover {
+  display:block;
+  visibility: visible;
+  opacity: 1;
+  transition: visibility 0s, opacity 0.3s linear;
+   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+}
+
+#main-nav .right-border {
+  padding: 0 18px;
+  display: inline-block;
+  border-right: 1px solid #ffffff;
+  line-height: 15px;
+  margin: 20px 0;
+  font-weight:bold;
+}
+#main-nav .navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 1.4rem;
+    padding-left: 1.4rem;
+}
+ #main-nav .exo-menu{
+	width: 100%;
+	float: left;
+	list-style: none;
+	position:relative;
+	background: #23364B;
+}
+}

@@ -1,0 +1,143 @@
+body {
+  font-family: montserrat, Montserrat;
+  font-weight: 500;
+}
+
+.title {
+  color: #e22328;
+  font-family: montserrat, Montserrat;
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.6em;
+  margin-top: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+.main-element {
+
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 20px 0 0;
+}
+
+.container1 {
+  max-width: 1170px;
+  display: flex;
+  margin-right: auto;
+  margin-left: auto;
+  position: relative;
+}
+
+.widget-container {
+  margin: 20px 0 10px;
+  padding: 0 0 0 10px;
+
+}
+
+.pdgmrgnspce {
+  padding: 0 !important;
+}
+
+.uppercase {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.color_red {
+  font-weight: normal;
+}
+
+.hdgtag {
+  font-size: 12px;
+  vertical-align: middle;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.col-md-4 {
+  display: inline-block;
+  margin-left: -10px;
+}
+
+.col-md-4 img {
+  width: 100%;
+  height: auto;
+}
+
+span.carousel-control-prev-icon {
+  position: relative;
+  bottom: 20px;
+  right: 40px;
+}
+
+span.carousel-control-next-icon {
+  position: relative;
+  bottom: 20px;
+}
+
+.section-text {
+  text-align: center;
+  background-color: #fff;
+  padding:10px;
+  color: #e22328;
+  font-weight: 600;
+}
+
+.carousel-inner .carousel-item {
+  width: 50%;
+  margin: auto;
+  float: inherit;
+}
+
+span.carousel-control-next-icon,
+span.carousel-control-prev-icon {
+  background-color: #000000c7;
+  height: 40px;
+  width: 40px;
+  background-size: 20px;
+  border-radius: 45px;
+  opacity: 1;
+  background-position: center;
+}
+
+.facilites {
+  background-color: #ebebeb;
+  padding: 60px 0 !important;
+}
+.facilites .item img 
+{
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+}
+.facilites .item p {
+  margin: 0 !important;
+  background: #fff;
+  padding: 10px;
+  color: #e22328;
+  font-size: 19px;
+  font-weight: 600;
+  text-transform: uppercase;
+  min-height: 77px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel img
+{
+  max-height: 380px;
+  min-height: 380px;
+  object-fit: cover;
+}
+
+
+
+@media (max-width: 767px) 
+{
+  .facilites {
+    background-color: #ebebeb;
+    padding: 10px 0 0 !important;
+  }
+}

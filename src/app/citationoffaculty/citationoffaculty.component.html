@@ -1,0 +1,52 @@
+@if (componentData && componentData.component_sub && componentData.component_sub[0]?.component_level1) {
+  <section class="faculty-section">
+    <div class="container">
+      <div class="faculty-grid">
+        @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+          <div class="faculty-card">
+            
+            <!-- Sharp Image Area with Sheen Effect -->
+            <div class="img-wrapper">
+              <img [src]="cl1.component_level1_link" 
+                   class="faculty-img" 
+                   [alt]="cl1.component_level1_title" 
+                   loading="lazy">
+            </div>
+
+            <!-- Elite Information Area -->
+            <div class="info-area">
+              <div class="faculty-designation">
+                {{ cl1.component_level2[0]?.component_level2_title }}
+              </div>
+              <h2 class="faculty-name">
+                {{ cl1.component_level1_title }}
+              </h2>
+              
+              <div class="faculty-data">
+                @if (cl1.component_level2[1]?.component_level2_title) {
+                  <div class="data-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>{{ cl1.component_level2[1].component_level2_title }}</span>
+                  </div>
+                }
+                @if (cl1.component_level2[2]?.component_level2_title) {
+                  <div class="data-item">
+                    <i class="fa-solid fa-award"></i>
+                    <span>{{ cl1.component_level2[2].component_level2_title }}</span>
+                  </div>
+                }
+              </div>
+
+              @if (cl1.component_level2[3]?.component_level2_title) {
+                <div class="citation-pill">
+                  {{ cl1.component_level2[3].component_level2_title }}
+                </div>
+              }
+            </div>
+
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

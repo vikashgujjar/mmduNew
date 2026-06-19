@@ -1,0 +1,17 @@
+{
+  "name": "mmdu",
+  "short_name": "mmdu",
+  "theme_color": "#0056b3",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "assets/image/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable any"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!-- <ng-container *ngIf="componentData.component_sub[0].component_level1">  -->
+<section class="OverviewCourses" id="{{componentData.description2}}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+                <div class="OverviewCoursesImg">
+                    <img loading="lazy" src="{{componentData.component_sub[0].component_level1[0].component_level1_link}}"
+                        alt="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_link}}"
+                        width="100%" height="100%">
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+                <div class="OverviewCoursesContent">
+                    <h1 [innerHTML]="componentData.component_sub[0].component_level1[0].component_level1_title"></h1>
+                    <h4
+                        [innerHTML]="componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title">
+                    </h4>
+                    <div class="title_art my-3" [innerHTML]="componentData.description1">
+                    </div>
+                    <p
+                        [innerHTML]="componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title">
+                    </p>
+
+                    <a href="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level4[0].component_level4_link}}"
+                        class="btn btn-primary">{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level4[0].component_level4_title}}&nbsp;&nbsp;<i
+                            aria-hidden="true" class="fas fa-angle-double-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

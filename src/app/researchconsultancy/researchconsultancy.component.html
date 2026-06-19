@@ -1,0 +1,44 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section class="rc-elegant-section">
+  <div class="container-fluid rc-container">
+    <div class="row g-4 justify-content-center">
+      @for (CL1 of componentData.component_sub[0].component_level1; track CL1; let i = $index) {
+      <div class="col-xl-2 col-lg-2 col-md-4 col-sm-6 col-12">
+
+        <a class="rc-box-link" 
+           [attr.href]="(CL1?.component_level2?.[0]?.component_level2_link && CL1?.component_level2?.[0]?.component_level2_link !== 'null' && CL1?.component_level2?.[0]?.component_level2_link !== '#') ? CL1?.component_level2?.[0]?.component_level2_link : null" 
+           [style.cursor]="(CL1?.component_level2?.[0]?.component_level2_link && CL1?.component_level2?.[0]?.component_level2_link !== 'null' && CL1?.component_level2?.[0]?.component_level2_link !== '#') ? 'pointer' : 'default'"
+           [attr.target]="(CL1?.component_level2?.[0]?.component_level2_link && CL1?.component_level2?.[0]?.component_level2_link !== 'null' && CL1?.component_level2?.[0]?.component_level2_link !== '#') ? '_blank' : null"
+           role="link">
+          <div class="rc-box">
+            <div class="rc-box-accent"></div>
+
+            <div class="rc-box-content">
+              <div class="rc-icon-container">
+                <img loading="lazy" class="rc-icon" src="{{CL1?.component_level1_link}}?5588"
+                  alt="{{CL1?.component_level2?.[0]?.component_level2_title}}">
+              </div>
+              <h3 class="rc-title">{{CL1?.component_level2?.[0]?.component_level2_title}}</h3>
+              <p class="rc-desc" innerHTML="{{CL1?.component_level2?.[1]?.component_level2_title}}"></p>
+            </div>
+
+            @if(CL1?.component_level2?.[0]?.component_level2_link && CL1?.component_level2?.[0]?.component_level2_link !== 'null' && CL1?.component_level2?.[0]?.component_level2_link !== '#') {
+            <div class="rc-box-footer">
+              <span class="rc-footer-text">Learn More</span>
+              <div class="rc-arrow-circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+            </div>
+            }
+          </div>
+        </a>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+}

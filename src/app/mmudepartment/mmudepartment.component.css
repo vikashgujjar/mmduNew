@@ -1,0 +1,109 @@
+section{
+    overflow-y: hidden;
+    overflow-x: hidden;
+    font-family: 'Montserrat';
+    background-color: #F1F2F3;
+}
+
+span{
+    color: #cc1616;
+}
+ul>li{
+    box-sizing: border-box;
+    text-size-adjust: 100%;
+    display: inline-block;
+    line-height: 25px;
+    list-style-position: outside;
+    border-right: 3px solid #000;
+    padding-left: 13px;
+    padding-right: 13px;
+    position: relative;
+    overflow-wrap: break-word;
+    text-align: center;
+    color: #006cb8;
+    text-transform: capitalize;
+    font-size: 20px;
+    height: 23px;
+ 
+    
+
+
+
+
+
+}
+ul>li>a{
+    text-decoration: none;
+ 
+    
+}
+
+
+.last{
+    border-right: none !important;
+}
+
+
+h3{
+    padding-top: 80px;
+    padding-bottom: 50px;
+text-align: center;
+padding-left: 20px;
+}
+ .cont1{
+    padding-left: 90px;
+    
+}
+.cont2{
+    padding-left: 100px;
+}
+
+.btn{
+    background-color: #cc1616;
+    color: #fff;
+    text-align: center;
+    margin-left: 400px;
+    width: 30%;
+}
+a::after {
+    content: "";
+    display: block;
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 3px;
+    width: 0px;
+    background-color: #006cb8;
+}
+a:hover::after {
+    width: 100%;
+    transition: all 0.4s;
+}
+
+
+@media only screen and (max-width: 600px) {
+
+ 
+h3{
+    font-size: 65%;
+    font-weight:bold;
+}
+ul>li{
+    font-size: 80%;
+
+}
+
+
+.cont1{
+    padding-left: 0px !important;
+    
+
+}
+    
+.cont2{
+    padding-left: 0px !important;
+    margin-top: -3.5px !important;
+    margin-bottom: -50px !important;
+
+}
+   }

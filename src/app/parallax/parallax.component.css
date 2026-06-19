@@ -1,0 +1,103 @@
+  .desktop-only {
+    display: block;
+  }
+  .mobile-only {
+    display: none;
+  }
+
+  @media (max-width: 500px) {
+    .desktop-only {
+      display: none;
+    }
+    .mobile-only {
+      display: block;
+    }
+  }
+
+  .back01 {
+    min-height: 400px;
+    position: relative;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat !important;
+    background-size: cover;
+    background-color: #000;
+    opacity: 0.9;
+  }
+  .back012{
+    height:150px !important;
+    position: relative;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat !important;
+    background-size: cover;
+    padding:15px;
+  }
+  .centered {
+
+
+    top: 20%;
+    text-align: center;
+
+
+
+    font-weight: 700;
+    font-size: 44px;
+
+
+    color: #fff;
+
+
+  }
+
+  .btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -10%);
+    -ms-transform: translate(-50%, -10%);
+    background-color: #cc1616;
+    color: white;
+    font-size: 16px;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 200px;
+    border-radius: 0;
+
+
+  }
+
+
+
+  .btn:hover{
+      color: #cc1616;
+      background-color: #fff;
+  }
+  .marqueelist,
+  .marqueelist li
+  {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+
+  .marqueelist li
+  {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #cdcdcd;
+  }
+
+  .marqueelist li a
+  {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+  }
+
+  .marqueelist li:hover a
+  {
+    color: #cc1616;
+  }

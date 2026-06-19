@@ -1,0 +1,22 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="element-d03f4ed">
+    <div class="container">
+      <div class="row">
+        @for (cl1 of componentData.component_sub[0].component_level1 ; track cl1) {
+          <div class="col-12 col-sm-12 col-md-4 col-lg-2 mt-3">
+            <div class="element-image-box-wrapper">
+              <figure class="element-image-box-img">
+                <img width="110" height="110" src="{{cl1.component_level1_link}}" class="attachment-full size-full etpack-lazy-image jetpack-lazy-image--handled" alt="" loading="eager" data-lazy-loaded="1">
+              </figure>
+              <div class="element-image-box-content">
+                @if (componentData.description1 =='S2') {
+                  <p class="element-image-box-description">{{cl1.component_level1_title}}</p>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,47 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section>
+  <div class="container">
+    <div class="element-widget-container" style="text-align: center;">
+      <h2 class="element-heading-title">
+        {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title}}</h2>
+    </div>
+    <div class="element">
+      <div class="element-widget-container">
+        <div>
+          <p
+            innerHTML="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level2_title}}">
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="element-widget-container">
+          <h4 class="element-heading-title">
+            {{componentData?.component_sub?.[1]?.component_level1?.[0]?.component_level1_title}}</h4>
+          <ul class="uni-txt">
+            @if (componentData?.component_sub?.[1]?.component_level1?.[0]?.component_level2) {
+            @for (cl2 of componentData.component_sub[1].component_level1[0].component_level2; track cl2) {
+            <li>{{cl2?.component_level2_title}}</li>
+            }
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="element-widget-container">
+          <h4 class="element-heading-title">
+            {{componentData?.component_sub?.[2]?.component_level1?.[0]?.component_level1_title}}</h4>
+          <ul class="uni-txt">
+            @if (componentData?.component_sub?.[2]?.component_level1?.[0]?.component_level2) {
+            @for (cl2 of componentData.component_sub[2].component_level1[0].component_level2; track cl2) {
+            <li>{{cl2?.component_level2_title}}</li>
+            }
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

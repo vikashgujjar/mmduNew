@@ -1,0 +1,179 @@
+body {
+	font-family: 'Poppins';
+}
+
+ul,
+li {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+}
+
+a {
+	text-decoration: none !important;
+}
+
+/*==section design ==*/
+.title_art {
+	font-size: 14px;
+	font-weight: 500;
+	text-transform: uppercase;
+	line-height: 22px;
+	font-family: 'Poppins';
+	color: #CF0011;
+	position: relative;
+	display: inline-block;
+	margin: auto;
+	padding: 0 50px;
+}
+.title_art h2{
+	font-size: 14px;
+}
+.title_art::after {
+	position: absolute;
+	content: "";
+	width: 40px;
+	height: 1px;
+	background: #CF0011;
+	left: 0%;
+	bottom: 0;
+	top: 0;
+	margin: auto 15px auto 0;
+}
+
+.title_art::before {
+	position: absolute;
+	content: "";
+	width: 40px;
+	height: 1px;
+	background: #CF0011;
+	right: 0%;
+	bottom: 0;
+	top: 0;
+	margin: auto 0 auto 15px;
+}
+
+.btn.btn-primary {
+	width: 140px;
+	-webkit-box-pack: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+	display: inline-flex;
+	font-family: 'Poppins';
+	font-size: 15px;
+	font-weight: 600;
+	background-color: #CF0011;
+	border-style: solid;
+	border-color: #CF0011;
+	border-width: 1px 1px 1px 1px;
+	border-radius: 5px 5px 5px 5px;
+	padding: 11px 0px 11px 0px;
+}
+
+.btn.btn-primary:hover {
+	background-color: transparent;
+	color: #CF0011;
+}
+
+section.curriculum {
+	background-color: #F7F7F7;
+	padding: 60px 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.TabButtonTriger ul {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+	border: none !important;
+}
+
+.TabButtonTriger ul li a {
+	color: #474747 !important;
+	font-size: 14px !important;
+	line-height: 20px !important;
+	font-weight: 600 !important;
+	margin: 5px !important;
+	border-style: solid !important;
+	border-width: 2px !important;
+	border-color: #c2c2c2 !important;
+	padding: 10px 20px !important;
+	display: block !important;
+	border-radius: 0 !important;
+}
+
+.TabButtonTriger ul li:hover,
+.TabButtonTriger ul li:hover a,
+.TabButtonTriger ul li a.TabTrigger.active {
+	border-color: #E22328 !important;
+	color: #E22328 !important;
+	transition: 0.5s !important;
+}
+
+.TabContentBody {
+	padding: 30px 0;
+}
+
+.UgCourseCard {
+  padding: 20px;
+  margin: 0;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #d9d9d9;
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: 30px;
+}
+
+.UgCourseCardHeading h3 a,
+.UgCourseCardHeading h3 {
+	font-size: 15px;
+	line-height: 1.2em;
+	color: #232323;
+	text-decoration: none;
+	font-weight: 600;
+	font-family: 'Poppins';
+}
+
+.UgCourseCardHeading h3 {
+	margin-bottom: 15px;
+}
+
+.UgCourseCardContent p {
+	color: #232323;
+	line-height: 20px;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.UgCourseCardDepartment h4 {
+	font-size: 15px;
+	line-height: 21.4286px;
+	margin: 0px 11px 0px 0px;
+	font-weight: 600;
+	font-family: 'Poppins';
+	color: #FF0000;
+}
+
+.UgCourseCardDepartment p {
+	color: #232323;
+	line-height: 20px;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.UgCourseCardHeading h3 a:hover,
+.UgCourseCardHeading h3:hover {
+	color: #FF0000;
+	text-decoration: underline;
+}
+

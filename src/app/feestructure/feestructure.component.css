@@ -1,0 +1,16 @@
+*{
+    box-sizing: border-box;
+    }
+
+    body{
+    font-family: Montserrat,Montserrat !important;
+    font-size:14px;
+    }
+
+    .container{
+    max-width:1170px !important;
+    }
+
+    .widget-wrap{
+    padding: 10px;
+    }

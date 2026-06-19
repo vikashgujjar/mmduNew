@@ -1,0 +1,354 @@
+<!-- Desktop/Tablet View -->
+@if (componentData && componentData.component_sub && componentData.component_sub[0] &&
+componentData.component_sub[0].component_level1) {
+<section class="element-c7a526e aiutabSec py-5">
+  <div [ngClass]="pageUrl === '/aiu-2026' ? 'container-fluid' : 'container'">
+    <div class="row no-gutters justify-content-center">
+      <div class="col-md-3 mb-3">
+        <ul class="nav nav-pills flex-column" id="myTab" role="tablist">
+          @for (level1 of componentData.component_sub[0].component_level1; track level1; let i = $index) {
+          <li class="nav-item" [ngStyle]="i > 0 ? {'margin-top': '8px'} : {}">
+            <a class="nav-link" [class.active]="activeTabIndex === i"
+              [id]="getTabId(level1.component_level1_title) + '-tab'" role="tab" style="cursor: pointer;"
+              (click)="setActiveTab(i)" [attr.aria-controls]="getTabId(level1.component_level1_title)"
+              [attr.aria-selected]="activeTabIndex === i">
+              {{level1.component_level1_title}}
+            </a>
+          </li>
+          }
+        </ul>
+      </div>
+      <!-- /.col-md-3 -->
+      <div class="col-md-6">
+        <div class="tab-content" id="myTabContent">
+          <!-- Dynamic Tab Panes -->
+          @for (level1 of componentData.component_sub[0].component_level1; track level1; let i = $index) {
+          <div class="tab-pane fade" [class.show]="activeTabIndex === i" [class.active]="activeTabIndex === i"
+            [id]="getTabId(level1.component_level1_title)" role="tabpanel"
+            [attr.aria-labelledby]="getTabId(level1.component_level1_title)">
+
+            <!-- Render Level 1 Link if exists -->
+            @if (level1.component_level1_link && level1.component_level1_link !== '' &&
+            !isImageLink(level1.component_level1_link)) {
+            <div class="mb-3">
+              <a [href]="level1.component_level1_link" target="_blank" rel="noopener" style="color: #d20021 !important;"
+                role="link">
+                <strong>{{level1.component_level1_title}}</strong>
+              </a>
+            </div>
+            }
+
+            <!-- Render Level 2 Content -->
+            @if (level1.component_level2 && level1.component_level2.length > 0) {
+            @for (level2 of level1.component_level2; track level2) {
+            <div class="mb-3">
+              <!-- Level 2 Title/Description (HTML content) -->
+              @if (level2.component_level2_title && level2.component_level2_title !== '') {
+              <div [innerHTML]="level2.component_level2_title" class="mb-3"></div>
+              }
+
+              <!-- Level 2 Direct Link (only if no level3 items) -->
+              @if (level2.component_level2_link && level2.component_level2_link !== '' &&
+              getValidLevel3Items(level2).length === 0) {
+              <a [href]="level2.component_level2_link" target="_blank" rel="noopener" style="color: #d20021 !important;"
+                role="link">
+                <strong>View Document</strong>
+              </a>
+              }
+
+              <!-- Render Level 3 Content -->
+              @if (level2.component_level3 && level2.component_level3.length > 0) {
+              @if (getValidLevel3Items(level2).length > 0) {
+              <!-- Single Level 3 Item with Link -->
+              @if (getValidLevel3Items(level2).length === 1 &&
+              getValidLevel3Items(level2)[0].component_level3_link &&
+              getValidLevel3Items(level2)[0].component_level3_link !== '') {
+              <a style="color: #d20021 !important;" [href]="getValidLevel3Items(level2)[0].component_level3_link"
+                target="_blank" rel="noopener" role="link">
+                <strong>{{getValidLevel3Items(level2)[0].component_level3_title}}</strong>
+              </a>
+              }
+              <!-- Single Level 3 Item with HTML Content (no link) -->
+              @else if (getValidLevel3Items(level2).length === 1 &&
+              (!getValidLevel3Items(level2)[0].component_level3_link ||
+              getValidLevel3Items(level2)[0].component_level3_link === '')) {
+              <div [innerHTML]="getValidLevel3Items(level2)[0].component_level3_title"></div>
+              }
+              <!-- Multiple Level 3 Items - Render as separate HTML and Table -->
+              @else if (getValidLevel3Items(level2).length > 1) {
+              @let separatedContent = separateLevel3Content(getValidLevel3Items(level2));
+
+              <!-- Render HTML content first (descriptions) -->
+              @if (separatedContent.htmlItems.length > 0) {
+              <div class="mb-3">
+                @for (htmlItem of separatedContent.htmlItems; track htmlItem) {
+                <div [innerHTML]="htmlItem.component_level3_title" class="mb-2"></div>
+                }
+              </div>
+              }
+
+              <!-- Render table items -->
+              @if (separatedContent.tableItems.length > 0) {
+              <table class="table table-bordered">
+                <tbody>
+                  @if (level2.component_level2_title && level2.component_level2_title !== '' &&
+                  !hasHtmlTags(level2.component_level2_title)) {
+                  <tr>
+                    <th style="background: #d20021; color: #ffffff;">
+                      {{level2.component_level2_title}}
+                    </th>
+                  </tr>
+                  }
+                  @for (level3 of separatedContent.tableItems; track level3) {
+                  <tr>
+                    <td>
+                      @if (level3.component_level3_link && level3.component_level3_link !== '') {
+                      <a [href]="level3.component_level3_link" target="_blank" rel="noopener" role="link">
+                        <span [innerHTML]="level3.component_level3_title"></span>
+                      </a>
+                      } @else {
+                      <span [innerHTML]="level3.component_level3_title"></span>
+                      }
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+              }
+              }
+
+              <!-- Render Level 4 Content if exists -->
+              @for (level3 of getValidLevel3Items(level2); track level3) {
+              @if (level3.component_level4 && level3.component_level4.length > 0) {
+              <div class="ml-3 mt-2">
+                @for (level4 of level3.component_level4; track level4) {
+                @if (level4.component_level4_title && level4.component_level4_title !== '') {
+                <div class="mb-2">
+                  @if (level4.component_level4_link && level4.component_level4_link !== '') {
+                  <a [href]="level4.component_level4_link" target="_blank" rel="noopener" role="link">
+                    <i class="fa fa-angle-right mr-2"></i>
+                    {{level4.component_level4_title}}
+                  </a>
+                  } @else {
+                  <span [innerHTML]="level4.component_level4_title"></span>
+                  }
+                </div>
+                }
+                }
+              </div>
+              }
+              }
+              }
+              }
+            </div>
+            }
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Sidebar Code -->
+      @if (componentData && componentData.component_sub && componentData.component_sub[1] &&
+      componentData.component_sub[1].component_level1) {
+      <div class="col-md-3 ps-lg-3">
+        @for (level1 of componentData.component_sub[1].component_level1; track level1; let i = $index) {
+        <div class="heading-title ml-4">
+          <!-- Level 1 with Direct Link (excluding images) -->
+          @if (level1.component_level1_link && level1.component_level1_link !== '' &&
+          !isImageLink(level1.component_level1_link)) {
+          <div class="mt-3">
+            <a [href]="level1.component_level1_link" target="_blank" role="link">
+              {{level1.component_level1_title}}
+            </a>
+          </div>
+          }
+          <!-- Level 1 with Level 2 Items -->
+          @else if (level1.component_level2 && level1.component_level2.length > 0) {
+          @if (getValidLevel2Items(level1).length > 0) {
+          <p class="mt-3">{{level1.component_level1_title}}</p>
+          <ul class="element-icon-list-items ml-4">
+            @for (level2 of getValidLevel2Items(level1); track level2) {
+            <li class="element-icon-list-item">
+              @if (level2.component_level2_link && level2.component_level2_link !== '') {
+              <a [href]="level2.component_level2_link" target="_blank" role="link">
+                <span class="element-icon-list-icon">
+                  <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+                </span>
+                <span class="element-icon-list-text">{{level2.component_level2_title}}</span>
+              </a>
+              } @else {
+              <span class="element-icon-list-text">{{level2.component_level2_title}}</span>
+              }
+            </li>
+            }
+          </ul>
+          }
+          }
+          <!-- Level 1 Title Only (no link, no level2) -->
+          @else if (!level1.component_level1_link || level1.component_level1_link === '' ||
+          isImageLink(level1.component_level1_link)) {
+          @if (level1.component_level1_title && level1.component_level1_title.trim() !== '') {
+          <p class="mt-3">{{level1.component_level1_title}}</p>
+          }
+          }
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+</section>
+}
+
+<!-- Mobile View -->
+@if (componentData && componentData.component_sub && componentData.component_sub[0] &&
+componentData.component_sub[0].component_level1) {
+<section class="element-c7a526ef my-5 d-lg-none d-md-none d-block">
+  <div class="row">
+    <div class="col-md-6">
+      <div id="accordion">
+        @for (level1 of componentData.component_sub[0].component_level1; track level1; let i = $index) {
+        <div class="card">
+          <div class="card-header" [id]="'heading' + (i + 1)">
+            <h5 class="mb-0">
+              <span class="text-link" data-bs-toggle="collapse" [attr.data-bs-target]="'#collapse' + (i + 1)"
+                [attr.aria-expanded]="i === 0" [attr.aria-controls]="'collapse' + (i + 1)" style="cursor: pointer;">
+                {{level1.component_level1_title}}
+              </span>
+            </h5>
+          </div>
+          <div [id]="'collapse' + (i + 1)" class="collapse" [class.show]="i === 0"
+            [attr.aria-labelledby]="'heading' + (i + 1)" data-bs-parent="#accordion">
+            <div class="card-body" style="text-align:justify; font-size:13px;">
+              <!-- Render Level 1 Link if exists -->
+              @if (level1.component_level1_link && level1.component_level1_link !== '' &&
+              !isImageLink(level1.component_level1_link)) {
+              <div class="mb-3">
+                <a [href]="level1.component_level1_link" target="_blank" rel="noopener"
+                  style="color: #d20021 !important;" role="link">
+                  <strong>{{level1.component_level1_title}}</strong>
+                </a>
+              </div>
+              }
+
+              <!-- Render Level 2 Content -->
+              @if (level1.component_level2 && level1.component_level2.length > 0) {
+              @for (level2 of level1.component_level2; track level2) {
+              <div class="mb-3">
+                @if (level2.component_level2_title && level2.component_level2_title !== '') {
+                <div [innerHTML]="level2.component_level2_title" class="mb-2"></div>
+                }
+
+                @if (level2.component_level2_link && level2.component_level2_link !== '' &&
+                (!level2.component_level3 || level2.component_level3.length === 0)) {
+                <a [href]="level2.component_level2_link" target="_blank" rel="noopener"
+                  style="color: #d20021 !important;" role="link">
+                  <strong>View Document</strong>
+                </a>
+                }
+
+                @if (level2.component_level3 && level2.component_level3.length > 0) {
+                @if (getValidLevel3Items(level2).length > 0) {
+                <!-- Single Level 3 Item with Link -->
+                @if (getValidLevel3Items(level2).length === 1 &&
+                getValidLevel3Items(level2)[0].component_level3_link &&
+                getValidLevel3Items(level2)[0].component_level3_link !== '') {
+                <a style="color: #d20021 !important;" [href]="getValidLevel3Items(level2)[0].component_level3_link"
+                  target="_blank" rel="noopener" role="link">
+                  <strong>{{getValidLevel3Items(level2)[0].component_level3_title}}</strong>
+                </a>
+                }
+                <!-- Single Level 3 Item with HTML Content -->
+                @else if (getValidLevel3Items(level2).length === 1) {
+                <div [innerHTML]="getValidLevel3Items(level2)[0].component_level3_title"></div>
+                }
+                <!-- Multiple Level 3 Items - Separate HTML and List -->
+                @else {
+                @let separatedContent = separateLevel3Content(getValidLevel3Items(level2));
+
+                <!-- Render HTML content first (descriptions) -->
+                @if (separatedContent.htmlItems.length > 0) {
+                <div class="mb-3">
+                  @for (htmlItem of separatedContent.htmlItems; track htmlItem) {
+                  <div [innerHTML]="htmlItem.component_level3_title" class="mb-2"></div>
+                  }
+                </div>
+                }
+
+                <!-- Render table/list items -->
+                @if (separatedContent.tableItems.length > 0) {
+                <ul class="list-unstyled">
+                  @for (level3 of separatedContent.tableItems; track level3) {
+                  <li class="mb-2">
+                    @if (level3.component_level3_link && level3.component_level3_link !== '') {
+                    <a [href]="level3.component_level3_link" target="_blank" rel="noopener" role="link">
+                      <i class="fa fa-long-arrow-right mr-2" aria-hidden="true"></i>
+                      <span [innerHTML]="level3.component_level3_title"></span>
+                    </a>
+                    } @else {
+                    <span [innerHTML]="level3.component_level3_title"></span>
+                    }
+                  </li>
+                  }
+                </ul>
+                }
+                }
+                }
+                }
+              </div>
+              }
+              }
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar -->
+  @if (componentData && componentData.component_sub && componentData.component_sub[1] &&
+  componentData.component_sub[1].component_level1) {
+  <div class="mt-4">
+    @for (level1 of componentData.component_sub[1].component_level1; track level1; let i = $index) {
+    <div>
+      @if (level1.component_level1_link && level1.component_level1_link !== '' &&
+      !isImageLink(level1.component_level1_link)) {
+      <div class="heading-title ml-3 mt-3">
+        <a [href]="level1.component_level1_link" target="_blank" role="link">
+          {{level1.component_level1_title}}
+        </a>
+      </div>
+      }
+      @else if (level1.component_level2 && level1.component_level2.length > 0) {
+      @if (getValidLevel2Items(level1).length > 0) {
+      <p class="mt-3 ml-3">{{level1.component_level1_title}}</p>
+      <ul class="element-icon-list-items ml-4">
+        @for (level2 of getValidLevel2Items(level1); track level2) {
+        <li class="element-icon-list-item">
+          @if (level2.component_level2_link && level2.component_level2_link !== '' &&
+          getValidLevel3Items(level2).length === 0) {
+          <a [href]="level2.component_level2_link" target="_blank" role="link">
+            <span class="element-icon-list-icon">
+              <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+            </span>
+            <span class="element-icon-list-text">{{level2.component_level2_title}}</span>
+          </a>
+          } @else {
+          <span class="element-icon-list-text">{{level2.component_level2_title}}</span>
+          }
+        </li>
+        }
+      </ul>
+      }
+      }
+      @else if (level1.component_level1_title && level1.component_level1_title.trim() !== '') {
+      <p class="mt-3 ml-3">{{level1.component_level1_title}}</p>
+      }
+    </div>
+    }
+  </div>
+  }
+</section>
+}

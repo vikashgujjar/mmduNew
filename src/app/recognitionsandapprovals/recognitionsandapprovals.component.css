@@ -1,0 +1,61 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box; 
+}
+
+         body{
+         font-family: montserrat,Montserrat;
+         font-weight: 500;
+         background-color:#fff;
+		 line-height: 1.42857143;
+		 box-sizing: none;
+         }
+         .element-d03f4ed {
+         position: relative;
+         padding: 40px 0;
+         }
+         .element-heading-title {
+          color: #000;
+          font-family: montserrat,Montserrat;
+          font-size: 25px;
+          font-weight: 700;
+          text-transform: none;
+          line-height: 1.6em;
+        }
+        
+		 .container{
+			max-width:1170px !important;
+		 }
+		 .element-widget-wrap {
+			width: 100%;
+			padding: 10px;
+		}
+         .element-image-box-wrapper {
+         text-align: center;
+         width:100% !important;
+         font-size:14px;
+         }
+         .element-image-box-wrapper .element-image-box-img {
+         width: 100%;
+         margin-bottom: 15px;
+		     display: inline-block;
+         }
+		 .element-image-box-content{
+		 width:100% !important;
+		     text-align: center;
+		 }
+		.col-sm-3 .col-md-3 .col-lg-3{
+			width:18% !important;
+		 }
+
+     @media (max-width: 767px) 
+     {
+      *,
+*::before,
+*::after {
+  box-sizing: border-box; 
+}
+     }
+
+     

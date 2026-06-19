@@ -1,0 +1,22 @@
+
+body{
+	font-family: 'Montserrat', sans-serif;
+	overflow-x:hidden;
+}
+#top-nav-1 nav{
+background-color:#F6E3AB;
+}
+#top-nav-1 nav a{
+color:#000000;
+text-decoration:none;
+font-size:13px;
+}
+#top-nav-1 .right-border {
+  border-right: 1px solid #000000;
+  line-height: 8px;
+  margin-top: 5px;
+  font-weight:bold;
+}
+
+
+ 

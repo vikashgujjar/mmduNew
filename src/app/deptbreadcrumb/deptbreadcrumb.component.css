@@ -1,0 +1,38 @@
+
+body{
+    font-family: montserrat,Montserrat;
+        font-weight: 500;
+    }
+    .dptbreadcrumb {
+        background-color: #dedede;
+        /* margin-top: -22px !important; */
+        
+    }
+    .breadcrumb {
+        padding: 8px 0px;
+        list-style: none;
+    }
+    ol.breadcrumb {
+        margin: 0;
+        background-color:transparent;
+    }
+    .breadcrumb li {
+        display: inline-block;
+    }
+    ol.breadcrumb .breadcrumb-item a,ol.breadcrumb .breadcrumb-item span  {
+        font-size: 12px;
+    }
+    .breadcrumb-item h1 {
+        font-size: 12px;
+        padding: 3px 15px;
+        margin: 0px;
+        color:#232323;
+    }
+    ol.breadcrumb .breadcrumb-item a,ol.breadcrumb .breadcrumb-item span  {
+        font-size: 12px;
+        box-shadow: none;
+        text-decoration: none;
+        color:#232323;
+    }
+    
+    

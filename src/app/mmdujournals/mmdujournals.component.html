@@ -1,0 +1,80 @@
+@if (componentData.component_sub[0].component_level1){
+@if (this.pageUrl !== '/institute-social-responsibility-isr') {
+<section class="mmduconsulting">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9 col-md-12 col-sm-12 col-12">
+        <div class="ConsultingContent">
+          <div class="PageHeading text-left mb-3">
+            <div class="heading-accent-bar"></div>
+            <h2>{{componentData.component_title}}</h2>
+          </div>
+          <div class="PageBodyContent">
+            <p
+              innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}">
+            </p>
+            <div class="content-bottom-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-12 col-sm-12 col-12 mt-4 mt-lg-0">
+        <div class="JournalsCarousel">
+          <owl-carousel-o [options]="customOptions">
+            @for (cl1 of componentData.component_sub[1].component_level1; track cl1) {
+            <ng-template carouselSlide [id]="cl1.component_level1_title">
+              <img loading="lazy" src="{{cl1.component_level1_link}}" class="d-block w-100" alt="{{cl1.component_level1_title}}">
+            </ng-template>
+            }
+          </owl-carousel-o>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+}
+@else {
+<section class="mmduconsulting">
+  <div class="container">
+    @if(componentData.component_name !== 'swapcomponent'){
+    <div class="row mb-5">
+      <div class="col-12">
+        <h1 class="w-100 text-center">
+          {{componentData.component_name}}
+        </h1>
+      </div>
+    </div>
+    }
+    <div class="row"
+      [ngClass]="componentData.component_name == 'swapcomponent' ? 'flex-lg-row-reverse flex-md-row-reverse flex-column-reverse' : ''">
+      <div class="col-lg-6 col-md-12 col-sm-12 col-12 d-flex align-items-center">
+        <div class="ConsultingContent">
+          <div class="PageHeading text-left mb-3">
+            <div class="heading-accent-bar"></div>
+            <h2>{{componentData.component_title}}</h2>
+          </div>
+          <div class="PageBodyContent">
+            <p
+              innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}">
+            </p>
+            <div class="content-bottom-line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+        <div class="JournalsCarousel">
+          <owl-carousel-o [options]="customOptions">
+            @for (cl1 of componentData.component_sub[1].component_level1; track cl1) {
+            <ng-template carouselSlide [id]="cl1.component_level1_title">
+              <img loading="lazy" src="{{cl1.component_level1_link}}" class="d-block w-100" alt="{{cl1.component_level1_title}}">
+            </ng-template>
+            }
+          </owl-carousel-o>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}
+}

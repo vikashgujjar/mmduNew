@@ -1,0 +1,129 @@
+body {
+    font-family: montserrat, Montserrat;
+    font-weight: 500;
+}
+
+.main-element {
+
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 10px 0 0;
+}
+
+.container {
+    max-width: 1170px;
+    margin-right: auto;
+    margin-left: auto;
+    position: relative;
+}
+
+.widget-container {
+    margin: 20px 0 10px;
+    padding: 0 0 0 10px;
+    margin-bottom: 20px !important;
+}
+
+.pdgmrgnspce {
+    padding: 0 !important;
+}
+
+.uppercase {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.color_red {
+    font-weight: normal;
+}
+
+.hdgtag {
+    font-size: 12px;
+    vertical-align: middle;
+    font-weight: 500;
+}
+
+.specialization-widget-container {
+    padding: 5px;
+    background-color: #fff;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #ebebeb;
+    box-shadow: 0 0 10px 0 rgb(0 0 0 / 26%);
+
+}
+
+.specialization-widget-container:hover {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #ebebeb;
+    box-shadow: 0 0 10px 0 transparent;
+}
+
+.image-box-wrapper {
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    text-align: center;
+}
+
+.image-box-img {
+    margin-bottom: 15px !important;
+    transition-duration: .3s;
+    margin: 0;
+    display: inline-block;
+    text-align: center;
+}
+
+.image-box-img img {
+    height: auto;
+    max-width: 100% !important;
+    border: none;
+    -webkit-border-radius: 0;
+    border-radius: 0;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+
+.image-box-title {
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.image-box-content {
+    width: 100%;
+}
+
+.col-25 {
+    width: 25% !important;
+    padding: 10px;
+}
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 480px) and (-webkit-min-device-pixel-ratio: 2) {
+    .col-25 {
+        width: 100% !important;
+    }
+}
+
+@media screen and (device-width: 360px) and (device-height: 640px) and (-webkit-device-pixel-ratio: 2) {
+    .col-25 {
+        width: 100% !important;
+    }
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (-webkit-min-device-pixel-ratio: 2) {
+    .col-25 {
+        width: 100% !important;
+    }
+}
+
+@media only screen and (max-width: 667px) {
+    .col-25 {
+        width: 100% !important;
+    }
+    .main-element 
+    {
+        padding-top: 30px;
+    }
+}
+

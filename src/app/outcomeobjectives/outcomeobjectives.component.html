@@ -1,0 +1,46 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="main-element PageSection OverViewSection ProgramObject"  id="{{componentData.description2}}">
+    <div class="ProgramObjectOvelay">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 col-md-12 col-sm-12 col-12 mt-lg-0 mt-md-5 mt-4 d-flex align-items-center">
+            <div class="SectionDetails ps-lg-4">
+              <h2 class="uppercase">
+                {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+              </h2>
+              <div class="SectionDiscription">
+                @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+                  <ul class="p-0 mt-3" >
+                    <li><i aria-hidden="true" class="fas fa-check-circle"></i> {{cl1.component_level2[0].component_level2_title}}</li>
+                  </ul>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+            <div class="OverViewImg">
+              <div class="FirstImg">
+                <img loading="lazy" src="{{componentData.component_sub[0].component_level1[0].component_level1_link}}" alt="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_link}}" width="100%">
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="SectionDetails ps-lg-4">
+              <h2 class="uppercase mt-4 pt-1">
+                {{componentData.component_sub[1].component_level1[0].component_level1_title}}
+              </h2>
+              <div class="SectionDiscription">
+                @for (cl1 of componentData.component_sub[1].component_level1; track cl1) {
+                  <ul class="p-0 mt-3">
+                    <li> <i aria-hidden="true" class="fas fa-check-circle"></i>{{cl1.component_level2[0].component_level2_title}}</li>
+                  </ul>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+

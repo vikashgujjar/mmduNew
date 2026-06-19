@@ -1,0 +1,244 @@
+<!-- ======= Footer ======= -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+
+        @for (csd of componentData.component_sub[0].component_level1; track csd) {
+        <div class="col-lg-2 col-md-6 footer-links cfs">
+          <h4>{{csd.component_level1_title}}</h4>
+          <ul>
+            @for (cl2 of csd.component_level2; track cl2) {
+            <li>
+              <svg style="vertical-align: middle; margin-right: 5px;" xmlns="http://www.w3.org/2000/svg" width="1em"
+                height="1em" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="red"
+                  d="m12.404 8.303l3.431 3.327c.22.213.22.527 0 .74l-6.63 6.43C8.79 19.201 8 18.958 8 18.43v-5.723z" />
+                <path fill="red" d="M8 11.293V5.57c0-.528.79-.771 1.205-.37l2.481 2.406z" opacity=".5" />
+              </svg>
+
+              @if (cl2.component_level2_link == 'showMessage') {
+              <a href="javascript:void" data-bs-toggle="modal"
+                data-bs-target="#attractiveModal">{{cl2.component_level2_title}}</a>
+              } @else {
+              @if (cl2.component_level2_link.split(':')[0]===('https')) {
+              <a href="{{cl2.component_level2_link}}">{{cl2.component_level2_title}}</a>
+              } @else {
+              <a routerLink="{{cl2.component_level2_link}}"
+                routerLinkActive="active-link">{{cl2.component_level2_title}}</a>
+              }
+              <ng-template #internalBlock1>
+                @if (cl2.component_level2_link.split(':')[0]===('http')) {
+                <a href="{{cl2.component_level2_link}}">{{cl2.component_level2_title}}</a>
+                } @else {
+                <a routerLink="{{cl2.component_level2_link}}"
+                  routerLinkActive="active-link">{{cl2.component_level2_title}}</a>
+                }
+              </ng-template>
+              }
+            </li>
+            }
+          </ul>
+        </div>
+        }
+
+
+        <div class="col-lg-2 col-md-6 footer-links">
+          <!-- The form -->
+
+
+          @for (csd of componentData.component_sub[1].component_level1; track csd) {
+          <div class="video-gallery mt-3 position-relative">
+            <a href="{{csd.component_level1_link}}" [attr.aria-label]="csd.component_level1_title"
+              style="position: absolute;top: 0;left: 0;bottom: 0;width: 100%;height: 100%;visibility: hidden;">
+              <span class="sr-only">{{csd.component_level1_title}}</span>
+            </a>
+            <button class="btn btn-light"><a
+                href="{{csd.component_level1_link}}">{{csd.component_level1_title}}</a></button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+              <path d="M0 0h24v24H0z" fill="none" />
+              <path fill="currentColor"
+                d="m12.404 8.303l3.431 3.327c.22.213.22.527 0 .74l-6.63 6.43C8.79 19.201 8 18.958 8 18.43v-5.723z" />
+              <path fill="currentColor" d="M8 11.293V5.57c0-.528.79-.771 1.205-.37l2.481 2.406z" opacity=".5" />
+            </svg>
+          </div>
+          }
+
+          <!-- <form class="example mt-3" action="action_page.php">
+      <input type="text" placeholder="Search.." name="search">
+      <button type="submit"><i class="fa-solid fa-search"></i></button>
+    </form> -->
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <hr style="border: 0.1px solid #d2d3d5;">
+
+  </div>
+
+  <div class="container">
+    <div class="row">
+
+      <div class="col-lg-6 col-md-6 footer-top">
+        <div class="footer-info">
+          @for (csd of componentData.component_sub[2].component_level1; track csd) {
+          <div>
+            <h3>{{csd.component_level1_title}}</h3>
+            @for (cl2 of csd.component_level2; track cl2) {
+            <p innerHTML="{{cl2.component_level2_title}}"></p>
+            }
+          </div>
+          }
+          <div>
+            <!-- <h3>{{componentData.component_sub[4].component_sub_id}}</h3> -->
+            <div class="social-links mt-3">
+              @for (CL5 of componentData.component_sub[4].component_level1[0].component_level2; track CL5) {
+              <a href="{{CL5.component_level2_link}}" target="_blank" [attr.aria-label]="CL5.component_level2_title">
+                @if(CL5.component_level2_title.includes('facebook')){
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+                    <path stroke-dasharray="24" d="M17 4l-2 0c-2.5 0 -4 1.5 -4 4v12">
+                      <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="24;0" />
+                    </path>
+                    <path stroke-dasharray="10" stroke-dashoffset="10" d="M8 12h7">
+                      <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" to="0" />
+                    </path>
+                  </g>
+                </svg>
+                }
+                @if(CL5.component_level2_title.includes('instagram')){
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                    <path stroke-dasharray="66"
+                      d="M16 3c2.76 0 5 2.24 5 5v8c0 2.76 -2.24 5 -5 5h-8c-2.76 0 -5 -2.24 -5 -5v-8c0 -2.76 2.24 -5 5 -5h4Z">
+                      <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="66;0" />
+                    </path>
+                    <path stroke-dasharray="28" stroke-dashoffset="28"
+                      d="M12 8c2.21 0 4 1.79 4 4c0 2.21 -1.79 4 -4 4c-2.21 0 -4 -1.79 -4 -4c0 -2.21 1.79 -4 4 -4">
+                      <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.7s" dur="0.6s" to="0" />
+                    </path>
+                  </g>
+                  <circle cx="17" cy="7" r="1.5" fill="currentColor" opacity="0">
+                    <animate fill="freeze" attributeName="opacity" begin="1.3s" dur="0.2s" to="1" />
+                  </circle>
+                </svg>
+                }
+
+                @if(CL5.component_level2_title.includes('linkedin')){
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <circle cx="4" cy="4" r="2" fill="currentColor" opacity="0">
+                    <animate fill="freeze" attributeName="opacity" dur="0.2s" to="1" />
+                  </circle>
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+                    <g stroke-dasharray="12" stroke-dashoffset="12">
+                      <path d="M4 10v10">
+                        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.2s" dur="0.2s" to="0" />
+                      </path>
+                      <path d="M10 10v10">
+                        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.5s" dur="0.2s" to="0" />
+                      </path>
+                    </g>
+                    <path stroke-dasharray="24" stroke-dashoffset="24"
+                      d="M10 15c0 -2.76 2.24 -5 5 -5c2.76 0 5 2.24 5 5v5">
+                      <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.7s" dur="0.3s" to="0" />
+                    </path>
+                  </g>
+                </svg>
+                }
+
+                @if(CL5.component_level2_title.includes('twitter')){
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="none" stroke="currentColor" stroke-dasharray="62" stroke-linecap="round"
+                    stroke-linejoin="round" stroke-width="2"
+                    d="M19.89 7.34c-0.09 0.33 -0.49 1.16 -1.17 1.95c-0.45 8.68 -8.87 11.5 -14.64 8.59c-0.79 -1.05 2.85 -0.62 4.18 -2.63c-5.03 -2.57 -4.63 -9.44 -3.62 -9.16c2.37 3.19 6.19 3.48 6.81 3.19c0 -0.73 -0.31 -2.32 1.41 -3.65c0.99 -0.71 3.06 -1.34 4.93 0.69c0.32 0.21 0.78 0.3 1.47 0.15c0.41 -0.21 0.95 -0.07 0.67 0.66Z">
+                    <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="62;0" />
+                  </path>
+                </svg>
+                }
+
+                @if(CL5.component_level2_title.includes('youtube')){
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="none" stroke="currentColor" stroke-dasharray="60" stroke-linecap="round"
+                    stroke-linejoin="round" stroke-width="2"
+                    d="M12 5c9 0 9 0 9 7c0 7 0 7 -9 7c-9 0 -9 0 -9 -7c0 -7 0 -7 9 -7Z">
+                    <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="60;0" />
+                  </path>
+                  <path fill="currentColor" d="M10 8.5l6 3.5l-6 3.5Z" opacity="0">
+                    <set fill="freeze" attributeName="opacity" begin="0.6s" to="1" />
+                    <animate fill="freeze" attributeName="d" begin="0.6s" dur="0.2s"
+                      values="M12 11l0 1l0 1Z;M10 8.5l6 3.5l-6 3.5Z" />
+                  </path>
+                </svg>
+                }
+
+                @if(CL5.component_level2_title.includes('whatsapp')){
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor"
+                    d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01m-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18l-3.12.82l.83-3.04l-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24c2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81c-.23-.08-.39-.12-.56.12c-.17.25-.64.81-.78.97c-.14.17-.29.19-.54.06c-.25-.12-1.05-.39-1.99-1.23c-.74-.66-1.23-1.47-1.38-1.72c-.14-.25-.02-.38.11-.51c.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31c-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74c.59.26 1.05.41 1.41.52c.59.19 1.13.16 1.56.1c.48-.07 1.47-.6 1.67-1.18c.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28" />
+                </svg>
+                }
+                <span class="sr-only">{{CL5.component_level2_title}}</span></a>
+              }
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-lg-6 col-md-6  mt-5 px-5" id="branches">
+        @for (csd of componentData.component_sub[3].component_level1; track csd) {
+        <div>
+          <p class="branch_heading">{{csd.component_level1_title}}</p>
+          <marquee width="60%" direction="up" height="100px" [scrollAmount]="2" onmouseover="this.stop();"
+            onmouseout="this.start();">
+            @for (cl2 of csd.component_level2; track cl2) {
+            <div>
+              <p class="branches_item"><a href="{{cl2.component_level2_link}}"
+                  target="_blank">{{cl2.component_level2_title}}</a></p>
+            </div>
+            }
+          </marquee>
+        </div>
+        }
+        <div>
+          <div class="copyright">
+            &copy; Copyright <strong><span>MM(DU)</span></strong>. All Rights Reserved
+          </div>
+          <div class="credits">
+            Designed by <a>IT CELL MM(DU)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</footer><!-- End Footer -->
+
+<div class="modal fade messageModal fade align-items-center justify-content-center" id="attractiveModal" tabindex="-1"
+  aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 40%;">
+    <div class="modal-content">
+      <div class="modal-header d-flex align-items-center">
+        <h5 class="modal-title" id="modalLabel">Use of Information</h5>
+        <button type="button" class="btn-close m-0" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="m-0">We use your information to communicate with you effectively. This includes responding to
+          inquiries, providing customer support, sharing important updates about our services, and—where consent is
+          given—delivering marketing messages via SMS, email, WhatsApp, RCS, and voice calls.</p>
+
+      </div>
+    </div>
+  </div>
+</div>

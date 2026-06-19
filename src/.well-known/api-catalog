@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://web.mm-edu.in/api/v1/mmdu_web_data",
+      "service-doc": [
+        {
+          "href": "https://www.mmumullana.org",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://www.mmumullana.org",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

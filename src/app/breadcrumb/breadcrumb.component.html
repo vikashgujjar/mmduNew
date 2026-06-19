@@ -1,0 +1,25 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="dptbreadcrumb">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/" rel="nofollow"
+            role="link">{{componentData.component_sub[0].component_level1[0].component_level1_title}} </a></li>
+        <li class="breadcrumb-item">
+          <span>{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}
+          </span>
+        </li>
+        @if
+        (componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title)
+        {
+        <li class="breadcrumb-item">
+          <span>
+            {{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}
+          </span>
+        </li>
+        }
+      </ol>
+    </nav>
+  </div>
+</section>
+}

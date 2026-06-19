@@ -1,0 +1,36 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="main-element mt-4" id="{{componentData.description2}}">
+    <div class="container">
+      <div class="widget-wrap">
+        <div class="widget-container">
+          <div class="pdgmrgnspce">
+            <h3 class="uppercase">{{componentData.component_title}}
+              <!-- <span class="color_red">|</span> <span class="hdgtag"> features</span> -->
+            </h3>
+          </div>
+        </div>
+        <div class="widget-text-editor">
+          <div class="widget-container1" >
+            @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+              <ul >
+                <li>{{cl1.component_level2[0].component_level2_title}}
+                </li>
+                <!-- <li>State-of-the-art laboratories with highly sophisticated instruments and pilot plant laboratory for solid dosage forms
+              </li>
+              <li>State-of-the-art laboratories with highly sophisticated instruments and pilot plant laboratory for solid dosage forms
+              </li> -->
+            </ul>
+          }
+          @if (componentData.description1 =='S2') {
+            <div class="element-button-wrapper">
+              <a href="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_link}}" class="element-button" role="link">
+                <span>{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</span>
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

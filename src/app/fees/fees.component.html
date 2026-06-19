@@ -1,0 +1,78 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="curriculum"  id="{{componentData.description2}}">
+    <div class="container">
+      <div class="FeeTable">
+        <div class="row">
+          <div class="col-12">
+            <div class="w-100 CurriclumContent text-center">
+              <h2 class="m-0">FEES</h2>
+              <div class="title_art my-3">
+                MM(DU)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12" style="overflow-x:scroll !important;">
+            <table border="1" cellpadding="0" cellspacing="0" class="table table-bordered table-striped mt-4 mb-0"
+              style="background:white;">
+              <tbody>
+                <tr>
+                  <td align="center" rowspan="3" valign="center">Course</td>
+                  <td align="center" colspan="3">Course Fee&nbsp;</td>
+                </tr>
+                <tr>
+                  <td align="center">Indian (INR)</td>
+                  <td align="center" colspan="2" rowspan="2">International (USD)</td>
+                </tr>
+                <tr>
+                  <td>
+                    <table height="100%" width="100%">
+                      <tbody>
+                        <tr>
+                          <td align="center" width="50%">Tuition Fee</td>
+                          <td align="center">Development Fee</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="text-align: center;">{{componentData.component_sub[0].component_level1[0].component_level1_title}}</td>
+                  <td>
+                    <table height="100%" width="100%">
+                      <tbody>
+                        <tr>
+                          <td style="text-align: center;" width="50%">{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}</td>
+                          <td style="text-align: center;">{{componentData.component_sub[0].component_level1[0].component_level2[1].component_level2_title}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                  <td style="text-align: center;">{{componentData.component_sub[0].component_level1[0].component_level2[2].component_level2_title}}</td>
+                </tr>
+                <tr>
+                  <td colspan="4" style="padding:20px 45px;">
+                    <p><strong>Note:</strong></p>
+                    <ol style="list-style: disc;" class="TableList">
+                      <li class="active">The Fee will have to be deposited at the time of Counselling.</li>
+                      <li>University Charges will be extra as per University norms.</li>
+                      <li>Fee once paid shall not be refunded under any circumstances.</li>
+                      <li>There will be an annual increase of 7% in tuition fees.</li>
+                      <li>Students Fund for all the students is Rs 2,000/- p.a.</li>
+                      <li>Lifetime Alumni Membership fee is Rs 4,000/-.</li>
+                      <li>Hostel &amp; Transport Charges will be extra.</li>
+                      <li>Students who wish to leave the Institute mid-stream, will have to deposit the fee for the
+                        remaining period of the course as per judgement of the Hon'ble Supreme Court in the case of
+                      Islamic Academy of Education and others Vs State of Karnataka &amp; PA lnamdar case.</li>
+                    </ol>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}

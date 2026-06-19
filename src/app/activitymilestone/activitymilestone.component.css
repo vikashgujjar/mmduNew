@@ -1,0 +1,16 @@
+
+         body{
+            font-family: montserrat,Montserrat;
+            font-weight: 500;
+            background-color:#fff;
+            
+            }
+            .container{
+               width:1170px !important;
+            }
+   .table>tbody>tr>td {
+       padding: 8px !important;
+       line-height: 1.42857143;
+       font-size:14px !important;
+       vertical-align: top;
+       }

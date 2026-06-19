@@ -1,0 +1,99 @@
+.ProgramObject {
+    background-image: url(http://techneuvo.in/mmdu/wp-content/uploads/2022/06/engineer-constructor-designer-architect-creating-new-component-cad-program-working-business-office-industrial-woman-employee-studying-prototype-idea-showing-cad-software-device-display.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.ProgramObjectOvelay {
+    background-color: transparent;
+    background-image: linear-gradient(150deg, #F7A600 0%, #f2295b 100%);
+    opacity: 0.9;
+
+    padding: 60px 0;
+}
+
+.LeftImgCol img {
+    max-width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 5px 5px 5px 5px;
+}
+
+.RightImgCol img {
+    height: 260px;
+    object-fit: cover;
+    border-radius: 5px 5px 5px 5px;
+}
+
+.SectionDetails h2 {
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 28px;
+    margin-bottom: 10px;
+}
+
+.TitleDivider {
+    display: inline-flex;
+    width: auto;
+    margin: 15px 0;
+    text-align: center;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    padding: 0 45px;
+}
+
+.TitleDivider:after {
+    position: absolute;
+    content: "";
+    width: 35px;
+    left: 0;
+    border-top: 1px solid #cf0011;
+    display: block;
+}
+
+.TitleDivider:before {
+    position: absolute;
+    content: "";
+    width: 35px;
+    right: 0;
+    border-top: 1px solid #cf0011;
+    display: block;
+}
+
+.TitleDivider span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #cf0011;
+    text-transform: uppercase;
+    line-height: 22px;
+}
+
+.SectionDiscription ul li {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 25px;
+    margin: 0;
+    padding-bottom: calc(10px/2);
+    display: flex;
+    align-items: center;
+}
+
+.SectionDiscription ul li i {
+    margin-right: 15px;
+}
+
+.SectionDiscription ul li:not(:last-child) {
+    margin-bottom: 10px;
+}
+
+@media (max-width:767px) {
+    .ProgramObjectOvelay {
+        padding: 40px 0 40px 0 !important;
+    }
+}

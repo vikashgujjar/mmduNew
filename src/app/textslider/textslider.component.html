@@ -1,0 +1,40 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section class="ResearchBanner">
+  <div class="ResearchOverlay">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="PageHeadgin text-center">
+            @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title) {
+            <h2>{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title}}</h2>
+            }
+
+            @if
+            (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level2_title) {
+            <p style="color:#fff; margin-top:20px;">
+              {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level2_title}}
+            </p>
+            }
+
+            @if
+            (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3?.[0]?.component_level3_title)
+            {
+            <span style="color:#fff;">
+              {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3?.[0]?.component_level3_title}}
+            </span><br>
+            }
+
+            @if
+            (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3?.[0]?.component_level4?.[0]?.component_level4_title)
+            {
+            <span style="color:#fff;">
+              {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3?.[0]?.component_level4?.[0]?.component_level4_title}}
+            </span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

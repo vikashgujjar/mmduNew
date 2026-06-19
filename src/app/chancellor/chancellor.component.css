@@ -1,0 +1,87 @@
+
+.chancellor{
+    background-image: url(https://web.mm-edu.in/uploads/web_mullana/chbackground.webp);
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: 'Montserrat';
+}
+
+
+
+.how-img 
+{
+    text-align: center;
+}
+.how-img img{
+    width: 80%;
+}
+h3{
+    color: #cc1616;
+    font-weight: bold;
+    font-size: 40px;
+    display: block;
+}
+
+.text{
+    padding-top: 100px;
+}
+
+.text>p{
+    color:#fff;
+    font-size: 16px;
+    
+}
+
+
+
+.btn{
+    background-color: #cc1616;
+    color: #fff;
+    margin-left: 5px;
+    height: 40px;
+   
+    
+   
+    
+}
+
+
+
+@media only screen and (max-width: 480px) {
+  
+.text{
+    margin-top: -0.1% !important;
+}
+    .text>p{
+    font-size: 60%;
+        text-align: center;
+        font-weight: bold;
+        
+    
+    
+    
+
+}
+
+    .text>h3{
+        font-size: 100%;
+        text-align: center;
+        font-weight: bold;
+
+    }
+    
+  }
+
+  @media only screen and (max-width: 768px){
+      
+    .how-img img{
+        width:40%;
+        padding-bottom: 0px;
+    }
+    .text{
+
+    padding-top: 3px;
+    text-align: center;
+    }
+
+  }

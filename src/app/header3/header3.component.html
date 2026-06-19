@@ -1,0 +1,244 @@
+<nav class="navbar sticky-top navbar-expand-lg on_mobile" id="desktop_nav_dropdown">
+  <div class="container bg-red p-2">
+    <button class="navbar-toggler toggle-btn collapsed" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="my-2 mx-2 close">X</span>
+      <span class="navbar-toggler-icon"><i class="fa fa-bars my-1 mx-1"></i></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav border-tab" id="on_desktop">
+        @for (CL1 of componentData.component_sub[0].component_level1; track CL1) {
+        <li class="nav-item">
+          <div class="dropdown">
+            <a class="nav-link header_link_2 right-border d-inline-flex" href="#" id="dropdownMenuButton1"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              {{CL1.component_level1_title}} <!--title L1-->
+            </a>
+            <div class="dropdown-menu full-dropdown-academics" aria-labelledby="navbarDropdown">
+              <ul class="border-right col-sm-4">
+                @for (CL2 of CL1.component_level2; track CL2; let i = $index) {
+                <li class="active">
+                  <a class="dropdown-item L1 " id="L1_{{CL2.component_level2_id}}"
+                    href="#">{{CL2.component_level2_title}}</a>
+                </li>
+                }
+              </ul>
+              <div class="col-sm-4 border-right">
+                @for (CL2 of CL1.component_level2; track CL2; let i = $index) {
+                <ul class="megamenu1 submenu demo scroll" id="L2_{{CL2.component_level2_id}}">
+                  @for (CL3 of CL2.component_level3; track CL3) {
+                  <li>
+                    <h5 class="font-heading">{{CL3.component_level3_title}}</h5>
+                    <ul>
+                      <li><a class="dropdown-item" href="#">Another action L4</a></li>
+                      <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                      <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                      <li><a class="dropdown-item" href="#">Mega Menu Link</a></li>
+                    </ul>
+                  </li>
+                  }
+                </ul>
+                }
+              </div>
+              <div class="col-sm-4">
+                <img loading="lazy"
+                  src="https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8dmlld3xlbnwwfHwwfHw%3D&w=1000&q=80"
+                  height="540px" width="100%" style="margin-left:6px;">
+              </div>
+            </div>
+          </div>
+        </li>
+        }
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!---header off canvas--->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark container-fluid mobile-visibility on_desktop">
+  <div class="d-flex" style="margin-left:50px;">
+    <a href="#" class="icon-text"><i class="fa fa-phone-square fa-1x" aria-hidden="true"
+        style="color:white; margin-top: 10px;"></i> +91889000079</a>&nbsp;&nbsp;&nbsp;
+    <a class="whatsapp desktop_whatsapp icon-text" href="#"><i class="fa fa-whatsapp"></i>+91889000079</a>
+  </div>
+</nav>
+<div class="on_desktop">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow" id="on_mobile_view">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><img loading="lazy" src="assets/image/logo.webp" alt="" width="28%"></a>
+      <button class="navbar-toggler collapsed toggle-btn" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbar-content">
+        <span><i class="fa fa-bars my-1 mx-1"></i></span>
+      </button>
+      <div class="collapse navbar-collapse offcanvas-body" id="navbar-content">
+        <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item dropdown open">
+            <a class="nav-link" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">About Us
+              <span class="toggle-sub-menu">
+                <i class="fa fa-plus icon-nav text-center cv"></i>
+              </span>
+            </a>
+            <ul class="dropdown-menu shadow">
+              <li class="dropstart">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown">Get Started
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Third level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 4</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+              <li class="dropend">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown" data-bs-auto-close="outside">Leadership
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Second level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+              <li class="dropend">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown" data-bs-auto-close="outside">Adminstration
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Second level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">Admission
+              <span class="toggle-sub-menu">
+                <i class="fa fa-plus icon-nav text-center cv"></i>
+              </span>
+            </a>
+            <ul class="dropdown-menu shadow">
+              <li class="dropstart">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown">Admission Procedure
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Third level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 4</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+              <li class="dropend">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown" data-bs-auto-close="outside">Prospectus
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Second level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+              <li class="dropend">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown" data-bs-auto-close="outside">Further Details
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Second level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">Academics
+              <span class="toggle-sub-menu">
+                <i class="fa fa-plus icon-nav text-center cv"></i>
+              </span>
+            </a>
+            <ul class="dropdown-menu shadow">
+              <li class="dropstart">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown">Engineering
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Third level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 4</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+              <li class="dropend">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown" data-bs-auto-close="outside">Hotel
+                  Management
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Second level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+              <li class="dropend">
+                <a href="#" class="dropdown-item" data-bs-toggle="dropdown" data-bs-auto-close="outside">Management
+                  <span class="toggle-sub-menu">
+                    <i class="fa fa-plus icon-nav text-center cv"></i>
+                  </span>
+                </a>
+                <ul class="dropdown-menu shadow">
+                  <li><a class="dropdown-item" href=""> Second level 1</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 2</a></li>
+                  <li><a class="dropdown-item" href=""> Second level 3</a></li>
+                  <li><a class="dropdown-item" href=""> Third level 5</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Campus Life</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Placement</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Unique&#64;MM(DU)</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>

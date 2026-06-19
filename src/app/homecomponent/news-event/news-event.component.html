@@ -1,0 +1,57 @@
+<section class="blog-one" id="blog">
+  <div class="container">
+    <div class="sec-title text-center">
+      <p class="sec-title__tagline bw-split-in-right">Latest News</p>
+      <h3 class="sec-title__title bw-split-in-up" innerHTML="{{componentData.component_title}}"></h3>
+    </div>
+
+    <div class="blog-carousel solinom-owl__carousel solinom-owl__carousel--custom-nav owl-carousel owl-theme"
+      data-owl-nav-prev=".blog-carousel__nav--left" data-owl-nav-next=".blog-carousel__nav--right">
+
+      @for (csd of componentData.component_sub[0].component_level1; track csd; let i = $index) {
+      <div class="item">
+        <div class="blog-card wow fadeInUp h-100" data-wow-duration='1500ms' data-wow-delay='000ms'>
+          <div class="blog-card__image">
+            <div class="blog-card__image__inner">
+              <img [ngSrc]="csd.component_level1_link" alt="{{csd.component_level2[0].component_level2_title}}"
+                width="373" height="310" sizes="(max-width: 768px) 100vw, 33vw" [priority]="i < 3">
+              <!-- Image clickable link (already good) -->
+              <a href="{{csd.component_level2[0].component_level2_link}}" class="blog-card__image__inner__link">
+                <span class="sr-only">
+                  View details about {{csd.component_level1_title}} {{csd.component_level2[0].component_level2_title}}
+                </span>
+              </a>
+
+            </div>
+          </div>
+
+          <div class="blog-card__content">
+
+            <!-- Title link (already good) -->
+            <h3 class="blog-card__title mb-3">
+              <a href="{{csd.component_level2[0].component_level2_link}}">
+                {{csd.component_level1_title}} {{csd.component_level2[0].component_level2_title}}
+              </a>
+            </h3>
+
+            <!-- ✅ FIXED BUTTON -->
+            <div class="blog-card__link">
+              <a href="{{csd.component_level2[0].component_level2_link}}" class="solinom-btn">
+                Read more
+                <span class="sr-only">
+                  about {{csd.component_level1_title}} {{csd.component_level2[0].component_level2_title}}
+                </span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      }
+
+    </div>
+  </div>
+
+  <div class="reviews-one__line"></div>
+</section>

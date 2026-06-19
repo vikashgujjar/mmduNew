@@ -1,0 +1,7 @@
+{
+  "resource": "https://www.mmumullana.org",
+  "authorization_servers": [
+    "https://www.mmumullana.org"
+  ],
+  "scopes_supported": ["read"]
+}

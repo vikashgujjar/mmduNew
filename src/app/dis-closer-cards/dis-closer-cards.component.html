@@ -1,0 +1,50 @@
+<section class="w-100 relative py-5">
+  <div class="container">
+    @if (componentData.description1 == 'ranking') {
+    <div class="row g-4 rankingCards">
+      @if (componentData.component_title) {
+      <div class="col-12">
+        <h4 class="card-title fw-bold h3">{{componentData.component_title}}</h4>
+        <div style="width:90px;height: 2px;background-color: #e22328;" class="mb-4"></div>
+      </div>
+      }
+      @for (CL1 of componentData.component_sub[0].component_level1[0].component_level2; track CL1) {
+      <div class="col-lg-2 col-md-6 col-sm-12 col-12">
+        <a href="{{CL1.component_level2_link}}?66" target="_blank">
+          <div class="card h-100 d-flex p-3 align-items-center justify-content-center rounded-md">
+            <div class="d-flex flex-column align-items-center justify-content-center gap-3">
+              <img loading="lazy" src="{{componentData.component_sub[0].component_level1[0].component_level1_link}}" width="70px" />
+              <h5 class="card-title text-center h6 font-bold text-dark decoration-none fw-bold m-0">
+                {{CL1.component_level2_title}}
+              </h5>
+            </div>
+          </div>
+        </a>
+      </div>
+      }
+    </div>
+    }@else {
+    <div class="row g-4">
+      @for (CL1 of componentData.component_sub[0].component_level1[0].component_level2; track CL1) {
+      <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+        <a href="{{CL1.component_level2_link}}?56" target="_blank">
+          <div class="card d-flex p-3 align-items-center justify-content-center rounded-md">
+            <div class="d-flex flex-column align-items-center justify-content-center gap-3">
+
+              @if (componentData.description1 == 'sustainability') {
+              <img loading="lazy" src="{{CL1.component_level3[0].component_level3_link}}?8890" style="width: 70px;height: 70px;" />
+              }@else {
+              <img loading="lazy" src="{{componentData.component_sub[0].component_level1[0].component_level1_link}}?8891" />
+              }
+              <h5 class="card-title text-center h5 font-bold text-dark decoration-none">
+                {{CL1.component_level2_title}}
+              </h5>
+            </div>
+          </div>
+        </a>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</section>

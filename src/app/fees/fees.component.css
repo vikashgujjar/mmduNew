@@ -1,0 +1,135 @@
+body {
+	font-family: 'Poppins';
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+	width: 100% !important;
+	max-width:100%;
+  }
+ 
+ul,
+li {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+}
+
+a {
+	text-decoration: none !important;
+}
+
+/*==section design ==*/
+
+section.curriculum {
+	background-color: #F7F7F7;
+	padding: 0 0 60px 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.title_art {
+	font-size: 14px;
+	font-weight: 500;
+	text-transform: uppercase;
+	line-height: 22px;
+	font-family: 'Poppins';
+	color: #CF0011;
+	position: relative;
+	display: inline-block;
+	margin: auto;
+	padding: 0 50px;
+}
+
+.title_art::after {
+	position: absolute;
+	content: "";
+	width: 40px;
+	height: 1px;
+	background: #CF0011;
+	left: 0%;
+	bottom: 0;
+	top: 0;
+	margin: auto 15px auto 0;
+}
+
+.title_art::before {
+	position: absolute;
+	content: "";
+	width: 40px;
+	height: 1px;
+	background: #CF0011;
+	right: 0%;
+	bottom: 0;
+	top: 0;
+	margin: auto 0 auto 15px;
+}
+
+.OverviewCoursesContent h2,
+.CurriclumContent h2 {
+	color: #3A3A3A;
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 40px;
+	margin-bottom: 16px;
+}
+
+.OverviewCoursesContent p {
+	font-size: 15px;
+	line-height: 25px;
+	font-weight: 500;
+	color: #4F4F4F;
+	font-family: 'Poppins';
+}
+
+.btn.btn-primary {
+	-webkit-box-pack: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+	display: inline-flex;
+	font-family: 'Poppins';
+	font-size: 15px;
+	font-weight: 600;
+	background-color: #CF0011;
+	border-style: solid;
+	border-color: #CF0011;
+	border-width: 1px 1px 1px 1px;
+	border-radius: 5px 5px 5px 5px;
+	padding: 11px 22px 11px 22px;
+}
+
+.btn.btn-primary:hover {
+	background-color: transparent;
+	color: #CF0011;
+}
+
+.FeeTable {
+    background: #fff;
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: 0 0 25px 0 rgb(0 0 0 / 10%);
+}
+
+ol.TableList li {
+    list-style-type: disc;
+}
+
+ol.TableList {
+    padding-left: 18px;
+	margin: 0;
+}
+
+.FeeTable table * {
+    vertical-align: middle;
+}
+
+
+section.OverviewCourses {
+    padding: 60px 0px 60px 0px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+}

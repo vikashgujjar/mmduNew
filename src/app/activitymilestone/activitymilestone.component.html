@@ -1,0 +1,16 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="element-d03f4ed mt-5">
+    <div class="container">
+      <table class="table table-bordered" border="1" cellspacing="0" cellpadding="0">
+        <tbody>
+          @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+            <tr>
+              <td>{{componentData.component_sub[0].component_level1[0].component_level1}}</td>
+              <td><span style="color: #ff0000;"><strong> {{cl1.component_level2[0].component_level2}}</strong></span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

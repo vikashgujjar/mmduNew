@@ -1,0 +1,106 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="element-section">
+  <div class="container">
+    <div class="row mt-5">
+      <div class="col-lg-6 d-flex align-items-center">
+        <div class="ConsultingContent">
+          <div class="PageHeading text-left mb-3">
+            <div class="heading-accent-bar"></div>
+            <h2>{{componentData.component_sub[0].component_level1[0].component_level1_title}}</h2>
+          </div>
+          <div class="PageBodyContent">
+            <p>{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}</p>
+            <div class="content-bottom-line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex align-items-center">
+        <div class="JournalsCarousel w-100">
+          <owl-carousel-o [options]="customOptions">
+            @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+            <ng-template carouselSlide>
+              <img loading="lazy" src="{{cl1.component_level1_link}}" class="d-block w-100" alt="...">
+            </ng-template>
+            }
+          </owl-carousel-o>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-5 mb-5">
+      <div class="col-lg-6 d-flex align-items-center">
+        <div class="ConsultingContent">
+          <div class="PageHeading text-left mb-3">
+            <div class="heading-accent-bar"></div>
+            <h2>{{componentData.component_sub[1].component_level1[0].component_level1_title}}</h2>
+          </div>
+          <div class="PageBodyContent">
+            <p>{{componentData.component_sub[1].component_level1[0].component_level2[0].component_level2_title}}</p>
+            <strong class="d-block mb-3 text-dark">Some of the recently conducted group projects are on following
+              topics:</strong>
+            <ul class="uni-txt top10 clearfix">
+              <li style="float: left; margin-right: 30px;">Colorectal Cancer Awareness</li>
+              <li style="float: left; margin-right: 30px;">Mental Illness</li>
+              <li style="float: left; margin-right: 30px;">Behavioural Disorder in early Childhood</li>
+              <li style="float: left; margin-right: 30px;">Family Planning</li>
+              <li style="float: left; margin-right: 30px;">Recent Advancement in Contraception</li>
+              <li style="float: left; margin-right: 30px;">Alzheimer Disease</li>
+              <li style="float: left; margin-right: 30px;">Prevention of Home Hazards</li>
+              <li style="float: left; margin-right: 30px;">Nutritional Requirement among different age groups</li>
+              <li style="float: left; margin-right: 30px;">Tuberculosis</li>
+              <li style="float: left; margin-right: 30px;">Personal Hygiene &amp; Environmental Hygiene</li>
+              <li style="float: left; margin-right: 30px;">Road Accidents and Safety</li>
+            </ul>
+            <div class="content-bottom-line mt-3 mb-4"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex align-items-center">
+        <div class="JournalsCarousel w-100">
+          <owl-carousel-o [options]="customOptions">
+            @for (cl1 of componentData.component_sub[1].component_level1; track cl1) {
+            <ng-template carouselSlide>
+              <img loading="lazy" src="{{cl1.component_level1_link}}" class="d-block w-100" alt="...">
+            </ng-template>
+            }
+          </owl-carousel-o>
+        </div>
+      </div>
+      <div class="row mt-5">
+        <div class="col-lg-6 d-flex align-items-center">
+          <div class="JournalsCarousel w-100">
+            <owl-carousel-o [options]="customOptions">
+              <ng-template carouselSlide>
+                <img loading="lazy" src="https://www.mmumullana.org/wp-content/uploads/2020/01/1.jpg"
+                  class="d-block w-100" alt="...">
+              </ng-template>
+            </owl-carousel-o>
+          </div>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center">
+          <div class="ConsultingContent">
+            <div class="PageHeading text-left mb-3">
+              <div class="heading-accent-bar"></div>
+              <h2>{{componentData.component_sub[2].component_level1[0].component_level1_title}}</h2>
+            </div>
+            <div class="PageBodyContent">
+              <p>
+                {{componentData.component_sub[2].component_level1[0].component_level2[0].component_level2_title}}
+              </p>
+              <div class="content-bottom-line mb-4"></div>
+            </div>
+            <div class="element-button-wrapper">
+              <a href="{{componentData.component_sub[2].component_level1[0].component_level2[0].component_level3[0].component_level3_link}}"
+                class="element-button mb-2" role="link">
+                <span class="element-button-content-wrapper">
+                  <span
+                    class="element-button-text">{{componentData.component_sub[2].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

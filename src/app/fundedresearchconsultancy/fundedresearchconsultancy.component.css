@@ -1,0 +1,227 @@
+.frc-premium-section {
+  background-color: #fafbfc;
+  padding: 80px 0;
+  font-family: 'Montserrat', sans-serif;
+  position: relative;
+}
+
+/* Elegant Dotted Pattern Background */
+.frc-pattern-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#a10017 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* Editorial Header */
+.frc-header-block {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.frc-header-accent {
+  width: 6px;
+  background: linear-gradient(180deg, #a10017 0%, #ff6b81 100%);
+  border-radius: 4px;
+}
+
+.frc-header-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.frc-overline {
+  color: #a10017;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.frc-title {
+  color: #111;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* Bento Card Design */
+.frc-bento-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(161, 0, 23, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.frc-bento-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(161, 0, 23, 0.08);
+  border-color: rgba(161, 0, 23, 0.15);
+}
+
+/* Background Watermark Icon */
+.frc-watermark-icon {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-size: 140px;
+  color: #a10017;
+  opacity: 0.03;
+  transform: rotate(-15deg);
+  transition: all 0.5s ease;
+  pointer-events: none;
+}
+
+.frc-bento-card:hover .frc-watermark-icon {
+  transform: rotate(0deg) scale(1.1);
+  opacity: 0.06;
+}
+
+/* Card Content Inner */
+.frc-bento-inner {
+  position: relative;
+  z-index: 2;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.frc-bento-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.frc-bento-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(161, 0, 23, 0.06);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a10017;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.frc-bento-card:hover .frc-bento-icon {
+  background: #a10017;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.frc-bento-title {
+  color: #1a1a1a;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Body Content */
+.frc-bento-body {
+  flex-grow: 1;
+}
+
+.frc-paragraph {
+  color: #555;
+  font-size: 15.5px;
+  line-height: 1.8;
+  font-weight: 500;
+  margin: 0;
+  text-align: justify;
+}
+
+/* Elegant List Styling */
+.frc-bento-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.frc-bento-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #fdfdfd;
+  border-radius: 10px;
+  border: 1px solid #f2f2f2;
+  transition: all 0.3s ease;
+}
+
+.frc-bento-list li:hover {
+  background: #fffafa;
+  border-color: rgba(161, 0, 23, 0.1);
+  transform: translateX(5px);
+}
+
+.frc-list-dash {
+  width: 12px;
+  height: 3px;
+  background: #a10017;
+  border-radius: 2px;
+  margin-top: 10px;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+}
+
+.frc-bento-list li:hover .frc-list-dash {
+  width: 18px;
+}
+
+.frc-list-text {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Hover Gradient Bar */
+.frc-hover-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #a10017 0%, #ff4d6d 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.frc-bento-card:hover .frc-hover-bar {
+  transform: scaleX(1);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .frc-title { font-size: 34px; }
+  .frc-bento-card { padding: 30px; }
+}
+
+@media (max-width: 767px) {
+  .frc-title { font-size: 28px; }
+  .frc-bento-card { padding: 25px 20px; }
+  .frc-bento-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .frc-watermark-icon { font-size: 100px; }
+}

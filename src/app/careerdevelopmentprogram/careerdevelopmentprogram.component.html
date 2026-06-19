@@ -1,0 +1,34 @@
+@if (componentData.component_sub[0].component_level1) {
+  <div [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+    <section class="curriculum">
+      <div class="container">
+        <div class="FeeTable">
+          <div class="row">
+            <div class="col-12">
+              <div class="w-100 CurriclumContent text-center">
+                <h2 class="m-0">{{componentData.component_sub[0].component_level1[0].component_level1_title}}</h2>
+                <p
+                  innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}">
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            @for (cl1 of componentData.component_sub[1].component_level1; track cl1; let i = $index) {
+              <div class="col-lg col-md-6 col-sm-12 col-12"
+                >
+                <div class="CarrerDevelopmentCard text-center">
+                  <img loading="lazy" src="{{cl1.component_level1_link}}" alt="" width="100%">
+                  <h4>{{cl1.component_level1_title}}</h4>
+                  <p>{{cl1.component_level2[0].component_level2_title}}</p>
+                  <a href="{{cl1.component_level2[0].component_level3[0].component_level3_link}}"
+                  class="btn btn-primary">{{cl1.component_level2[0].component_level3[0].component_level3_title}}</a>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+}

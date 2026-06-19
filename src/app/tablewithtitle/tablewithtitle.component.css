@@ -1,0 +1,57 @@
+body 
+{
+    font-family: montserrat,Montserrat;
+}
+table th {
+    background: #d20021 !important;
+    color: #ffffff;
+    border: 1px solid #dee2e6 !important;
+}
+tbody.thead-dark th, tbody.thead-dark td {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+}
+section.ResarchTableOuter {
+    background: #F0F0F0;
+}
+.ResarchTable {
+    background: #fff;
+    padding: 20px 20px 0;
+}
+.ResarchTable h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #232323;
+    font-family: montserrat,Montserrat;
+    margin-bottom: 20px;
+}
+tbody.thead-dark td p {
+    margin: 0 !important;
+}
+tbody.thead-dark td a {
+    color: #232323;
+}
+tbody.thead-dark td:nth-child(4) {
+    width: 180px !important;
+    max-width: 180px;
+}
+.ResarchTableOuterTitle {
+    padding: 20px 20px;
+}
+.ResarchTableOuterTitle h2 {
+    color: #232323;
+    font-family: montserrat,Montserrat;
+    font-size: 25px;
+    font-weight: 700;
+    text-transform: capitalize;
+    margin: 0;
+}
+
+.ResarchTable {
+    overflow-x: scroll;
+}
+.ResarchTable::-webkit-scrollbar {
+    width: 0px;
+}

@@ -1,0 +1,206 @@
+/* Overview Component */
+
+.ov-section {
+  padding: 80px 0;
+  background: #f7f8fb;
+  position: relative;
+  overflow: hidden;
+}
+
+.ov-bg-dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 280px;
+  background-image: radial-gradient(circle, rgba(207,0,17,.20) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+.ov-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.ov-wrap {
+  display: flex;
+  align-items: stretch;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.11), 0 4px 14px rgba(0,0,0,.06);
+}
+
+/* LEFT panel */
+.ov-accent-panel {
+  position: relative;
+  width: 38%;
+  flex-shrink: 0;
+  background: linear-gradient(155deg, #1a0000 0%, #cf0011 58%, #ff2a2a 100%);
+  padding: 56px 44px 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ov-accent-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.ov-step {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -5px;
+  color: rgba(255,255,255,.10);
+  margin: 0 0 14px;
+  user-select: none;
+}
+
+.ov-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  padding: 5px 14px 5px 10px;
+  border-radius: 100px;
+  margin-bottom: 22px;
+}
+
+.ov-badge__dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ov-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+  margin: 0 0 28px;
+}
+
+.ov-dashes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ov-dashes span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.45);
+}
+.ov-dashes span:nth-child(1) { width: 40px; background: rgba(255,255,255,.90); }
+.ov-dashes span:nth-child(2) { width: 20px; }
+.ov-dashes span:nth-child(3) { width: 10px; }
+
+.ov-ring {
+  position: absolute;
+  bottom: -70px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 45px solid rgba(255,255,255,.07);
+  pointer-events: none;
+}
+
+/* RIGHT panel */
+.ov-body-panel {
+  flex: 1;
+  background: #fff;
+  padding: 52px 52px 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.ov-quote {
+  position: absolute;
+  top: 10px;
+  right: 36px;
+  font-family: 'Georgia', serif;
+  font-size: 130px;
+  line-height: 1;
+  color: rgba(207,0,17,.07);
+  user-select: none;
+  pointer-events: none;
+  font-weight: 700;
+}
+
+.ov-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #3d4a52;
+  position: relative;
+  z-index: 1;
+}
+
+.ov-text p { margin: 0 0 14px; }
+.ov-text p:last-child { margin-bottom: 0; }
+
+.ov-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 32px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #fff;
+  background: #cf0011;
+  padding: 11px 26px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background .25s ease;
+}
+.ov-cta svg { width: 15px; height: 15px; transition: transform .25s ease; }
+.ov-cta:hover { background: #a8000e; color: #fff; }
+.ov-cta:hover svg { transform: translateX(4px); }
+
+/* Responsive */
+@media (max-width: 991px) {
+  .ov-accent-panel { width: 42%; padding: 48px 36px 48px 40px; }
+  .ov-body-panel   { padding: 48px 40px 44px 44px; }
+}
+
+@media (max-width: 767px) {
+  .ov-section { padding: 52px 0; }
+  .ov-wrap { flex-direction: column; border-radius: 12px; }
+  .ov-accent-panel { width: 100%; padding: 40px 24px 36px; }
+  .ov-step { font-size: 60px; }
+  .ov-heading { font-size: 26px; }
+  .ov-body-panel { padding: 36px 24px 32px; }
+  .ov-quote { font-size: 90px; right: 18px; }
+}
+
+@media (max-width: 480px) {
+  .ov-section { padding: 40px 0; }
+  .ov-accent-panel { padding: 32px 20px 28px; }
+  .ov-body-panel   { padding: 28px 20px 24px; }
+  .ov-text { font-size: 14px; }
+}

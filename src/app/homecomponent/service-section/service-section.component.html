@@ -1,0 +1,43 @@
+<section class="service-section">
+  <!-- initital section -->
+  <!-- Row  -->
+  <div class="row justify-content-center pd-80">
+    <!-- Column -->
+    <div class="col-md-8 text-center">
+      <h1 class="my-3" innerHTML="{{componentData.component_title}}"> </h1>
+      <h4>{{componentData.description1}}</h4>
+
+    </div>
+    <!-- Column -->
+    <!-- Column -->
+  </div>
+  <div class="services pd">
+    <div class="container">
+
+      <div class="row text-center" >
+        @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+          <div class="col-md-3" [ngClass]="(i > 3) ? 'd-none d-sm-block' : ''">
+            <div class="square"><span class="counter" >{{cl1.component_level1_title}}</span></div>
+            <div class="serv">
+              <p innerHTML="{{cl1.component_level2[0].component_level2_title}}"></p>
+            </div>
+          </div>
+        }
+
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>

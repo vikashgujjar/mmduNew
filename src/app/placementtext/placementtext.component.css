@@ -1,0 +1,81 @@
+body {
+    font-family: montserrat, Montserrat !important;
+    font-weight: 500;
+}
+
+.main-element {
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 20px 0 0;
+}
+
+.container {
+    max-width: 1170px;
+}
+
+.widget:not(:last-child) {
+    margin-bottom: 20px;
+}
+
+.widget-container {
+    margin: 20px 0 10px;
+    padding: 0 0 0 10px;
+}
+
+.pdgmrgnspce {
+    padding: 0 !important;
+}
+
+.uppercase {
+    color: #000;
+    font-family: montserrat, Montserrat;
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.6em;
+    text-align: center;
+}
+
+.heading-title-2 {
+    color: #000;
+    text-align: center;
+    line-height: 1;
+}
+
+.widget-text-editor {
+    color: #232323;
+    font: 14px montserrat, Montserrat !important;
+    font-weight: 500;
+    text-align: justify;
+}
+
+.overviewtxt p {
+    padding-top: 10px;
+}
+
+p {
+    line-height: 24px;
+    margin: 0;
+}
+
+.headProfile {
+    border: 1px solid #cdcdcd;
+    display: inline-block;
+    border-radius: 5px;
+    overflow: hidden;
+    padding: 10px;
+    max-width: 310px;
+    text-align: left;
+    float: left;
+    margin-right: 20px;
+}
+
+@media (max-width:767px) 
+{
+    .headProfile {
+        float: none;
+        margin-right: 0px;
+        margin-bottom: 20px;
+    }
+}

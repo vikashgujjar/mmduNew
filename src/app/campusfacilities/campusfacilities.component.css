@@ -1,0 +1,167 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Montserrat, Montserrat !important;
+    font-weight: 500;
+    background-color: #fff;
+    font-size: 14px;
+    color: #232323 !important;
+    line-height: 1.42857143;
+}
+
+.container {
+    max-width: 1170px !important;
+}
+
+.element-1637 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Hostel-Facilities-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 15% 0%;
+    position: relative;
+}
+
+.element-1639 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Residential-Sector-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 15% 0%;
+    position: relative;
+}
+
+.overviewtxt p {
+    padding-top: 10px;
+    color: #232323;
+    font-size: 14px;
+    line-height: 24px;
+}
+
+.heading-title {
+    color: #000;
+    font-family: montserrat, Montserrat;
+    font-size: 30px;
+    font-weight: 700;
+    text-transform: capitalize;
+    line-height: .7em;
+}
+
+.element-1638 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Health-Care-Facilities-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 20% 0%;
+    position: relative;
+    text-align: right;
+
+}
+
+.element-1640 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Shopping-Centers-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 20% 0%;
+    position: relative;
+    text-align: right;
+
+}
+
+.element-16392 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Auditorium-Seminar-Halls-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 15% 0%;
+    position: relative;
+}
+
+.element-163921 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Central-Parking-Facilities-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 15% 0%;
+    position: relative;
+}
+
+.element-163920 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Sports-Facilities-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 15% 0%;
+    position: relative;
+}
+
+.element-1639202 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Campus-Facilities-parking.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 15% 0%;
+    position: relative;
+}
+
+.overviewtxt1 {
+    display: flex;
+    justify-content: end;
+}
+
+.overviewtxt1 p {
+    padding-top: 15px;
+    line-height: 24px;
+    overflow-wrap: break-word;
+    float: none;
+    width: 30%;
+    font-size: 14px;
+
+}
+
+.element-1641 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/IT-Services-in-the-campus-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 20% 0%;
+    position: relative;
+    text-align: right;
+
+}
+
+.element-1642 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Library-Facilities-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 20% 0%;
+    position: relative;
+    text-align: right;
+
+}
+
+.element-1643 {
+    background-image: url(https://www.mmumullana.org/wp-content/uploads/2021/07/Banking-Facilities-1.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background .3s, border .3s, border-radius .3s, box-shadow .3s;
+    padding: 20% 0%;
+    position: relative;
+    text-align: right;
+
+}

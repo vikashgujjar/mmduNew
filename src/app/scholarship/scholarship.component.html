@@ -1,0 +1,103 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section class="OverviewCourses" id="{{componentData?.description2}}">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+        <div class="OverviewCoursesContent">
+          <h2>Merit Based Scholarship Scheme</h2>
+          <div class="title_art">
+            Scholarship Benefits
+          </div>
+          <h4 class="my-3">Upto 100% tuition fee waiver for eligible applicants</h4>
+          <h4 class="mb-3">Applicable to selected undergraduate and postgraduate programmes offered in
+Regular modes</h4>
+          <table class="tablesorter eael-data-table left" id="eael-data-table-2e906f9">
+            <thead>
+              <tr class="table-header">
+                <th class="" id="" colspan="">
+                  <span class="data-table-header-text">% Marks</span>
+                </th>
+                <th class="" id="" colspan="">
+                  <span class="data-table-header-text">Scholarship Criteria (% Tuition Fee Waiver)</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">90 % &amp; above</div>
+                  </div>
+                </td>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">100%</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">85 – 89.99 %</div>
+                  </div>
+                </td>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">50%</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">80 – 84.99 %</div>
+                  </div>
+                </td>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">40%</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">70 – 79.99 %</div>
+                  </div>
+                </td>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">30%</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">60 – 69.99 %</div>
+                  </div>
+                </td>
+                <td colspan="" rowspan="" class="" id="">
+                  <div class="td-content-wrapper">
+                    <div class="td-content">20%</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <a href="https://www.mmumullana.org/scholarships" target="_blank" class="btn btn-primary mt-4">
+            Click Here for More Info&nbsp;&nbsp;<i aria-hidden="true" class="fa-solid fa-angles-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+        @if (componentData?.component_sub?.[1]?.component_level1?.[0]) {
+        <div class="OverviewCoursesImg">
+          <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level1_link}}"
+            alt="Merit Scholarships by Maharishi Markandeshwar Deemed to be University" height="100%" width="100%">
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+}

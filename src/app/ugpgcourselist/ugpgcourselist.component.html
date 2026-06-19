@@ -1,0 +1,1496 @@
+<section class="curriculum">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="w-100 CurriclumContent text-center">
+          <h1 class="m-0">{{componentData.component_title}}</h1>
+          <div class="title_art my-3">
+            <h2>{{componentData.description1}}</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <div class="TabButtonTriger">
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li>
+              <a href="#" class="TabTrigger nav-link btn-curricullam active" id="all" data-bs-toggle="tab"
+                type="button"><i aria-hidden="true" class="fa-solid fa-circle-right"></i>&nbsp;&nbsp;All
+              </a>
+            </li>
+            @if (componentData?.component_sub?.[0]?.component_level1) {
+            @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+            <li>
+              <a href="#" class="TabTrigger nav-link btn-curricullam" id="{{cl1?.component_level1_link}}"
+                data-bs-toggle="tab" type="button"><i aria-hidden="true"
+                  class="fa-solid fa-circle-right"></i>&nbsp;&nbsp;{{cl1?.component_level1_title}}
+              </a>
+            </li>
+            }
+            }
+
+          </ul>
+        </div>
+        <div class="tab-content TabContentBody  ">
+          @if (componentData?.component_sub?.[0]?.component_level1) {
+          @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+          <div class="TabContent tab-pane data-curricullam all active" role="tabpanel" aria-labelledby="all-tab"
+            id="{{cl1?.component_level1_link}}data">
+            <div class="row">
+              @if (cl1?.component_level2) {
+              @for (cl2 of cl1.component_level2; track cl2) {
+              <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+                <div class="UgCourseCard">
+                  <div class="UgCourseCardHeading">
+                    <h3><a href="{{cl2?.component_level2_link}}">{{cl2?.component_level2_title}} </a></h3>
+                  </div>
+                  <div class="UgCourseCardContent">
+                    <p>{{cl2?.component_level3?.[0]?.component_level3_title}}
+                    </p>
+                  </div>
+                  <div class="UgCourseCardDepartment">
+                    <h4>Department</h4>
+                    <p>{{cl2?.component_level3?.[0]?.component_level4?.[0]?.component_level4_title}}</p>
+                  </div>
+                  <div class="UgCourseCardButton">
+                    <a href="{{cl2?.component_level2_link}}" class="btn btn-primary">View Course</a>
+                  </div>
+                </div>
+              </div>
+              }
+              }
+              <!-- <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+            <div class="UgCourseCard">
+              <div class="UgCourseCardHeading">
+                <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+                Technology</a></h3>
+              </div>
+              <div class="UgCourseCardContent">
+                <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+                  enhancing the
+                  fundamental knowledge about the science engaged in Food, Dietetics and...
+                </p>
+              </div>
+              <div class="UgCourseCardDepartment">
+                <h4>Department</h4>
+                <p>Hotel Management</p>
+              </div>
+              <div class="UgCourseCardButton">
+                <a href="#" class="btn btn-primary">View Course</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+            <div class="UgCourseCard">
+              <div class="UgCourseCardHeading">
+                <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+                Technology</a></h3>
+              </div>
+              <div class="UgCourseCardContent">
+                <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+                  enhancing the
+                  fundamental knowledge about the science engaged in Food, Dietetics and...
+                </p>
+              </div>
+              <div class="UgCourseCardDepartment">
+                <h4>Department</h4>
+                <p>Hotel Management</p>
+              </div>
+              <div class="UgCourseCardButton">
+                <a href="#" class="btn btn-primary">View Course</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+            <div class="UgCourseCard">
+              <div class="UgCourseCardHeading">
+                <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+                Technology</a></h3>
+              </div>
+              <div class="UgCourseCardContent">
+                <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+                  enhancing the
+                  fundamental knowledge about the science engaged in Food, Dietetics and...
+                </p>
+              </div>
+              <div class="UgCourseCardDepartment">
+                <h4>Department</h4>
+                <p>Hotel Management</p>
+              </div>
+              <div class="UgCourseCardButton">
+                <a href="#" class="btn btn-primary">View Course</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+            <div class="UgCourseCard">
+              <div class="UgCourseCardHeading">
+                <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+                Technology</a></h3>
+              </div>
+              <div class="UgCourseCardContent">
+                <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+                  enhancing the
+                  fundamental knowledge about the science engaged in Food, Dietetics and...
+                </p>
+              </div>
+              <div class="UgCourseCardDepartment">
+                <h4>Department</h4>
+                <p>Hotel Management</p>
+              </div>
+              <div class="UgCourseCardButton">
+                <a href="#" class="btn btn-primary">View Course</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+            <div class="UgCourseCard">
+              <div class="UgCourseCardHeading">
+                <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+                Technology</a></h3>
+              </div>
+              <div class="UgCourseCardContent">
+                <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+                  enhancing the
+                  fundamental knowledge about the science engaged in Food, Dietetics and...
+                </p>
+              </div>
+              <div class="UgCourseCardDepartment">
+                <h4>Department</h4>
+                <p>Hotel Management</p>
+              </div>
+              <div class="UgCourseCardButton">
+                <a href="#" class="btn btn-primary">View Course</a>
+              </div>
+            </div>
+       -->
+            </div>
+          </div>
+          }
+          }
+
+          <!-- <div class="TabContent tab-pane fade" id="engineering" role="tabpanel"
+    aria-labelledby="engineering-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">En BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="hotelmanagement" role="tabpanel"
+    aria-labelledby="hotelmanagement-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Hotel BSc Food Science (Hons) with Specialization in Food
+            Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="management" role="tabpanel"
+    aria-labelledby="management-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Managment BSc Food Science (Hons) with Specialization in Food
+            Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="computerapplication" role="tabpanel"
+    aria-labelledby="computerapplication-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Computer BSc Food Science (Hons) with Specialization in Food
+            Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="pharmacy" role="tabpanel" aria-labelledby="pharmacy-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Pharmacy BSc Food Science (Hons) with Specialization in Food
+            Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="nursingforgirl" role="tabpanel"
+    aria-labelledby="nursingforgirl-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Nursing BSc Food Science (Hons) with Specialization in Food
+            Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="nursingcoeducation" role="tabpanel"
+    aria-labelledby="nursingcoeducation-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Nursing Co BSc Food Science (Hons) with Specialization in Food
+            Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="physiotherapy" role="tabpanel"
+    aria-labelledby="physiotherapy-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Physiotherapy BSc Food Science (Hons) with Specialization in
+            Food Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="law" role="tabpanel" aria-labelledby="law-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Law BSc Food Science (Hons) with Specialization in Food Science
+            & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="TabContent tab-pane fade" id="dentalScience" role="tabpanel"
+    aria-labelledby="dentalScience-tab">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-0">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">Dental BSc Food Science (Hons) with Specialization in Food
+            Science & Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-0 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-0 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-sm-12 col-12 mt-lg-4 mt-md-4 mt-sm-4">
+        <div class="UgCourseCard">
+          <div class="UgCourseCardHeading">
+            <h3><a href="#">BSc Food Science (Hons) with Specialization in Food Science &
+            Technology</a></h3>
+          </div>
+          <div class="UgCourseCardContent">
+            <p>BSc Food Science (Honors) is an exclusively designed course with the aim of
+              enhancing the
+              fundamental knowledge about the science engaged in Food, Dietetics and...
+            </p>
+          </div>
+          <div class="UgCourseCardDepartment">
+            <h4>Department</h4>
+            <p>Hotel Management</p>
+          </div>
+          <div class="UgCourseCardButton">
+            <a href="#" class="btn btn-primary">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,12 @@
+{
+    "$schema": "https://agentskills.io/schema.json",
+    "skills": [
+        {
+            "name": "Fetch Website Data",
+            "type": "api",
+            "description": "Retrieve page content using MMU backend API",
+            "url": "https://web.mm-edu.in/api/v1/mmdu_web_data",
+            "sha256": "placeholder"
+        }
+    ]
+}

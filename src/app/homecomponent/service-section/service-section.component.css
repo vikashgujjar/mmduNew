@@ -1,0 +1,101 @@
+.service-section{
+    background: url("https://www.mmumullana.org/wp-content/uploads/2020/04/MMDU-Homepage-World-Map.png");
+     background-color: #f2f3f5;
+     background-position: center;
+ background-repeat: no-repeat;
+ background-size: contain;
+     }
+     
+     .services {
+         padding: 40px;
+         position: relative;
+     
+     }
+     
+     .services .square {
+         height: 100px;
+         width: 100px;
+         margin: 30px auto 40px;
+         position: relative;
+         border-radius: 15px;
+     transform: rotate(45deg);
+         padding: 10px;
+         background-color: #fff;
+         box-shadow: 0px 0px 27px 0px #ccc;
+         border: 2px dotted #eaf3fa;
+        
+     }
+     
+     .services .square:hover{
+         background-color: #fff59c;
+         
+     }
+ 
+ 
+ 
+     
+     .services span:hover{
+     
+         transition: 1s;
+     }
+     
+     
+     .square span {
+      transform: rotate(315deg);   
+         display: block;
+         color: #EF0000;
+         font-size: 22px;
+         padding-top: 12px;
+         padding-right: 20px
+     }
+     
+     
+     .services .square::before {
+         position: absolute;
+         left: -10px;
+         top: 0;
+         width: 1px;
+         height: 100%;
+         background-color: #fa9746;
+         content: ''
+     }
+     
+     .services .square::after {
+         position: absolute;
+         left: 50px;
+         top: 66px;
+         width: 1px;
+         height: 88%;
+         background-color: #fa9746;
+         content: '';
+         transform: rotate(90deg)
+     }
+     
+     
+     
+     
+     
+     .services .serv p {
+         color: #000;
+         text-transform: uppercase;
+         font-weight: bold;
+         
+     }
+     
+     
+     
+     h1{
+         margin-top: 60px;
+         font-weight: 600;
+         
+         font-size: 55px;
+         
+     }
+     
+     
+     
+     .initial p{
+         font-weight: bold;
+         line-height: 24px;
+     
+     }

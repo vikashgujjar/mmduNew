@@ -1,0 +1,55 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<div
+  [hidden]="pageUrl == '/placement/faq' || pageUrl == '/placement/corporate-specific-faqs' || pageUrl == '/placement/campus-invites'">
+  <section class="main-element" id="{{componentData?.description2}}">
+    <div class="container">
+      <div class="widget-wrap">
+        @if (componentData?.description1 =='S2') {
+        <div class="text-center"><span
+            class="title">{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title}}</span>
+        </div>
+        }
+        @if (componentData?.description1 =='S3') {
+        <div class="widget-container" style="margin-bottom: 25px !important;">
+          <div class="pdgmrgnspce">
+            <h3 class="uppercase">{{componentData?.component_title}}
+              <span class="color_red">|</span> <span
+                class="hdgtag">{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title}}</span>
+            </h3>
+          </div>
+        </div>
+        }
+        <div class="container">
+          <div class="image">
+            <div class="text-center">
+              @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]) {
+              <img loading="lazy"
+                src="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_link}}"
+                alt="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_link}}">
+              }
+            </div>
+          </div>
+          <div class="image level3-image-container" [class.show]="showLevel3">
+            <div class="text-center">
+              @if
+              (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3?.[0]) {
+              <img loading="lazy"
+                src="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level3[0].component_level3_link}}"
+                alt="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_link}}">
+              }
+            </div>
+          </div>
+          @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3?.[0] &&
+          componentData?.component_sub?.[0]?.component_sub_link == 'primerecruiters') {
+          <div class="text-center view-more-wrapper">
+            <button class="view-more-btn" (click)="toggleLevel3()">
+              {{ showLevel3 ? 'View Less' : 'View More' }}
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+}

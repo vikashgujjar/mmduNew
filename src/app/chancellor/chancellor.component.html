@@ -1,0 +1,69 @@
+<!-- <section class="chancellor pt-3 ps-3 pe-3 pb-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-6 col-lg-6 how-img">
+        @if (innerWidth > 500 ) {
+        <img src="{{componentData.component_sub[0].component_level1[0].component_level1_link}}" loading="lazy"
+          class=" img-fluid" alt="chancellor" />
+        } @else {
+        <img
+          src="{{componentData.component_sub[0].component_level1[0].component_level1_link.replace('web','img_mb')}}?=5"
+          loading="lazy" class=" img-fluid" alt="chancellor" />
+        }
+      </div>
+      <div class="col-xs-6 col-lg-6 text">
+        <h3>{{componentData.component_title}}</h3>
+
+
+
+        <p
+          innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}">
+        </p>
+        <a href="{{componentData.component_sub[0].component_level1[0].component_level2[1].component_level2_link}}"><button
+            class="btn">{{componentData.component_sub[0].component_level1[0].component_level2[1].component_level2_title}}</button></a>
+
+      </div>
+    </div>
+
+  </div>
+</section> -->
+
+
+
+<section class="team-details pt-0 tours-one">
+  <div class="container">
+    <div class="team-details__inner">
+      <div class="row">
+
+        <div class="col-md-6 d-flex align-items-center">
+          <div class="team-details__content position-relative py-5">
+            <h3 class="team-details__content__title  wow fadeInUp animated" data-wow-delay="500ms"
+              style="visibility: visible; animation-delay: 500ms; animation-name: fadeInUp;">
+              {{componentData.component_title}}</h3><!-- /.team-details__title -->
+            <p class="team-details__content__text  wow fadeInUp animated" data-wow-delay="500ms"
+              style="visibility: visible; animation-delay: 500ms; animation-name: fadeInUp;"
+              innerHTML="{{componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title}}">
+            </p>
+            <a href="{{componentData.component_sub[0].component_level1[0].component_level2[1].component_level2_link}}">
+              <div class="team-details__content__highlight mb-0 wow fadeInUp animated pointer" data-wow-delay="500ms"
+                style="visibility: visible; animation-delay: 500ms; animation-name: fadeInUp;">
+                <span class="team-details__content__highlight__text">Shri Tarsem
+                  Garg<br />Chancellor</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 38">
+                  <path d="M267 0L0 38H315V18L267 0Z"></path>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="team-details__image  wow fadeInLeft animated" data-wow-delay="500ms"
+            style="visibility: visible; animation-delay: 500ms; animation-name: fadeInLeft;">
+            <img [ngSrc]="'https://web.mm-edu.in/uploads/img_solan/L1_517_347.webp'"
+              sizes="(max-width: 768px) 100vw, 50vw" alt="team-details__image" width="630" height="600">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

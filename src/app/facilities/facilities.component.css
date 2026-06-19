@@ -1,0 +1,158 @@
+.container
+{
+    overflow: hidden;
+}
+.section_title>p>span
+{
+    color: #cc1616;
+}
+.section_title>p
+{
+    font-family: 'Montserrat';
+    text-align: center !important;
+    padding-top:  60px;
+    color: #3A3A3A;
+    font-size: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 40px;
+    font-family: 'Poppins', sans-serif;
+}
+p.PreparingSubTitle {
+    color: #4F4F4F;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 25px;
+    font-family: 'Poppins', sans-serif;
+}
+.section_title2
+{
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Montserrat';
+}
+img
+{
+    width: 90%;
+}
+.bxx
+{
+    background-color: #f9f6ef; 
+}
+.box1
+{
+    height: 190px;
+    width: 260px;
+    background-color: #b5121b;
+    color: white;
+    text-transform: uppercase;
+    font-family: 'Montserrat';
+   padding-top: 20px;
+   padding-bottom: 20px;
+   display: flex;
+   align-items: flex-start;
+   justify-content: center;
+   flex-direction: column;
+}
+.box2
+{
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-transform: uppercase;
+    font-family: 'Montserrat';
+    height: 190px;
+    width: 260px;
+    background-color: #f8f8f8;
+    color: rgb(51, 51, 51);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+}
+.box1:hover
+{
+    transform: scale(1);
+    transition:1s ease-in-out;
+    z-index: 999;
+}
+.box2:hover
+{
+    transform: scale(1);
+    transition:1s ease-in-out;
+    z-index: 999;
+}
+.box1 p:last-child, .box2 p:last-child 
+{
+    margin: 0;
+}
+
+@media only screen and (max-width: 600px) {
+    .box
+    {
+      column-count: 3;
+    }
+    .box1
+    {
+        height: 170px;
+    }
+    .box2
+    {
+           height: 170px;
+    }
+    .box1>h3
+    {
+        font-size: 100%;
+    }
+    .box2>h3
+    {
+        font-size: 100%;
+    }
+    img
+    {
+        width: 100%;
+    }
+    .section_title>p
+    {
+        font-size: 200%;
+        font-weight: bold;
+        text-align: center;
+    }
+    .section_title2>p
+    {
+        font-size: 13px;
+        text-align: center;
+        font-weight: bold;
+    }
+  }
+
+  @media only screen and (max-width: 768px)
+  {
+      .box1>h3{
+          font-size: 90%;
+      }
+      
+      .box2>h3
+      {
+          font-size: 90%;
+      }
+
+      .box1 .box2>p
+      {
+          font-size:30%;
+      }
+ }
+
+ @media (max-width:767px) 
+ {
+    .PreparingDetails p {
+        font-size: 11px;
+    }
+    .PreparingDetails h3 {
+        font-size: 19px !important;
+        font-weight: 600;
+    }
+ }
+
+ ::ng-deep span.highlightSpan{
+	color: #cc1616;
+}

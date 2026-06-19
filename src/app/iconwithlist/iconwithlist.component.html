@@ -1,0 +1,88 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="main-element">
+  <div class="container">
+    <div class="widget-wrap w-100">
+
+      <div class="widget-container">
+        <div class="pdgmrgnspce">
+          <h3 class="uppercase">{{componentData.component_title}}
+            @if (componentData.component_sub[0].component_level1[0].component_level1_title) {
+            <span class="color_red mr-1">|</span>
+            }
+            <span class="hdgtag">
+              {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+            </span>
+          </h3>
+        </div>
+      </div>
+
+      @for (CL1 of componentData.component_sub[0].component_level1; track CL1; let i = $index) {
+      <div class="row dpttxtbg">
+        <div class="col-xs-12 no-padding">
+
+          <!-- WITH IMAGE → bold card row -->
+          @if (CL1.component_level2[0].component_level2_link != '') {
+          <div class="dpt-card">
+            <div class="dpt-card__bar"></div>
+            <div class="dpt-card__img" *ngIf="CL1.component_level2[0].component_level2_link != 'javascript:void'">
+              <img loading="lazy" src="{{CL1.component_level2[0].component_level2_link}}">
+            </div>
+            @if (componentData.component_sub[0].component_level1[0].component_level2[0].component_level3) {
+            <div class="dpt-card__body">
+              <h4 class="dpt-card__title">
+                <a href="{{CL1.component_level2[0].component_level3[0].component_level3_link}}" role="link">
+                  {{CL1.component_level2[0].component_level2_title}}
+                </a>
+              </h4>
+              <p class="dpt-card__desc">
+                {{CL1.component_level2[0].component_level3[0].component_level3_title}}
+              </p>
+              @if (CL1.component_level2[0].component_level3[0].component_level4) {
+              <a class="read_more"
+                href="{{CL1.component_level2[0].component_level3[0].component_level4[0].component_level4_link}}">
+                {{CL1.component_level2[0].component_level3[0].component_level4[0].component_level4_title}}
+              </a>
+              }
+            </div>
+            }
+            <div class="dpt-card__arrow"><i class="fa fa-arrow-right"></i></div>
+          </div>
+          }
+
+          <!-- NO IMAGE → numbered row -->
+          @if (!CL1.component_level2[0].component_level2_link || CL1.component_level2[0].component_level2_link === '') {
+          <div class="dpt-row">
+            <div class="dpt-row__num">{{i + 1 | number:'2.0-0'}}</div>
+            <div class="dpt-row__divider"></div>
+            @if (componentData.component_sub[0].component_level1[0].component_level2[0].component_level3) {
+            <div class="dpt-row__text">
+              <p class="dpt-row__title">
+                <a href="{{CL1.component_level2[0].component_level3[0].component_level3_link}}">
+                  {{CL1.component_level2[0].component_level2_title}}
+                </a>
+              </p>
+              <p class="dpt-row__desc">
+                {{CL1.component_level2[0].component_level3[0].component_level3_title}}
+              </p>
+            </div>
+            @if (CL1.component_level2[0].component_level3[0].component_level4) {
+            <div class="dpt-row__cta">
+              <a class="dpt-row__cta-btn"
+                href="{{CL1.component_level2[0].component_level3[0].component_level4[0].component_level4_link}}">
+                <i class="fa fa-external-link-alt"></i>
+                {{CL1.component_level2[0].component_level3[0].component_level4[0].component_level4_title}}
+              </a>
+            </div>
+            }
+            }
+          </div>
+          }
+
+        </div>
+      </div>
+      }
+
+    </div>
+  </div>
+</section>
+}

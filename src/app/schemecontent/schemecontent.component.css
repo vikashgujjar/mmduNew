@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════
+   Clean University Style Scheme Content UI
+   ViewEncapsulation.None — also styles innerHTML
+═══════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.uni-schemes-wrap {
+  padding: 40px 0;
+  background-color: #f8fafc;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.uni-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ── Scheme Card ── */
+.uni-scheme-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* ── Scheme Header ── */
+.uni-scheme-header {
+  display: flex;
+  align-items: center;
+  background-color: #1e293b;
+  /* Dark Slate Header for professional look */
+  border-bottom: 3px solid #CF0011;
+  /* Brand Red accent line */
+  padding: 16px 20px;
+}
+
+.uni-scheme-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #CF0011;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.uni-scheme-title {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ── Scheme Body ── */
+.uni-scheme-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Subsection Title ── */
+.uni-subsection-title {
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 10px 0 5px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f1f5f9;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ── Text Content ── */
+.uni-text-content {
+  color: #334155;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.uni-text-content ul {
+  margin: 0;
+}
+
+.uni-text-block {
+  margin-bottom: 12px;
+}
+
+.uni-text-block:last-child {
+  margin-bottom: 0;
+}
+
+/* innerHTML Typography (Lists, bold text, etc.) */
+.uni-text-content ul,
+.uni-text-content ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.uni-text-content li {
+  margin-bottom: 6px;
+}
+
+.uni-text-content ul li::marker {
+  color: #CF0011;
+}
+
+.uni-text-content b,
+.uni-text-content strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ── Table Styling ── */
+.uni-table-container {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #CF0011;
+  /* Brand Red top highlight border */
+  border-radius: 6px;
+  margin: 16px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.uni-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.uni-table th {
+  background-color: #f1f5f9;
+  /* Distinct professional light gray header */
+  color: #0f172a;
+  font-weight: 700;
+  padding: 14px 18px;
+  border-bottom: 2px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.uni-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  vertical-align: middle;
+}
+
+/* First Column (Marks / Criteria) - bold slate */
+.uni-table td:first-child {
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+/* Second Column (Scholarship Waiver Percentage) - Highly Highlighted */
+.uni-table td:nth-child(2) {
+  font-weight: 800;
+  color: #CF0011;
+  /* Accent Color */
+  font-size: 16px;
+  background-color: rgba(207, 0, 17, 0.02);
+  /* Subtle warm highlight background */
+}
+
+.uni-table tr:last-child td {
+  border-bottom: none;
+}
+
+.uni-table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Maintain highlighting state on row hover */
+.uni-table tr:hover {
+  background-color: #f1f5f9;
+}
+
+.uni-table tr:hover td:nth-child(2) {
+  background-color: rgba(207, 0, 17, 0.05);
+}
+
+.uni-table-link {
+  color: #CF0011;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.uni-table-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Global Note Card Special Styling ── */
+.uni-scheme-card.uni-note-card {
+  border: 1px solid #fef08a;
+  background-color: #fefce8;
+}
+
+.uni-scheme-card.uni-note-card .uni-scheme-header {
+  background-color: #fef08a;
+  border-bottom-color: #eab308;
+}
+
+.uni-scheme-card.uni-note-card .uni-scheme-title {
+  color: #854d0e;
+}
+
+.uni-scheme-card.uni-note-card .uni-scheme-body {
+  color: #713f12;
+}
+
+.uni-scheme-card.uni-note-card .uni-text-content ul li::marker {
+  color: #eab308;
+}
+
+/* ── Responsive Styling ── */
+@media (max-width: 768px) {
+  .uni-schemes-wrap {
+    padding: 20px 0;
+  }
+
+  .uni-scheme-header {
+    padding: 12px 16px;
+  }
+
+  .uni-scheme-title {
+    font-size: 16px;
+  }
+
+  .uni-scheme-body {
+    padding: 16px;
+  }
+
+  .uni-table th,
+  .uni-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

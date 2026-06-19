@@ -1,0 +1,35 @@
+.heading-title {
+     color: #000;
+     font-family: montserrat, Montserrat;
+     font-size: 25px;
+     font-weight: 700;
+     text-transform: none;
+     line-height: 1.6em;
+}
+
+
+button,
+.btn.btn-primary {
+     background: #cc1616;
+     border: 0;
+     padding: 10px 24px;
+     color: #fff;
+     transition: 0.4s;
+}
+
+button:hover,
+.btn.btn-primary:hover {
+     background: #e82d2d;
+}
+
+.form-control::-webkit-file-upload-button {
+     height: 50px;
+}
+
+.careerForm input,
+.careerForm select {
+     outline: none !important;
+     height: 50px;
+     border-radius: 0;
+     box-shadow: none !important;
+}

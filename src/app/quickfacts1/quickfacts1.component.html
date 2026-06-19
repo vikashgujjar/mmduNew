@@ -1,0 +1,37 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="QuickFackSection PageSection" id="{{componentData.description2}}">
+  <div class="container z-index position-relative">
+    <div class="row">
+      <div class="col-12">
+        <div class="SectionDetails text-center">
+          <div class="SectionTitle text-center">
+            <h2 class="text-white">{{componentData.component_title}}</h2>
+          </div>
+          <div class="TitleDivider mx-auto DividerWhite">
+            <span class="hdgtag text-white">
+              {{componentData.component_sub[0].component_level1[0].component_level1_title}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+      <div
+        class="col-lg col-md-4 col-sm-12 mb-lg-0 mb-md-5 mb-4 text-center d-flex align-items-center justify-content-center">
+        <div class="text-center  w-100 QuickFackCounter">
+          <span class="CounterTitle">
+            <span class="countQuic">{{cl1.component_level2[0].component_level2_title.split('_')[0]}}</span>
+            <span>{{cl1.component_level2[0].component_level2_title.split('_')[1]}}</span>
+          </span>
+          <span [innerHTML]="cl1.component_level2[0].component_level3[0].component_level3_title"
+            class="CounterDisc"></span>
+          <!-- <span [innerHTML] = "cl1.component_level2[0].component_level2_title" class="CounterDisc"></span>  -->
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+  <div class="BackgroundOverlay"></div>
+</section>
+}

@@ -1,0 +1,54 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section>
+  <div class="container">
+    <div class="element-widget-container" style="text-align: center;">
+      <h2 class="element-heading-title">
+        {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_title}}</h2>
+    </div>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="element-widget-container">
+          <h4 class="element-heading-title">
+            {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level2_title}}
+          </h4>
+          <p
+            innerHTML="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[0]?.component_level3?.[0]?.component_level3_title}}">
+          </p>
+        </div>
+        @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.length > 2) {
+        <div class="element-widget-container">
+          <h4 class="element-heading-title">
+            {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[2]?.component_level2_title}}
+          </h4>
+          <p
+            innerHTML="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[2]?.component_level3?.[0]?.component_level3_title}}">
+          </p>
+        </div>
+        }
+        @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.length > 3) {
+        <div class="element-widget-container">
+          <h4 class="element-heading-title">
+            {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[3]?.component_level2_title}}
+          </h4>
+          <p
+            innerHTML="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[3]?.component_level3?.[0]?.component_level3_title}}">
+          </p>
+        </div>
+        }
+      </div>
+      <div class="col-lg-6">
+        @if (componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.length > 1) {
+        <div class="element-widget-container">
+          <h4 class="element-heading-title">
+            {{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[1]?.component_level2_title}}
+          </h4>
+          <p
+            innerHTML="{{componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level2?.[1]?.component_level3?.[0]?.component_level3_title}}">
+          </p>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+}

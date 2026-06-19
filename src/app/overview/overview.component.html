@@ -1,0 +1,45 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="ov-section" id="{{ componentData.description2 }}">
+
+  <div class="ov-bg-dots" aria-hidden="true"></div>
+
+  <div class="ov-container">
+    <div class="ov-wrap">
+
+      <!-- LEFT accent panel -->
+      <div class="ov-accent-panel">
+        <div class="ov-accent-inner">
+          <p class="ov-step" aria-hidden="true">01</p>
+          <span class="ov-badge">
+            <i class="ov-badge__dot"></i>
+            {{ componentData.component_sub[0].component_level1[0].component_level1_title }}
+          </span>
+          <h2 class="ov-heading">{{ componentData.component_title }}</h2>
+          <div class="ov-dashes" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="ov-ring" aria-hidden="true"></div>
+      </div>
+
+      <!-- RIGHT content panel -->
+      <div class="ov-body-panel">
+        <div class="ov-quote" aria-hidden="true">"</div>
+        <div class="ov-text"
+             [innerHTML]="componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title">
+        </div>
+        <!-- <a href="#" class="ov-cta">
+          Read More
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"
+               stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a> -->
+      </div>
+
+    </div>
+  </div>
+
+</section>
+}

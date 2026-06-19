@@ -1,0 +1,75 @@
+@if (componentData.component_sub[0].component_level1) {
+<section class="frc-premium-section">
+  <!-- Subtle dotted pattern overlay -->
+  <div class="frc-pattern-overlay"></div>
+
+  <div class="container position-relative z-1">
+    
+    <!-- Editorial Header -->
+    <div class="frc-header-block mb-5">
+      <div class="frc-header-accent"></div>
+      <div class="frc-header-content">
+        <span class="frc-overline">Research Excellence</span>
+        <h2 class="frc-title">{{componentData.component_sub[0].component_level1[0].component_level1_title}}</h2>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @for (cl2 of componentData.component_sub[0].component_level1[0].component_level2; track cl2) {
+        <div class="col-lg-{{cl2.component_level2_link}} d-flex">
+          
+          <div class="frc-bento-card w-100">
+            <!-- Background Watermark Icon -->
+            <div class="frc-watermark-icon">
+              @if (cl2.component_level2_link == 12) {
+                <i class="fa-solid fa-file-contract"></i>
+              } @else {
+                <i class="fa-solid fa-layer-group"></i>
+              }
+            </div>
+
+            <!-- Card Content -->
+            <div class="frc-bento-inner">
+              @if (cl2.component_level2_title) {
+                <div class="frc-bento-header">
+                  <div class="frc-bento-icon">
+                    @if (cl2.component_level2_link == 12) {
+                      <i class="fa-solid fa-file-alt"></i>
+                    } @else {
+                      <i class="fa-solid fa-list-check"></i>
+                    }
+                  </div>
+                  <h3 class="frc-bento-title">{{cl2.component_level2_title}}</h3>
+                </div>
+              }
+
+              <div class="frc-bento-body">
+                <!-- Paragraph Content -->
+                @if (cl2.component_level2_link == 12) {
+                  <p class="frc-paragraph" innerHTML="{{cl2.component_level3[0].component_level3_title}}"></p>
+                } 
+                <!-- List Content -->
+                @else {
+                  <ul class="frc-bento-list">
+                    @for (cl3 of cl2.component_level3; track cl3) {
+                      <li>
+                        <span class="frc-list-dash"></span>
+                        <span class="frc-list-text">{{cl3.component_level3_title}}</span>
+                      </li>
+                    }
+                  </ul>
+                }
+              </div>
+            </div>
+            
+            <!-- Hover Gradient Bar -->
+            <div class="frc-hover-bar"></div>
+          </div>
+
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+}

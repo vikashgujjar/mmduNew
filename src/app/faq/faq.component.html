@@ -1,0 +1,49 @@
+@if (componentData?.component_sub?.[0]?.component_level1) {
+<section class="faq-section" id="{{componentData.description2}}">
+  <div class="container">
+
+    <!-- ── Section heading ─────────────────────────────────── -->
+    <div class="sec-title text-center">
+      <h2 class="sec-title__title">{{ componentData.component_title }}</h2>
+      <div class="faq-title-divider"></div>
+    </div>
+
+    <!-- ── Category tabs (only shown when multiple component_sub) ── -->
+    @if (hasTabs()) {
+    <div class="faq-tabs-nav">
+      @for (sub of componentData.component_sub; track sub; let t = $index) {
+      <button
+        class="faq-tab-btn"
+        [class.active]="activeTab === t"
+        (click)="selectTab(t)">
+        {{ sub.component_level1?.[0]?.component_level1_title || ('Category ' + (t + 1)) }}
+      </button>
+      }
+    </div>
+    }
+
+    <!-- ── FAQ Accordion ──────────────────────────────────── -->
+    <div class="faq-page__accordion">
+      @for (cl1 of componentData.component_sub[activeTab].component_level1; track cl1; let i = $index) {
+      <div class="accrodion" [class.active]="activeIndex === i" (click)="toggle(i)">
+
+        <div class="accrodion-title">
+          <span class="accrodion-title__text">{{ cl1.component_level1_title }}</span>
+          <span class="accrodion-title__icon"></span>
+        </div>
+
+        @if (activeIndex === i) {
+        <div class="accrodion-content">
+          <div class="inner">
+            <p [innerHTML]="cl1.component_level2[0].component_level2_title"></p>
+          </div>
+        </div>
+        }
+
+      </div>
+      }
+    </div>
+
+  </div>
+</section>
+}

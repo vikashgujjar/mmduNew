@@ -1,0 +1,110 @@
+body {
+    font-family: montserrat, Montserrat;
+    font-weight: 500;
+}
+
+.main-element {
+
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 20px 0 35px;
+    background-color: #F0F0F0;
+}
+
+.container1 {
+    max-width: 1170px;
+    display: flex;
+    margin-right: auto;
+    margin-left: auto;
+    position: relative;
+}
+
+.widget-container {
+    margin: 20px 0 10px;
+    padding: 0 0 0 10px;
+
+}
+
+.pdgmrgnspce {
+    padding: 0 !important;
+}
+
+.uppercase {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.color_red {
+    font-weight: normal;
+}
+
+.hdgtag {
+    font-size: 12px;
+    vertical-align: middle;
+    font-weight: 500;
+    margin-left: 6px;
+}
+
+
+.accordion .card .card-header:after {
+    /* symbol for "collapsed" panels */
+    font-family: 'FontAwesome';
+    content: "\f067";
+    float: right;
+}
+
+.accordion .card.active .card-header:after {
+    font-family: 'FontAwesome';
+    content: "\f068";
+    float: right;
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #EEEEEE;
+    border-top: 1px solid #EEEEEE;
+    color: #000000;
+}
+
+.bg-text {
+    color: #000000;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: montserrat;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bg-text span {
+    margin: 0 !important;
+}
+
+.bg-text:hover {
+    background-color: #cf0011;
+    color: #fff;
+}
+
+.course_readmore {
+    color: #cf0011;
+}
+
+.course_readmore:hover {
+    color: #cf0011 !important;
+}
+
+.CourseTabs .card {
+    overflow: hidden;
+}
+
+.CourseTabs .card-body {
+    transform: translate(0px, -100%);
+    position: absolute;
+}
+
+.CourseTabs .card.active .card-body {
+    transform: translate(0px, 0px);
+    position: relative;
+    transition: 0.5s;
+}

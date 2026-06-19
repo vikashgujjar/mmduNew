@@ -1,0 +1,74 @@
+@if (groupedSchemes?.length) {
+<section class="uni-schemes-wrap">
+  <div class="uni-container">
+    @for (scheme of groupedSchemes; track scheme.title) {
+      <div class="uni-scheme-card" [class.uni-note-card]="scheme.isNote">
+        
+        <!-- Main Scheme Header -->
+        <div class="uni-scheme-header">
+          @if (scheme.letter) {
+            <div class="uni-scheme-badge">{{ scheme.letter }}</div>
+          }
+          <h2 class="uni-scheme-title">{{ scheme.title }}</h2>
+        </div>
+
+        <!-- Scheme Content -->
+        <div class="uni-scheme-body">
+          @for (l1 of scheme.levels; track l1.component_level1_id) {
+            @if (hasL1Content(l1)) {
+              
+              <!-- Subsection Header (if not redundant) -->
+              @if (shouldShowL1Header(scheme, l1)) {
+                <h3 class="uni-subsection-title">{{ l1.component_level1_title }}</h3>
+              }
+
+              <!-- Table Data -->
+              @if (isTableDataL1(l1)) {
+                <div class="uni-table-container">
+                  <table class="uni-table">
+                    <thead>
+                      <tr>
+                        @for (h of getHeaders(l1); track h) {
+                          <th>{{ h }}</th>
+                        }
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (row of getRows(l1); track $index) {
+                        <tr>
+                          @for (cell of row; track $index) {
+                            <td>
+                              @if (!isVoidLink(cell.link)) {
+                                <a [href]="cell.link" target="_blank" class="uni-table-link">{{ cell.value }}</a>
+                              } @else {
+                                {{ cell.value }}
+                              }
+                            </td>
+                          }
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+
+              <!-- Text/HTML Data -->
+              @if (!isTableDataL1(l1)) {
+                <div class="uni-text-content">
+                  @for (l2 of l1.component_level2; track l2.component_level2_id) {
+                    @if (l2.component_level2_title) {
+                      <div class="uni-text-block" [innerHTML]="l2.component_level2_title"></div>
+                    }
+                  }
+                </div>
+              }
+
+            }
+          }
+        </div>
+
+      </div>
+    }
+  </div>
+</section>
+}

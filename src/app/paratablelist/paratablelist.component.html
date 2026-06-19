@@ -1,0 +1,98 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="conservativeDepartment" id="{{componentData.description2}}">
+    <div class="container">
+      <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-ms-12 col-12">
+          <div class="conservativeDepartmentContent me-lg-3 pe-lg-2">
+            <div class="DepartmentContentHeading">
+              <h2>{{componentData.component_sub[0].component_level1[0].component_level1_title}}</h2>
+            </div>
+            <div class="DepartmentContentcontent">
+              <p [innerHTML]="componentData.component_sub[0].component_level1[0].component_level2[0].component_level2_title">
+              </p>
+            </div>
+            <div class="DepartmentContentHeading mt-4 pt-2">
+              <h2>{{componentData.component_sub[1].component_level1[0].component_level1_title}}</h2>
+            </div>
+            <div class="DepartmentContentLists">
+              <ul>
+                @for (cl2 of componentData.component_sub[1].component_level1[0].component_level2; track cl2) {
+                  <li><i class="fa-solid fa-circle-check me-3"></i> {{cl2.component_level2_title}}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-ms-12 col-12 d-flex align-items-center mt-xxl-0 mt-xl-0 mt-md-3 mt-3">
+          <div class="row">
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-ms-12 col-12">
+              <div class="departmentImages">
+                <div class="departmentImagesCol">
+                  <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level2[0].component_level2_link}}" alt="" width="100%">
+                </div>
+                <div class="departmentImagesCol">
+                  <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level2[1].component_level2_link}}" alt="" width="100%">
+                </div>
+              </div>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-ms-12 col-12 d-flex align-items-center">
+              <div class="departmentImages">
+                <div class="departmentImagesCol departmentImagesOneCol">
+                  <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level2[2].component_level2_link}}" alt="" width="100%">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <hr class=" my-4">
+        </div>
+        <div class="col-12">
+          <div class="DepartmentAccodions">
+            <div class="accordion" id="accordionExample">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                    <div class="DepartmentContentHeading">
+                      <h2 class="m-0">{{componentData.component_sub[2].component_level1[0].component_level1_title}}</h2>
+                    </div>
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse " aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                  <div class="accordion-body">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <!-- <th>
+                          Sr. No.
+                        </th> -->
+                        @for (cl3 of componentData.component_sub[2].component_level1[0].component_level2[0].component_level3; track cl3) {
+                          <th>
+                            {{cl3.component_level3_title}}
+                          </th>
+                        }
+                        <!-- <th>
+                        Description
+                      </th> -->
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (cl2 of componentData.component_sub[2].component_level1[0].component_level2; track cl2) {
+                      <tr>
+                        @for (cl3 of cl2.component_level3; track cl3) {
+                          <td>{{cl3.component_level4[0].component_level4_title}}</td>
+                        }
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+}

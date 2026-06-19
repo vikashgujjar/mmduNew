@@ -1,0 +1,56 @@
+@for (CL1 of componentData.component_sub[0].component_level1; track CL1) {
+<section class="element-section">
+  <div class="container">
+      <div class="ConsultingContent mb-4">
+        <div class="PageHeading text-left mb-0">
+          <div class="heading-accent-bar"></div>
+          <h2>{{componentData.component_sub[0].component_level1[0].component_level1_title}}</h2>
+        </div>
+      </div>
+      <div class="row" >
+        <div class="col-lg-6">
+          <div class="PageBodyContent">
+            <p style="text-align: justify;" innerHTML="{{CL1.component_level2[0].component_level2_title}}"></p>
+            <ul class="uni-txt top10 clearfix">
+          <li>{{CL1.component_level2[1].component_level2_title}}</li>
+          <li>{{CL1.component_level2[2].component_level2_title}}</li>
+          <li>{{CL1.component_level2[3].component_level2_title}}</li>
+          <li>{{CL1.component_level2[4].component_level2_title}}</li>
+          <li>{{CL1.component_level2[5].component_level2_title}}</li>
+            </ul>
+            <div class="content-bottom-line mt-3 mb-4"></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="JournalsCarousel">
+            <div class="element-image w-100">
+              <img loading="lazy" width="585" height="396" class="img-fluid w-100" src="{{CL1.component_level1_link}}">
+            </div>
+          </div>
+        <div class="row mt-4 element-text-align">
+          <div class="col-lg-7">
+            <div class="element-button-wrapper">
+              <a href="{{CL1.component_level2[0].component_level3[0].component_level3_link}}" target="_blank"
+                class="element-button" role="link">
+                <span class="element-button-content-wrapper">
+                  <span
+                    class="element-button-text">{{CL1.component_level2[0].component_level3[0].component_level3_title}}</span>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="element-button-wrapper">
+              <a href="https://www.mmumullana.org/events/nss/" class="element-button" role="link">
+                <span class="element-button-content-wrapper">
+                  <span class="element-button-text">Event Details</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

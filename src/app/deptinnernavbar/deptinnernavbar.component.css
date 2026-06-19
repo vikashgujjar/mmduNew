@@ -1,0 +1,22 @@
+
+body{
+    font-family:Montserrat;
+    }
+    .dptdetails {
+        background-color: #2f2f2f;
+    }
+    .nav-link{
+        color:#ffffff;
+        font-size:14px;
+    }
+    .dptdetailsul li a {
+        padding: 15px 12px;
+        color: #fff;
+        border-right: 1px solid #585858;
+        line-height: 20px;
+    }
+    .dptdetailsul>li>a:focus, .dptdetailsul>li>a:hover {
+        text-decoration: none;
+        background-color: #cf0011;
+        color: #fff;
+    }

@@ -1,0 +1,163 @@
+/* ── Video card ───────────────────────────────────────────── */
+.video-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+
+.video-thumb-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;   /* 16:9 ratio */
+  overflow: hidden;
+  background: #000;
+}
+
+.video-thumb-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  padding: 10px 14px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--solinom-text, #101D22);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* ── Load More area ───────────────────────────────────────── */
+.video-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.load-more-info {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: var(--solinom-text-gray, #7D8B90);
+  letter-spacing: 0.02em;
+}
+
+.load-more-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Primary Load More button */
+.btn-load-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 32px;
+  background: var(--solinom-base, #FF0000);
+  color: #fff;
+  border: 2px solid var(--solinom-base, #FF0000);
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.03em;
+}
+
+.btn-load-more:hover {
+  background: transparent;
+  color: var(--solinom-base, #FF0000);
+}
+
+/* Count badge inside button */
+.badge-count {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+
+.btn-load-more:hover .badge-count {
+  background: rgba(255, 0, 0, 0.1);
+  color: var(--solinom-base, #FF0000);
+}
+
+/* Show All button (ghost style) */
+.btn-show-all {
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--solinom-text, #101D22);
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-show-all:hover {
+  border-color: var(--solinom-base, #FF0000);
+  color: var(--solinom-base, #FF0000);
+}
+
+/* Show Less button */
+.btn-show-less {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 28px;
+  background: transparent;
+  color: var(--solinom-text-gray, #7D8B90);
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-show-less:hover {
+  border-color: var(--solinom-text, #101D22);
+  color: var(--solinom-text, #101D22);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .load-more-actions {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .btn-load-more,
+  .btn-show-all,
+  .btn-show-less {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,396 @@
+body {
+  font-family: 'Montserrat' !important;
+}
+
+/* adds some margin below the link sets  */
+.navbar .dropdown-menu div[class*="col"] {
+  margin-bottom: 0rem;
+}
+
+.bg-red {
+  background-color: red !important;
+  margin-top: -20px !important;
+}
+
+.header-nav-link {
+  color: #ffffff !important;
+  font-weight: bold;
+}
+
+.navbar .dropdown-menu {
+  border: none;
+  background-color: #ffffff !important;
+}
+
+.navbar-collapse ul.navbar-nav.m-auto li.nav-item:last-child a {
+  border-right: 0;
+  padding-right: 0 !important;
+}
+
+.navbar-expand-lg  .navbar-nav  .nav-link{
+  padding-right: 1rem !important;
+  padding-left: 1rem !important;
+}
+.navbar .dropdown-menu div[class*="col"]{
+  margin-bottom: 0;
+}
+
+/* breakpoint and up - mega dropdown styles */
+@media screen and (min-width: 992px) {
+
+  /* remove the padding from the navbar so the dropdown hover state is not broken */
+  .navbar {
+    padding-top: 0px;
+    padding-bottom: 0px;
+
+  }
+
+  /* remove the padding from the nav-item and add some margin to give some breathing room on hovers */
+  .navbar .nav-item {
+    color: #000000;
+  }
+
+  /* makes the dropdown full width  */
+  .navbar .dropdown {
+    position: static;
+  }
+
+  .navbar .dropdown-menu {
+    margin-top: 20px;
+    width: 100%;
+    left: 0;
+    right: 0;
+    /*  height of nav-item  */
+    top: 40px;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s linear;
+    color: red !important;
+
+  }
+
+  /* shows the dropdown menu on hover */
+  .navbar .dropdown:hover .dropdown-menu,
+  .navbar .dropdown .dropdown-menu:hover {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.3s linear;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+
+  }
+
+  .right-border {
+    padding: 0 18px;
+    display: inline-block;
+    border-right: 1px solid #ffffff;
+    line-height: 15px;
+    margin: 20px 0;
+    font-weight: bold;
+  }
+
+  .navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
+  }
+
+  .navbar-expand-lg .navbar-nav .nav-link.sub_heading {
+    padding-left: 2px !important;
+  }
+}
+
+@media only screen and (max-width: 1366px) {
+  .navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 1.4rem !important;
+    padding-left: 1.4rem !important;
+  }
+
+  .container {
+    max-width: 1000px;
+  }
+}
+
+@media only screen and (max-width: 1440px) {
+  .navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 1.4rem !important;
+    padding-left: 1.4rem !important;
+  }
+
+  .container {
+    max-width: 1000px;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 0.5rem !important;
+    padding-left: 0.5rem !important;
+  }
+
+  .container {
+    max-width: 850px !important;
+  }
+}
+
+.scroll {
+  overflow: hidden;
+  overflow-y: scroll;
+  height: 480px;
+  overflow-y: auto;
+}
+
+.item-red {
+  color: #000000;
+  font-weight: 500 !important;
+  font-size: 14px;
+  line-height: 1.1;
+}
+.item-red:hover{
+    color:#fff;
+    background-color: red;
+}
+
+.dropdown-item {
+  color: #000000;
+  font-size: 14px !important;
+  line-height: 1.1;
+}
+
+.dropdown-menu li .dropdown-item:hover {
+  color: #fff;
+  background-color: red;
+}
+
+.font-heading {
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  color: #000;
+  line-height: 1.1;
+  text-align: left;
+}
+
+@media only screen and (max-width: 600px) {
+  .on_mobile {
+    display: none !important;
+  }
+}
+
+@media only screen and (min-width: 992px) {
+  .on_desktop {
+    display: none;
+  }
+}
+
+/*mobile menu*/
+.offcanvas-body ul li a {
+  text-align: left;
+  font-size: 18px;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  padding-left: 15px;
+  line-height: 40px !important;
+  text-transform: capitalize;
+  height: auto !important;
+  color: #000000 !important;
+}
+
+.offcanvas-body ul li a:hover {
+  color: #000000;
+}
+
+.offcanvas-body ul li a:focus {
+  color: #000000;
+}
+
+.dropdown-menu .show {
+  -webkit-animation: fadeIn 0.3s alternate;
+  /* Safari 4.0 - 8.0 */
+  animation: fadeIn 0.3s alternate;
+}
+
+.nav-item.dropdown.dropdown-mega {
+  position: static;
+}
+
+.nav-item.dropdown.dropdown-mega .dropdown-menu {
+  width: 90%;
+  top: auto;
+  left: 5%;
+}
+
+.navbar-toggler {
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler .hamburger-toggle {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  z-index: 11;
+}
+
+.navbar-toggler .hamburger-toggle .hamburger {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(0deg);
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 50%;
+  pointer-events: none;
+}
+
+.navbar-toggler .hamburger-toggle .hamburger span {
+  width: 100%;
+  height: 4px;
+  position: absolute;
+  background: #333;
+  border-radius: 2px;
+  z-index: 1;
+  transition: transform 0.2s cubic-bezier(0.77, 0.2, 0.05, 1), background 0.2s cubic-bezier(0.77, 0.2, 0.05, 1), all 0.2s ease-in-out;
+  left: 0px;
+}
+
+.navbar-toggler .hamburger-toggle .hamburger span:first-child {
+  top: 10%;
+  transform-origin: 50% 50%;
+  transform: translate(0% -50%) !important;
+}
+
+.navbar-toggler .hamburger-toggle .hamburger span:nth-child(2) {
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+.navbar-toggler .hamburger-toggle .hamburger span:last-child {
+  left: 0px;
+  top: auto;
+  bottom: 10%;
+  transform-origin: 50% 50%;
+}
+
+.navbar-toggler .hamburger-toggle .hamburger.active span {
+  position: absolute;
+  margin: 0;
+}
+
+.navbar-toggler .hamburger-toggle .hamburger.active span:first-child {
+  top: 45%;
+  transform: rotate(45deg);
+}
+
+.navbar-toggler .hamburger-toggle .hamburger.active span:nth-child(2) {
+  left: 50%;
+  width: 0px;
+}
+
+.navbar-toggler .hamburger-toggle .hamburger.active span:last-child {
+  top: 45%;
+  transform: rotate(-45deg);
+}
+
+.icons {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.icons a {
+  transition: all 0.2s ease-in-out;
+  padding: 0.2rem 0.4rem;
+  color: #ccc !important;
+  text-decoration: none;
+}
+
+.icons a:hover {
+  color: white;
+  text-shadow: 0 0 30px white;
+}
+
+
+
+.font-heading {
+  font-weight: 600;
+  font-size: 10px;
+  color: #000;
+  margin-left: -5px;
+  margin-bottom: 0px;
+}
+
+.bg-red {
+  background-color: red !important;
+}
+
+.header_link_2 {
+  color: #000000 !important;
+}
+
+.icon-text {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.icon-text:hover {
+  color: #ffffff;
+}
+
+.whatsapp {
+  padding: 4px 20px;
+  background-color: #39b54a;
+  border: 1px solid #FFF;
+}
+
+.icon-nav {
+  display: none;
+}
+
+@media only screen and (max-width: 600px) {
+  .navbar-brand img {
+    width: 125px;
+  }
+
+  .right-border {
+    border-right: 0px;
+  }
+
+  .icon-nav {
+    display: block;
+    background-color: #0054a6;
+    color: #ffffff;
+    width: 30px;
+    padding: 5px;
+    margin-top: -30px;
+    margin-left: 300px;
+  }
+
+  .on_mobile {
+    display: none !important;
+  }
+
+  .toggle-btn {
+    width: 40px;
+    height: 37px;
+    background-color: #0054a6;
+    padding: 3px 0;
+    z-index: 9999;
+    color: #ffffff !important;
+  }
+}
+
+.sticky {
+  position: fixed;
+  z-index: 9999;
+  margin-top: 0px !important;
+  margin-left: 12.5%;
+  top: 0;
+  width: 75%;
+  left: 0;
+  right: 0;
+  margin: auto;
+}

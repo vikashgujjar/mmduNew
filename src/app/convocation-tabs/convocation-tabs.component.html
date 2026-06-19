@@ -1,0 +1,103 @@
+@if (componentData.component_sub[0].component_level1) {
+  <section class="ConvocationSection">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="SectionHeading">
+            <h2>
+              {{componentData.component_title}}
+            </h2>
+          </div>
+        </div>
+        <div class="col-lg-9 col-md-9 col-sm-12 col-12 mb-lg-0 mb-md-0 mb-4">
+          <div class="ConvocationTabsOuter">
+            <div class="accordion" id="accordionExample">
+              @for (cl1 of componentData.component_sub[0].component_level1; track cl1; let i = $index) {
+                <div class="accordion-item" [ngClass]="(i === 0) ? 'show' : ''">
+                  <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button">
+                      {{cl1.component_level1_title}}
+                    </button>
+                  </h2>
+                  <div id="collapseOne" class="accordion-collapse collapse">
+                    @if (cl1.component_level2[0].component_level3[0].component_level4) {
+                      <div class="accordion-body">
+                        <iframe [src]="(cl1.component_level1_link) | safe" width="100%" height="1020px"></iframe>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+              <!-- <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  {{componentData.component_sub[0].component_level1[1].component_level1_title}}
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <div class="card-body">
+                    <iframe src="https://web.mm-edu.in/uploads/pdf/L1_65_449_61677.pdf"
+                    width="100%" height="1020px"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  {{componentData.component_sub[0].component_level1[2].component_level1_title}}
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <div class="card-body">
+                    <iframe src="https://web.mm-edu.in/uploads/pdf/L1_65_449_61618.pdf"
+                    width="100%" height="1020px"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-12 col-12">
+        <div class="SideInfo mb-3">
+          <div class="SideInfoHeading">
+            <h3>{{componentData.component_sub[1].component_level1[0].component_level1_title}}</h3>
+          </div>
+          <div class="sidebarInfo CheifInfo">
+            <img loading="lazy" src="{{componentData.component_sub[1].component_level1[0].component_level1_link}}" alt="Shri Arjun Ram Meghwal">
+            <h4>{{componentData.component_sub[1].component_level1[0].component_level2[0].component_level2_title}}</h4>
+            <h6 class="m-0">{{componentData.component_sub[1].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</h6>
+          </div>
+        </div>
+        <div class="SideInfo">
+          <div class="SideInfoHeading">
+            <h3>{{componentData.component_sub[2].component_level1[0].component_level1_title}}</h3>
+          </div>
+          <div class="sidebarInfo">
+            <p>{{componentData.component_sub[2].component_level1[0].component_level2[0].component_level2_title}}</p>
+            <a href="{{componentData.component_sub[2].component_level1[0].component_level2[0].component_level3[0].component_level3_link}}" target="_blank" class="btn btn-primary">{{componentData.component_sub[2].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</a>
+            <ul>
+              <li>
+                <a href="{{componentData.component_sub[3].component_level1[0].component_level1_link}}" target="_blank"><i class="fa-solid fa-envelope"></i> &nbsp;&nbsp;{{componentData.component_sub[3].component_level1[0].component_level1_title}}</a>
+              </li>
+              <li>
+                <a href="javascript:void"><b>{{componentData.component_sub[3].component_level1[0].component_level2[0].component_level2_title}}</b></a>
+              </li>
+              <li>
+                <a href="{{componentData.component_sub[3].component_level1[0].component_level2[0].component_level3[0].component_level3_link}}" target="_blank"><i class="fa-solid fa-phone"></i> &nbsp;&nbsp;{{componentData.component_sub[3].component_level1[0].component_level2[0].component_level3[0].component_level3_title}}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

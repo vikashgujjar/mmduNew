@@ -1,0 +1,21 @@
+body{
+    font-family: montserrat,Montserrat;
+    font-weight: 500;
+    font-size: 14px;
+    }
+    .main-element-3 {
+    margin-top: 0;
+    margin-bottom: 0;
+    }
+    .container{
+    width: 1170px;
+
+    }
+    .widget-container {
+        margin: 20px 0 10px;
+        }
+        @media (max-width: 576px) {  
+            .container {
+                width: 100% !important;
+            }
+          }

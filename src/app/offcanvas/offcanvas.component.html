@@ -1,0 +1,80 @@
+    <div class="on_desktop d-none">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow" id="on_mobile_view">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"><img src="https://web.mm-edu.in/uploads/img_mullana/L1_1_83_14886.webp"
+                        loading="lazy" alt width="28%"></a>
+                <button class="navbar-toggler collapsed toggle-btn" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbar-content">
+                    <span><i class="fa-solid fa-bars my-1 mx-1"></i></span>
+                </button>
+                <div class="collapse navbar-collapse offcanvas-body" id="navbar-content">
+                    <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+    
+                        <li class="nav-item dropdown position-relative"
+                            *ngFor="let CL1 of componentData.component_sub[0].component_level1;">
+                            <ng-container *ngIf="CL1.component_level1_link != '' else navlinkBlock">
+                                <a class="nav-link" href="{{CL1.component_level1_link}}">
+                                    {{CL1.component_level1_title}}
+                                </a>
+    
+                                <span class="toggle-sub-menu" data-bs-toggle="dropdown" data-bs-auto-close="outside" *ngIf="CL1.component_level2[0].component_level2_title !==''">
+                                    <i class="fa-solid fa-plus icon-nav text-center cv"></i>
+                                </span>
+                            </ng-container>
+                            <ng-template #navlinkBlock>
+                                <p class="nav-link m-0" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                    {{CL1.component_level1_title}}
+                                    <span class="toggle-sub-menu">
+                                        <i class="fa-solid fa-plus icon-nav text-center cv"></i>
+                                    </span>
+                                </p>
+                            </ng-template>
+                            <ul class="dropdown-menu shadow">
+                                <li class="dropstart position-relative"
+                                    *ngFor="let CL2 of CL1.component_level2;let i=index;">
+                                    <ng-container *ngIf="CL2.component_level2_link != '' else internalSub">
+                                        <a class="nav-link" href="{{CL2.component_level2_link}}">
+                                            {{CL2.component_level2_title}}
+                                        </a>
+    
+                                        <span class="toggle-sub-menu" data-bs-toggle="dropdown"
+                                            data-bs-auto-close="outside"  *ngIf="CL2.component_level3[0].component_level3_title !==''">
+                                            <i class="fa-solid fa-plus icon-nav text-center cv"></i>
+                                        </span>
+                                    </ng-container>
+                                    <ng-template #internalSub>
+                                        <p class="nav-link m-0" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                            {{CL2.component_level2_title}}
+                                           
+                                            <span class="toggle-sub-menu"
+                                          >
+                                         <i class="fa-solid fa-plus icon-nav text-center cv"></i>
+                                            </span>
+    
+                                        </p>
+                                    </ng-template>
+    
+                                    <!-- <span class="toggle-sub-menu"
+                                        data-bs-toggle="dropdown">
+                                        <i
+                                            class="fa fa-plus icon-nav text-center cv"></i>
+                                    </span> -->
+                                    <ul class="dropdown-menu shadow">
+                                        <li *ngFor="let CL3 of CL2.component_level3;let i=index;">
+    
+                                            <a class="dropdown-item" href="{{CL3.component_level3_link}}">
+                                                {{CL3.component_level3_title}}</a>
+    
+                                        </li>
+    
+                                    </ul>
+                                </li>
+    
+                            </ul>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+<div>
+    <a href="https://admission.mmumullana.org/" id="sticky-button">Apply Now</a>
+</div>

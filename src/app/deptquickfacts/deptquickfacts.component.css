@@ -1,0 +1,28 @@
+body{
+    font-family:Montserrat;
+    }
+    .p-text{
+    font-size:14px;
+    }
+    .dptfacts {
+        background-color: #cf0011;
+        color: #fff;
+        min-height: 84px;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 30px 0;
+    }
+    .dptfactstxt {
+        padding: 10px 0;
+        line-height: 19px;
+        border-right: 1px solid #eee;
+    }
+    .dptfactsnum {
+        font-size: 24px;
+        font-weight: 600;
+        padding: 5px 0;
+    }
+    .no-padding {
+        padding-left: 0;
+        padding-right: 0;
+    }

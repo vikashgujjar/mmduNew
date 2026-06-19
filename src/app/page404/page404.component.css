@@ -1,0 +1,42 @@
+body{
+    font-family: 'Montserrat', sans-serif;
+    overflow-x:hidden;
+    }
+    .widget-221{
+       margin-top: 150px;
+margin-bottom: 0;
+    }
+    .widget-image{
+       text-align:center;
+    }
+    .widget-image img {
+vertical-align: middle;
+display: inline-block;
+height: auto;
+max-width: 100%;
+border: none;
+border-radius: 0;
+-webkit-box-shadow: none;
+box-shadow: none;
+}
+.heading-title {
+color: #282828;
+font-family: 'Poppins', Montserrat;
+font-size: 42px;
+font-weight: 700;
+margin-bottom:20px;
+}
+.widget-9219{
+text-align:center;
+}
+p{
+line-height: 24px;
+text-align: center;
+color: #282828;
+font-family: 'Poppins', Montserrat;
+font-size: 24px;
+font-weight: 700;
+}
+.widget-container{
+padding: 50px 0;
+}

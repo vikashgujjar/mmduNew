@@ -1,0 +1,118 @@
+@if (this.pageUrl !== '/contact-us') {
+  @if (componentData.component_sub[0].component_level1) {
+    <section class="element-section">
+      <div class="container">
+        <div class="widget-container">
+          <h2 class="heading-title">{{componentData.component_title}}</h2>
+        </div>
+        <div class="row">
+          @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+            <div class="col-12 col-sm-12- col-md-6 col-lg-4  element-populated"
+              >
+              <div class="element-icon-box-wrapper">
+                <div class="element-icon-box-icon">
+                  <span class="element-icon">
+                    <i aria-hidden="true" class="fa-solid fa-mobile"></i>
+                  </span>
+                </div>
+                <div class="elementor-icon-box-content">
+                  <h3 class="icon-box-title">
+                    <span>
+                      {{cl1.component_level1_title}}
+                    </span>
+                  </h3>
+                  <p class="element-icon-box-description"
+                  innerHTML=" {{cl1.component_level2[0].component_level2_title}}"></p>
+                  <p class="element-icon-box-description"
+                  innerHTML="{{cl1.component_level2[0].component_level3[0].component_level3_title}}"></p>
+                  <br>
+                  </div>
+                </div>
+              </div>
+            }
+            <div class="col-lg-4 col-md-6 col-sm-12 col-12 element-populated">
+              <div class="element-icon-box-wrapper">
+                <div class="element-icon-box-icon">
+                  <span class="element-icon">
+                    <i aria-hidden="true" class="fa-solid fa-mobile"></i>
+                  </span>
+                </div>
+                <div class="elementor-icon-box-content">
+                  <h3 class="icon-box-title">
+                    <span>
+                      Nepal
+                    </span>
+                  </h3>
+                  <div class="element-image">
+                    <img width="909" height="218"
+                      src="https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?fit=909%2C218&amp;ssl=1"
+                      class="attachment-full size-full jetpack-lazy-image jetpack-lazy-image--handled" alt=""
+                      loading="eager"
+                      srcset="https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?w=909&amp;ssl=1 909w, https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?resize=300%2C72&amp;ssl=1 300w, https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?resize=768%2C184&amp;ssl=1 768w"
+                      data-lazy-loaded="1" sizes="(max-width: 909px) 100vw, 909px">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      }
+    } @else {
+      @if (componentData.component_sub[0].component_level1) {
+        <section class="py-5 bg-light">
+          <div class="container">
+            <div class="widget-container mb-4">
+              <h2 class="heading-title">{{componentData.component_title}}</h2>
+            </div>
+            <div class="row bg-transparent p-0 g-4">
+              @for (cl1 of componentData.component_sub[0].component_level1; track cl1) {
+                <div class="col-12 col-sm-12 col-md-6 col-lg-4 "
+                  >
+                  <div class="text-center bg-white p-3 shadow-md border border-danger rounded h-100 d-flex flex-column justify-content-start">
+                    <div class="icon-box-icon">
+                      <span class="icon">
+                        <i aria-hidden="true" class="{{cl1.component_level1_link}} card-title m-0"></i>
+                      </span>
+                    </div>
+                    <div class="icon-box-content">
+                      <h3 class="icon-box-title">
+                        <span>
+                          {{cl1.component_level1_title}}
+                        </span>
+                      </h3>
+                      <p class="icon-box-description m-0"
+                      innerHTML=" {{cl1.component_level2[0].component_level2_title}}"></p>
+                    </div>
+                  </div>
+                </div>
+              }
+              <!-- <div class="col-lg-4 col-md-6 col-sm-12 col-12 element-populated">
+              <div class="element-icon-box-wrapper">
+                <div class="element-icon-box-icon">
+                  <span class="element-icon">
+                    <i aria-hidden="true" class="fa-solid fa-mobile"></i>
+                  </span>
+                </div>
+                <div class="elementor-icon-box-content">
+                  <h3 class="icon-box-title">
+                    <span>
+                      Nepal
+                    </span>
+                  </h3>
+                  <div class="element-image">
+                    <img width="909" height="218"
+                      src="https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?fit=909%2C218&amp;ssl=1"
+                      class="attachment-full size-full jetpack-lazy-image jetpack-lazy-image--handled" alt=""
+                      loading="eager"
+                      srcset="https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?w=909&amp;ssl=1 909w, https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?resize=300%2C72&amp;ssl=1 300w, https://i0.wp.com/www.mmumullana.org/wp-content/uploads/2019/05/mmdu-nepal.png?resize=768%2C184&amp;ssl=1 768w"
+                      data-lazy-loaded="1" sizes="(max-width: 909px) 100vw, 909px">
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </section>
+      }
+    }

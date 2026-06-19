@@ -1,0 +1,143 @@
+.nav-link {
+    color: #000;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: #000;
+    font-weight: bold;
+    padding: 15px;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show>.nav-link {
+    color: #D20021 !important;
+    background-color: #F3F4F4;
+    font-weight: bold;
+    font-size: 14px !important;
+    border: 1px solid #d4d4d4;
+    border-right: 0px;
+}
+
+.nav-pills .nav-link {
+    border-radius: 0px;
+    text-align: left;
+}
+
+a {
+    color: #000 !important;
+    font-size: 14px !important;
+    font-family: Montserrat, Montserrat !important;
+
+}
+
+a:hover {
+    color: #000 !important;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.tab-content {
+    border: 1px solid #d4d4d4;
+    background-color: #F3F4F4;
+    min-height: 722px;
+    padding: 20px;
+    width: 100%;
+}
+
+.tab-content p,
+ul,
+li {
+    font-size: 14px !important;
+    font-family: Montserrat, Montserrat !important;
+}
+
+.tab-content>.tab-pane.active {
+    border-left: 0px;
+}
+
+.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+
+    >.col,
+    >[class*="col-"] {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
+ol,
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.table-bordered {
+    border: 1px solid #ddd;
+}
+
+.table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+    background-color: transparent;
+}
+
+.table>tbody>tr>th {
+    padding: 8px;
+    line-height: 1.42857143;
+    vertical-align: top;
+}
+
+.element-icon-list-text {
+    margin-left: 10px;
+}
+
+.heading-title {
+    color: #D20021;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.heading-title>a {
+    color: #D20021 !important;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+@media only screen and (max-width: 770px) {
+    .element-c7a526e {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 772px) and (max-width: 1700px) {
+    .element-c7a526ef {
+        display: none;
+    }
+}
+
+.text-link {
+    background-color: #F3F4F4;
+    font-weight: bold;
+    font-size: 14px !important;
+    border-right: 0px;
+}
+
+.element-c7a526ef {
+    margin-left: 20px;
+    margin-right: 20px;
+
+}
+
+.card {
+    border-radius: 0px;
+    border-bottom: 0px;
+}
+
+
+ul {
+    padding-left: 20px !important;
+}

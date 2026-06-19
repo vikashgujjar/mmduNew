@@ -1,0 +1,5 @@
+.blog-card__image__inner img {
+  max-height: 310px;
+  object-fit: cover;
+  min-height: 310px;
+}

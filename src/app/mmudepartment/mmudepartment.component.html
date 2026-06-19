@@ -1,0 +1,49 @@
+<section>
+  <div class="row" >
+    <div class="container">
+      <h3 innerHTML="{{componentData.component_title}}">
+
+
+      </h3>
+      <div class="row"
+        >
+        <div class="container ">
+          <div class="row cont1"  >
+            <ul >
+              @for (CL1 of componentData.component_sub[0].component_level1[0].component_level2; track CL1) {
+                <li><a href="{{CL1.component_level2_link}}" >{{CL1.component_level2_title}}</a></li>
+              }
+
+
+
+
+
+            </ul>
+
+
+
+          </div>
+          <div class="row cont2 mt-3">
+
+            <ul>
+              @for (CL2 of componentData.component_sub[0].component_level1[1].component_level2; track CL2) {
+                <li><a href="">{{CL2.component_level2_title}}</a></li>
+              }
+
+            </ul>
+
+          </div>
+          <button class="btn mt-4 mb-4">View More</button>
+
+        </div>
+
+      </div>
+
+
+
+
+
+    </div>
+
+  </div>
+</section>
