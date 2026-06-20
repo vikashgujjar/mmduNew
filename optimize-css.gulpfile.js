@@ -16,10 +16,18 @@ gulp.task("css", () => {
             minify: true,
             rejected: true,
             whitelist: [
-                '*active*', '*show*', '*open*', '*slick*', '*owl*', '*modal*', 
-                '*dropdown*', '*sticky*', '*collaps*', '*fade*', '*in*', '*out*',
-                '*transition*', '*animate*', '*wow*', '*lnr*', '*icofont*', '*fa*', '*fas*', '*fab*', '*far*', '*fas*',
-                '*nav*', '*menu*', '*header*', '*footer*', '*btn*', '*container*', '*row*', '*col*'
+                // States toggled by JS at runtime (not in compiled templates)
+                '*active*', '*show*', '*open*', '*sticky*',
+                // Bootstrap dynamic component states
+                '*modal*', '*dropdown*', '*collaps*', '*fade*',
+                // Carousel plugin classes injected dynamically
+                '*slick*', '*owl*',
+                // Animation libraries
+                '*animate*', '*wow*',
+                // Icon fonts — names often come from API data, not compiled templates
+                '*lnr*', '*icofont*', '*fa-*', '*zmdi*', '*flaticon*',
+                // Bootstrap responsive display utilities that may be dynamically bound
+                '*d-none*', '*d-block*', '*d-flex*', '*d-md-*', '*d-lg-*', '*d-xl-*'
             ]
         }))
         .pipe(gulp.dest("dist/mmdu-optimized/"));

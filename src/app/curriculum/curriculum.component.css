@@ -152,8 +152,7 @@ hr {
 
 
 
-.accordion .card .card-header:after {
-    /* symbol for "collapsed" panels */
+/* .accordion .card .card-header:after {
     font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free', FontAwesome;
     font-weight: 900;
     content: "\f067";
@@ -165,8 +164,10 @@ hr {
     font-weight: 900;
     content: "\f068";
     float: right;
+} */
+.accordion .card.active .card-header i{
+    transform: rotate(180deg);
 }
-
 .card {
     border: 0px solid rgba(0, 0, 0, .125) !important;
 }

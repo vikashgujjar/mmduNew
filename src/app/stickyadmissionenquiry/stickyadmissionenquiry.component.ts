@@ -21,10 +21,10 @@ export class StickyadmissionenquiryComponent implements OnInit {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      // Load NPF script via central service
-      setTimeout(() => {
-        this.scriptLoader.loadNPFWidgetScript();
-      }, 2000);
+      // Load NPF on first scroll — button only appears at 800px so this gives
+      // the script plenty of time to load before the user can click it.
+      const loadNpf = () => this.scriptLoader.loadNPFWidgetScript();
+      window.addEventListener('scroll', loadNpf, { passive: true, once: true });
 
       let ticking = false;
       window.addEventListener('scroll', () => {

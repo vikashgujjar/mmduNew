@@ -39,12 +39,14 @@
                   <div id="accordion" class="accordion CourseTabs">
                     @for (CL3 of CL2.component_level3; track CL3; let k = $index) {
                     <div class="card mb-0" [class.active]="isCardActive(k, i, j)">
-                      <div class="card-header bg-text collapsed" (click)="toggleCard(k, i, j)">
+                      <div class="card-header flex items-center justify-between gap-2 bg-text collapsed" (click)="toggleCard(k, i, j)">
                         <span class="card-title">
                           <i aria-hidden="true" class="fa-accordion-icon fa-solid fa-circle-check"></i>
                           &nbsp;&nbsp;&nbsp;
                           {{CL3.component_level3_title}}
                         </span>
+                        
+                          <i aria-hidden="true" class="fa-solid fa-angle-down"></i>
                       </div>
                       @if (CL3.component_level4) {
                       <div class="card-body" data-parent="#accordion">

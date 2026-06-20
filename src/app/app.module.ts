@@ -115,7 +115,7 @@ import { IMAGE_LOADER, ImageLoaderConfig } from '@angular/common';
                 const shardIdx = (finalPath.charCodeAt(0) + finalPath.charCodeAt(finalPath.length - 1)) % 3;
                 const photonHost = `i${shardIdx}.wp.com`;
 
-                return `https://${photonHost}/${finalPath}?quality=100&strip=all${sslParam}${snappedWidth}1`;
+                return `https://${photonHost}/${finalPath}?quality=100&strip=all${sslParam}${snappedWidth}111`;
             }
         }
 

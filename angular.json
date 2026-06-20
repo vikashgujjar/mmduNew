@@ -68,8 +68,10 @@
               }
             ],
             "styles": [
-              "src/assets/fonts/stylesheet.css",
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/slick-carousel/slick/slick.css",
+              "node_modules/slick-carousel/slick/slick-theme.css",
+              "node_modules/owl.carousel/dist/assets/owl.carousel.min.css",
+              "src/cssNew/bootstrap-custom.scss",
               "src/cssNew/style.css",
               "src/styles.css",
               "src/cssNew/solinom.css"
@@ -78,13 +80,13 @@
             "browser": "src/main.ts",
             "server": "src/main.server.ts",
             "prerender": true,
-            "ssr": {
-              "entry": "server.ts"
-            },
             "allowedCommonJsDependencies": [
               "slick-carousel",
               "owl.carousel"
-            ]
+            ],
+            "ssr": {
+              "entry": "server.ts"
+            }
           },
           "configurations": {
             "production": {
@@ -92,7 +94,7 @@
                 "scripts": true,
                 "styles": {
                   "minify": true,
-                  "inlineCritical": false
+                  "inlineCritical": true
                 },
                 "fonts": {
                   "inline": true

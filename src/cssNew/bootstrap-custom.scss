@@ -1,0 +1,44 @@
+// Bootstrap selective import — only components used in this project
+// Saves ~150 KB vs importing the full bootstrap.min.css
+
+// Required Bootstrap core
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Layout & reboot (always needed)
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// Components actually used (see grep results)
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/nav";           // nav-tabs, nav-pills
+@import "bootstrap/scss/navbar";        // 7 files
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/badge";         // 3 files
+@import "bootstrap/scss/modal";         // 6 files
+@import "bootstrap/scss/dropdown";      // 7 files
+@import "bootstrap/scss/accordion";     // collapse/accordion - 12 files
+@import "bootstrap/scss/carousel";      // 19 files
+@import "bootstrap/scss/tables";        // 14 files
+@import "bootstrap/scss/breadcrumb";    // 2 files
+@import "bootstrap/scss/list-group";    // 1 file
+@import "bootstrap/scss/progress";      // 3 files
+@import "bootstrap/scss/spinners";      // 1 file
+@import "bootstrap/scss/offcanvas";     // 3 files
+@import "bootstrap/scss/forms";         // form controls, labels, inputs
+
+// Close button (used by modals, offcanvas)
+@import "bootstrap/scss/close";
+
+// Helpers & utilities (display, flex, spacing, text, etc.)
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

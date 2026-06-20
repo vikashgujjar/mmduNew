@@ -20,8 +20,9 @@ export class InternalinstsliderComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
-    // Load NPF widget
-    setTimeout(() => this.scriptLoader.loadNPFWidgetScript(), 200);
+    // Load NPF widget only after user interaction — forms are below fold
+    window.addEventListener('scroll', () => this.scriptLoader.loadNPFWidgetScript(),
+      { passive: true, once: true });
 
     // Init Bootstrap carousel
     this.scriptLoader.loadBootstrap().then(() => {

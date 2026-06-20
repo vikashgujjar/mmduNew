@@ -41,8 +41,9 @@ export class AppEnquiryPanelComponent implements AfterViewInit, OnDestroy {
 
     if (!this.panel || !this.tab) return;
 
-    // tab click -> open/close
+    // tab click -> open/close + lazy-load NPF widget on first open
     this.unlistenClick = this.renderer.listen(this.tab, 'click', () => {
+      this.scriptLoader.loadNPFWidgetScript();
       this.toggleOpen();
     });
 
@@ -52,11 +53,6 @@ export class AppEnquiryPanelComponent implements AfterViewInit, OnDestroy {
     this.unlistenResize = this.renderer.listen('window', 'resize', () => {
       this.applyBehavior();
     });
-
-    // Load Widget Script via central service
-    setTimeout(() => {
-      this.scriptLoader.loadNPFWidgetScript();
-    }, 200);
   }
 
   private applyBehavior(): void {

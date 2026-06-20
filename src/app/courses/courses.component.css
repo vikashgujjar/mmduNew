@@ -46,8 +46,7 @@ body {
 }
 
 
-.accordion .card .card-header:after {
-    /* symbol for "collapsed" panels */
+/* .accordion .card .card-header:after {
     font-family: 'FontAwesome';
     content: "\f067";
     float: right;
@@ -57,8 +56,10 @@ body {
     font-family: 'FontAwesome';
     content: "\f068";
     float: right;
+} */
+.accordion .card.active .card-header i{
+    transform: rotate(180deg);
 }
-
 .card-header {
     background-color: #ffffff;
     border-bottom: 1px solid #EEEEEE;

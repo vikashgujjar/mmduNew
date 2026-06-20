@@ -55,9 +55,16 @@
   <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
 
   <!-- 3. Font Preloading (Critical for LCP) -->
-  <link rel="preload" href="assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Preloads work because stylesheet.css is served as a static asset (not hashed by Angular).
+       URLs here match exactly the url() references in stylesheet.css → browser reuses the fetch. -->
+  <link rel="preload" href="assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Montserrat-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/PlusJakartaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Font declarations: non-blocking (font-display:swap means text still renders during download) -->
+  <link rel="preload" href="assets/fonts/stylesheet.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/fonts/stylesheet.css"></noscript>
 
 </head>
 
