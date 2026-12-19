@@ -4,6 +4,9 @@ import { SliderComponent } from './homecomponent/slider/slider.component';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs/operators';
 
+/** Relative on purpose: resolves to www.mmumullana.org on live, localhost under ng serve. */
+const EXAM_DATE_SHEET_PROXY = '/exam-date-sheet-proxy.php';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -16,19 +19,19 @@ export class ComponentLoaderService {
   constructor(private http: HttpClient) { }
 
   eventData(data: any) {
-    return this.http.get('https://erp.mmumullana.org/Studentrequest/event_data/' + data).pipe(
+    return this.http.get('https://academics.mmumullana.org/Studentrequest/event_data/' + data).pipe(
       tap((res: any) => this.normalizeUrls(res))
     );
   }
 
   eventCategory(data: any) {
-    return this.http.get('https://erp.mmumullana.org/Studentrequest/event_category/' + data).pipe(
+    return this.http.get('https://academics.mmumullana.org/Studentrequest/event_category/' + data).pipe(
       tap((res: any) => this.normalizeUrls(res))
     );
   }
 
   eventCategoryDetail(data: any) {
-    return this.http.get('https://erp.mmumullana.org/Studentrequest/event_category_detail/' + data).pipe(
+    return this.http.get('https://academics.mmumullana.org/Studentrequest/event_category_detail/' + data).pipe(
       tap((res: any) => this.normalizeUrls(res))
     );
   }
@@ -38,21 +41,41 @@ export class ComponentLoaderService {
   }
 
   instituteDetail() {
-    return this.http.get('https://erp.mmumullana.org/studentrequest/institute_detail').pipe(
+    return this.http.get('https://academics.mmumullana.org/studentrequest/institute_detail').pipe(
       tap((res: any) => this.normalizeUrls(res))
     );
   }
 
   departmentDetail(departmentId: any) {
-    return this.http.get('https://erp.mmumullana.org/studentrequest/department_detail/' + departmentId).pipe(
+    return this.http.get('https://academics.mmumullana.org/studentrequest/department_detail/' + departmentId).pipe(
       tap((res: any) => this.normalizeUrls(res))
     );
   }
 
   eContentDescription(contentId: any) {
-    return this.http.get('https://erp.mmumullana.org/studentrequest/e_content_description/' + contentId).pipe(
+    return this.http.get('https://academics.mmumullana.org/studentrequest/e_content_description/' + contentId).pipe(
       tap((res: any) => this.normalizeUrls(res))
     );
+  }
+
+  getExamDateSheet(year?: number | string) {
+    // Same-origin PHP proxy on the live site (exam-date-sheet-proxy.php); it adds
+    // the ERP credentials server-side. The ERP rejects the browser's CORS
+    // preflight with 401, so it can't be called with auth headers from here.
+    // Under ng serve, proxy.conf.mjs forwards this path to the live proxy.
+    const params: Record<string, string> = year ? { year: String(year) } : {};
+    return this.http.get(EXAM_DATE_SHEET_PROXY, { params });
+  }
+
+  getExamDateSheetDetail(body: {
+    exam_index_id: number;
+    institute_id: number;
+    programme_id: number;
+    course_duration_type: string;
+    sem_year: number;
+  }) {
+    // Same proxy reasoning as getExamDateSheet() above.
+    return this.http.post(EXAM_DATE_SHEET_PROXY, body, { params: { action: 'detail' } });
   }
 
   private normalizeUrls(data: any): void {

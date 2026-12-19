@@ -40,3 +40,12 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Server-side secrets (see .env.example)
+.env
+
+# Real PHP proxy credentials (see deploy/php/*.config.example.php)
+exam-date-sheet-proxy.config.php
+
+# Ready-to-upload PHP proxy with real credentials inlined
+deploy/php/ready-to-upload/

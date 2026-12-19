@@ -1,0 +1,676 @@
+
+/* =========================
+   ENQUIRY PANEL – MOBILE SCROLL FIX
+   Paste at END (custom.css / responsive.css)
+   ========================= */
+
+#enquiry-panel{
+  position: fixed;
+  top: 120px;
+  right: -420px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  z-index: 9999;
+  padding: 0 !important;
+  transition: right 0.4s ease;
+
+  /* ✅ KEY: closed state me panel touch capture na kare */
+  pointer-events: none;
+}
+
+#enquiry-panel.enquiry-open{
+  right: 0;
+  pointer-events: auto; /* ✅ open state me form usable */
+}
+
+/* Tab always clickable even when panel is closed */
+#enquiry-tab{
+  background: #bf1e2e;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 10px;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border-radius: 0px 8px 8px 0;
+  border: solid 2px #ffffff;
+
+  pointer-events: auto; /* ✅ very important */
+  touch-action: manipulation;
+}
+
+/* Form Box */
+#enquiry-box{
+  width: 420px;
+  background: #fff;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+  padding: 20px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+
+  /* ✅ smooth scrolling inside form (iOS) */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+
+  /* Optional: avoid scroll chaining/jank */
+  overscroll-behavior: contain;
+}
+
+/* keep your form styling */
+/* /ai-ignite: iframe form fills the box edge to edge (beats the mobile media-query padding too) */
+#enquiry-box.no-padding{
+  padding: 0;
+}
+
+#enquiry-box form input,
+#enquiry-box form select{
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+/* Optional: prevent horizontal scroll */
+html, body{
+  overflow-x: hidden;
+}
+
+/* ---------- MOBILE VIEW (max 767px) ---------- */
+@media (max-width: 767px){
+  #enquiry-panel{
+    top: 80px;
+    right: -340px;
+  }
+  #enquiry-box{
+    width: 340px;
+    padding: 15px;
+    max-height: calc(100vh - 110px);
+  }
+  #enquiry-tab{
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+}
+
+/* =========================
+   SPECIALIZATION SECTION – GRID CARDS
+   ========================= */
+
+.specialization-section {
+  padding: 70px 0;
+  background: #f7f7fa;
+}
+
+.specialization-grid {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 15px;
+}
+
+.specialization-card {
+  position: relative;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 20, 20, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.specialization-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 22px 38px rgba(191, 30, 46, 0.22);
+}
+
+.specialization-card-media {
+  position: relative;
+  height: auto;
+  overflow: hidden;
+}
+
+.specialization-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.specialization-card:hover .specialization-card-media img {
+  transform: scale(1.12);
+}
+
+.specialization-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+.specialization-card-index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #bf1e2e;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  z-index: 2;
+  box-shadow: 0 6px 14px rgba(191, 30, 46, 0.45);
+}
+
+.specialization-card-body {
+  padding: 20px 22px 24px;
+}
+
+.specialization-card-title {
+  margin: 0;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1c1c1c;
+}
+
+.specialization-card-line {
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 14px;
+  background: #bf1e2e;
+  border-radius: 3px;
+  transition: width 0.35s ease;
+}
+
+.specialization-card:hover .specialization-card-line {
+  width: 74px;
+}
+
+
+/* =========================
+   VIDEO FACADE – click-to-load YouTube thumbnails
+   Avoids loading the YouTube embed JS/iframe for every
+   testimonial video up front; only the clicked one loads.
+   ========================= */
+
+.mm-video-facade {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #000;
+}
+
+.mm-video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.mm-video-facade:hover img {
+  opacity: 1;
+}
+
+.mm-video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(191, 30, 46, 0.9);
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.mm-video-facade:hover .mm-video-play-btn {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #bf1e2e;
+}
+
+@media only screen and (max-width: 480px) {
+  .mm-video-facade {
+    height: 320px;
+  }
+}
+
+/* =========================
+   PLACEMENT CAROUSEL (home-2-about) – dynamic API images
+   Dimensions are unknown ahead of time (CDN-hosted, no local
+   asset to inspect), so a fixed aspect-ratio + object-fit
+   keeps slides uniform and reserves layout space to avoid CLS.
+   ========================= */
+
+.home-2-about-slider .wt-media {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.home-2-about-slider .wt-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================
+   AI IGNITE (/ai-ignite only)
+   Uses the page palette: MM red #bf1e2e, white, #f7f7fa grey.
+   ========================= */
+
+.aig-intro {
+  padding: 70px 0 60px;
+  background: linear-gradient(135deg, #bf1e2e 0%, #8e1320 100%);
+  color: #fff;
+}
+
+.aig-eyebrow {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.aig-title {
+  max-width: 900px;
+  margin: 18px auto 12px;
+  color: #fff;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.aig-tagline {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.aig-sub {
+  max-width: 760px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.aig-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.aig-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.aig-btn {
+  display: inline-block;
+  padding: 14px 38px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.aig-btn-light {
+  background: #fff;
+  color: #bf1e2e;
+}
+
+.aig-btn-light:hover,
+.aig-btn-light:focus-visible {
+  background: transparent;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.aig-section {
+  padding: 70px 0;
+  background: #fff;
+}
+
+.aig-bg-gray {
+  background: #f7f7fa;
+}
+
+.aig-lead {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1c1c1c;
+}
+
+.aig-narrow {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.aig-panel {
+  padding: 30px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 20, 20, 0.08);
+  border-top: 4px solid #bf1e2e;
+}
+
+.aig-panel-title {
+  margin: 0 0 18px;
+  color: #bf1e2e;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.aig-panel-red {
+  background: #bf1e2e;
+  border-top-color: #8e1320;
+  color: #fff;
+}
+
+.aig-panel-red .aig-panel-title,
+.aig-panel-red p,
+.aig-panel-red strong {
+  color: #fff;
+}
+
+.aig-learn-list,
+.aig-check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aig-learn-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #e4e4ea;
+  color: #333;
+}
+
+.aig-learn-list li:last-child {
+  border-bottom: 0;
+}
+
+.aig-learn-ico {
+  flex: 0 0 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(191, 30, 46, 0.1);
+  color: #bf1e2e;
+  font-size: 17px;
+}
+
+.aig-sessions {
+  margin-top: 30px;
+}
+
+.aig-session-card {
+  height: 100%;
+  padding: 28px 26px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 20, 20, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.aig-session-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 22px 38px rgba(191, 30, 46, 0.22);
+}
+
+.aig-session-card:hover .specialization-card-line {
+  width: 74px;
+}
+
+.aig-session-no {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 30px;
+  background: #bf1e2e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 0 6px 14px rgba(191, 30, 46, 0.35);
+}
+
+.aig-session-title {
+  margin: 16px 0 4px;
+  color: #1c1c1c;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.aig-session-sub {
+  margin: 0;
+  color: #bf1e2e;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aig-session-text {
+  margin: 14px 0 0;
+  color: #555;
+  font-size: 15px;
+}
+
+.aig-details {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin: 30px 0 40px;
+}
+
+.aig-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 12px;
+  border-radius: 14px;
+  background: #f7f7fa;
+  text-align: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.aig-detail i {
+  color: #bf1e2e;
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.aig-detail strong {
+  color: #1c1c1c;
+  font-size: 22px;
+}
+
+.aig-detail span {
+  color: #666;
+  font-size: 14px;
+}
+
+.aig-detail:hover {
+  background: #bf1e2e;
+}
+
+.aig-detail:hover i,
+.aig-detail:hover strong,
+.aig-detail:hover span {
+  color: #fff;
+}
+
+.aig-certificate {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 18px;
+  border: 2px dashed #bf1e2e;
+  background: #fff7f8;
+}
+
+.aig-certificate h4 {
+  margin: 0 0 8px;
+  color: #bf1e2e;
+  font-weight: 700;
+}
+
+.aig-certificate p {
+  margin: 0;
+}
+
+.aig-certificate-ico {
+  flex: 0 0 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #bf1e2e;
+  color: #fff;
+  font-size: 32px;
+}
+
+.aig-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 9px 0;
+  color: #333;
+}
+
+.aig-check-list i {
+  margin-top: 4px;
+  color: #bf1e2e;
+}
+
+.aig-streams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.aig-streams span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+}
+
+.aig-cta {
+  padding: 70px 0;
+  background: linear-gradient(135deg, #1c1c1c 0%, #3a0a10 100%);
+  color: #fff;
+}
+
+.aig-cta h2 {
+  color: #fff;
+  font-weight: 800;
+}
+
+.aig-cta p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.aig-cta .aig-cta-strong {
+  margin-bottom: 24px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.aig-cta .aig-btn-light:hover,
+.aig-cta .aig-btn-light:focus-visible {
+  background: #bf1e2e;
+  border-color: #bf1e2e;
+}
+
+.aig-note {
+  margin: 24px 0 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+@media (max-width: 991px) {
+  .aig-details {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .aig-intro,
+  .aig-section,
+  .aig-cta {
+    padding: 50px 0;
+  }
+  .aig-title {
+    font-size: 26px;
+  }
+  .aig-tagline {
+    font-size: 18px;
+  }
+  .aig-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .aig-certificate {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 18px;
+  }
+}
+
+/* Heading above the rankings image */
+.aig-section-heading {
+  padding: 50px 15px 25px;
+  background: #fff;
+}
+
+.aig-section-heading h3 {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .aig-section-heading {
+    padding: 35px 15px 18px;
+  }
+}

@@ -1,5 +1,10 @@
-import { Component, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { SeoService } from '../service/seo.service';
 
+/**
+ * CMS-provided canonical override. HomeComponent already sets a canonical for
+ * every page from its URL; this replaces it when the CMS supplies one.
+ */
 @Component({
   selector: 'app-canonical',
   templateUrl: './canonical.component.html',
@@ -7,20 +12,16 @@ import { Component, Input, OnInit, Renderer2 } from '@angular/core';
 })
 export class CanonicalComponent implements OnInit {
   @Input() componentData: any = [];
-  constructor() { }
+  constructor(private seo: SeoService) { }
 
   ngOnInit(): void {
-
-
     this.canonical();
   }
+
   canonical() {
-console.log()
-
-    var y = document.createElement("link");
-
-    y.setAttribute('rel', 'canonical');
-    y.setAttribute('href', this.componentData.component_sub[0].component_level1[0].component_level1_link);
-    document.body.appendChild(y);
+    const href = this.componentData?.component_sub?.[0]?.component_level1?.[0]?.component_level1_link;
+    if (typeof href === 'string' && /^https?:\/\//i.test(href.trim())) {
+      this.seo.setCanonical(href.trim());
+    }
   }
 }

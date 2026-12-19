@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, Input, OnInit, AfterViewInit, Inject, PLATFORM_ID, ElementRef } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ScriptLoaderService } from '../script-loader.service';
 
@@ -12,6 +12,7 @@ export class InternalinstsliderComponent implements OnInit, AfterViewInit {
 
   constructor(
     private scriptLoader: ScriptLoaderService,
+    private elementRef: ElementRef<HTMLElement>,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -20,9 +21,22 @@ export class InternalinstsliderComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
-    // Load NPF widget only after user interaction — forms are below fold
-    window.addEventListener('scroll', () => this.scriptLoader.loadNPFWidgetScript(),
-      { passive: true, once: true });
+    // Load the NPF widget once its container is about to enter the viewport
+    // instead of waiting on a generic window 'scroll' event. The old scroll
+    // listener meant the form stayed blank until the user happened to scroll,
+    // making it look slow/broken when it was already visible on load.
+    const formEl = this.elementRef.nativeElement.querySelector('.npf_wgts');
+    if (formEl && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        if (entries.some(e => e.isIntersecting)) {
+          this.scriptLoader.loadNPFWidgetScript();
+          obs.disconnect();
+        }
+      }, { rootMargin: '300px' });
+      observer.observe(formEl);
+    } else {
+      this.scriptLoader.loadNPFWidgetScript();
+    }
 
     // Init Bootstrap carousel
     this.scriptLoader.loadBootstrap().then(() => {

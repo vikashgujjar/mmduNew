@@ -20,7 +20,7 @@
 
 #enquiry-panel {
     position: fixed;
-    top: 140px;
+    top: 20%;
     right: -420px;
     display: flex;
     align-items: flex-start;
@@ -44,7 +44,7 @@
     }
 
     #enquiry-panel {
-        top: 120px;
+        top: 25%;
         right: -340px;
     }
 }

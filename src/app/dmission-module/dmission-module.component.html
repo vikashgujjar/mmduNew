@@ -1,0 +1,554 @@
+<div id="page" class="page">
+     <!-- HEADER
+			============================================= -->
+     <header id="header" class="header tra-menu navbar-light">
+          <div class="header-wrapper">
+               <div class="wsmainfull menu clearfix">
+                    <div class="wsmainwp clearfix w-full">
+                         <div class="desktoplogo w-full"><a href="#hero-4" class="logo-white"><img
+                                        src="assets/images/admission/mmLogo.webp" width="100%"
+                                        style="aspect-ratio: 1240 / 87; height: auto;" alt="header-logo"
+                                        fetchpriority="high"></a>
+                         </div>
+                    </div>
+               </div> <!-- END NAVIGATION MENU -->
+          </div> <!-- End header-wrapper -->
+     </header> <!-- END HEADER -->
+
+     <!-- HERO-4
+			============================================= -->
+     <section id="hero-4" class="bg-scroll hero-section division" [style.backgroundImage]="heroBackgroundImage">
+          <div class="row d-flex align-items-center justify-content-end">
+
+
+          </div>
+     </section>
+     <!-- END HERO-4 -->
+
+               <!-- ENQUIRY PANEL (Button + Form Together) -->
+               <div id="enquiry-panel">
+
+                    <!-- Vertical Button -->
+                    <div id="enquiry-tab">
+                         ENQUIRE NOW
+                    </div>
+
+                    <!-- Form Box -->
+                    <div id="enquiry-box" [class.no-padding]="isAiIgnitePage">
+
+                         <!-- /ai-ignite uses the aspirant portal form; every other page uses the NPF widget -->
+                         <iframe *ngIf="isAiIgnitePage; else npfForm" class="aspirant-form" [src]="aspirantFormUrl"
+                              title="AI Ignite Admission Enquiry Form" loading="lazy"
+                              style="width:100%; height:450px; border:0; margin-bottom: 0;"></iframe>
+
+                         <ng-template #npfForm>
+                              <h4>ADMISSIONS OPEN FOR 2026-27</h4>
+                              <div class="npf_wgts" style="width:100%; height:450px; margin-bottom: 0;"
+                                   data-w="5dbe93800aa42ecb46add1f1fab19fe9">
+                              </div>
+                         </ng-template>
+
+                    </div>
+               </div>
+     <!-- AI IGNITE CONTENT (only on /ai-ignite)
+			============================================= -->
+     <ng-container *ngIf="isAiIgnitePage">
+
+          <!-- INTRO -->
+          <section class="aig-intro">
+               <div class="container text-center">
+                    <span class="aig-eyebrow">For Class 11 &amp; 12 Students</span>
+                    <h1 class="aig-title">AI Ignite: AI &amp; Emerging Technologies Awareness Program</h1>
+                    <p class="aig-tagline">Explore AI. Learn New Skills. Get Ready for the Future!</p>
+                    <p class="aig-sub">An Online Awareness and Training Initiative by Maharishi Markandeshwar (Deemed to
+                         be University), Mullana – Ambala (Haryana)</p>
+
+                    <div class="aig-badges">
+                         <span class="aig-badge" *ngFor="let h of aiHighlights">
+                              <i [class]="h.icon" aria-hidden="true"></i>{{ h.label }}
+                         </span>
+                    </div>
+
+                    <button type="button" class="aig-btn aig-btn-light" (click)="openEnquiryPanel()">REGISTER
+                         NOW</button>
+               </div>
+          </section>
+
+          <!-- ABOUT + WHAT YOU'LL LEARN -->
+          <section class="aig-section">
+               <div class="container">
+                    <div class="row g-5 align-items-start">
+                         <div class="col-lg-6">
+                              <h3 class="m-t0 wt-title h3-md clr-red">About AI Ignite</h3>
+                              <p class="aig-lead">Are you curious about Artificial Intelligence? Want to know how AI can
+                                   help you in your studies, projects and future career?</p>
+                              <p><strong>AI Ignite</strong> is a free online awareness and training program by MM(DU),
+                                   specially designed for Class 11 and 12 students across India.</p>
+                              <p>Through five interactive sessions, you will explore Artificial Intelligence, learn
+                                   about useful AI tools, discover emerging technologies and understand the exciting
+                                   career opportunities that lie ahead.</p>
+                              <p>Whether you are a Science, Commerce or Humanities student, this program will help you
+                                   understand how AI is changing the world and how you can use it in your everyday life.
+                              </p>
+                         </div>
+                         <div class="col-lg-6">
+                              <div class="aig-panel">
+                                   <h4 class="aig-panel-title">What Will You Learn?</h4>
+                                   <ul class="aig-learn-list">
+                                        <li *ngFor="let l of aiLearnings">
+                                             <span class="aig-learn-ico"><i [class]="l.icon"
+                                                       aria-hidden="true"></i></span>
+                                             <span>{{ l.text }}</span>
+                                        </li>
+                                   </ul>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- FIVE SESSIONS -->
+          <section class="aig-section aig-bg-gray">
+               <div class="container">
+                    <div class="text-center">
+                         <h3 class="m-t0 wt-title h3-md clr-red">Explore Our Five Sessions</h3>
+                         <p>Five interactive sessions, from AI basics to the technologies shaping tomorrow</p>
+                    </div>
+
+                    <div class="row g-4 justify-content-center aig-sessions">
+                         <div class="col-md-6 col-lg-4" *ngFor="let s of aiSessions; let i = index">
+                              <div class="aig-session-card">
+                                   <span class="aig-session-no">Session {{ i + 1 }}</span>
+                                   <h5 class="aig-session-title">{{ s.title }}</h5>
+                                   <p class="aig-session-sub">{{ s.subtitle }}</p>
+                                   <span class="specialization-card-line"></span>
+                                   <p class="aig-session-text">{{ s.text }}</p>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- PROGRAM DETAILS + CERTIFICATE -->
+          <section class="aig-section">
+               <div class="container">
+                    <div class="text-center">
+                         <h3 class="m-t0 wt-title h3-md clr-red">Program Details</h3>
+                    </div>
+
+                    <div class="aig-details">
+                         <div class="aig-detail" *ngFor="let d of aiProgramDetails">
+                              <i [class]="d.icon" aria-hidden="true"></i>
+                              <strong>{{ d.value }}</strong>
+                              <span>{{ d.label }}</span>
+                         </div>
+                    </div>
+
+                    <div class="aig-certificate">
+                         <div class="aig-certificate-ico"><i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                         </div>
+                         <div>
+                              <h4>Earn a Certificate from MM(DU)</h4>
+                              <p>Students who successfully attend all five sessions will receive a <strong>Certificate
+                                        of Participation in the AI Ignite Program</strong>, issued by Maharishi
+                                   Markandeshwar (Deemed to be University), Mullana-Ambala.</p>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- WHY JOIN + WHO CAN PARTICIPATE -->
+          <section class="aig-section aig-bg-gray">
+               <div class="container">
+                    <div class="row g-4">
+                         <div class="col-lg-7">
+                              <div class="aig-panel h-100">
+                                   <h4 class="aig-panel-title">Why Join AI Ignite?</h4>
+                                   <ul class="aig-check-list">
+                                        <li *ngFor="let w of aiWhyJoin"><i class="fa-solid fa-circle-check"
+                                                  aria-hidden="true"></i>{{ w }}</li>
+                                   </ul>
+                              </div>
+                         </div>
+                         <div class="col-lg-5">
+                              <div class="aig-panel aig-panel-red h-100">
+                                   <h4 class="aig-panel-title">Who Can Participate?</h4>
+                                   <p>Students currently studying in <strong>Class 11 or Class 12</strong> in any school
+                                        across India.</p>
+                                   <p>Students from all academic streams – <strong>Science, Commerce and
+                                             Humanities</strong> – are welcome.</p>
+                                   <div class="aig-streams">
+                                        <span><i class="fa-solid fa-flask" aria-hidden="true"></i>Science</span>
+                                        <span><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Commerce</span>
+                                        <span><i class="fa-solid fa-landmark" aria-hidden="true"></i>Humanities</span>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- <section class="aig-section">
+               <div class="container">
+                    <div class="text-center aig-narrow">
+                         <h3 class="m-t0 wt-title h3-md clr-red">About MM(DU)</h3>
+                         <p>Maharishi Markandeshwar (Deemed to be University), Mullana - Ambala, has a rich legacy of more than 30 years, is accredited with the highest Grade ‘A++’ by NAAC, and is recognised as a Category-I institution by the University Grants Commission of India. MM(DU) is ranked 85th among all universities in India (NIRF 2025), with its Pharmacy and Medical Colleges ranked 26th and 33rd in India, respectively.</p>
+                         <p>MM(DU) specialises in high-profile professional courses in the areas of Agriculture, Artificial Intelligence &amp; Machine Learning, Biotechnology, Business Management, Commerce, Computer Applications, Dentistry, Engineering &amp; Technology, Hotel Management, Law, Media &amp; Creative Arts, Medicine, Allied Healthcare, Pharmacy, Physiotherapy, Nursing, and Science.</p>
+                    </div>
+               </div>
+          </section>
+
+          <section class="aig-cta">
+               <div class="container text-center">
+                    <h2>Ready to Explore the World of AI?</h2>
+                    <p>Don't miss this opportunity to learn, explore and prepare for the future.</p>
+                    <p class="aig-cta-strong">Register for AI Ignite Today – It's FREE!</p>
+                    <button type="button" class="aig-btn aig-btn-light" (click)="openEnquiryPanel()">REGISTER NOW</button>
+                    <p class="aig-note">Limited to the registration and participation arrangements announced by MM(DU).</p>
+               </div>
+          </section> -->
+
+     </ng-container>
+     <!-- END AI IGNITE CONTENT -->
+
+     <div class="aig-section-heading text-center">
+          <h3 class="m-t0 wt-title h3-md clr-red">About MM(DU), Mullana - Ambala</h3>
+     </div>
+
+     <!-- CONTENT-7
+			============================================= -->
+     <section id="content-7" class="bg-light-red content-section division">
+          <h3 class="m-t0 wt-title h3-md clr-red text-center mb-4 pb-3" style="padding-top: 50px !important;">About MM(DU), Mullana - Ambala</h3>
+          <img class="img-responsive img-fluid" style="width: 100%;" src="assets/images/admission/rankings.webp"
+               width="1920" height="700" loading="lazy" decoding="async" alt="MM(DU) Rankings" />
+     </section>
+     <!-- END CONTENT-7 -->
+
+     <!-- SPECIALIZATION SECTION START -->
+     <div class="specialization-section" *ngIf="specializationItems.length">
+          <div class="container">
+               <div class="text-center">
+                    <h3 class="m-t0 wt-title h3-md clr-red">{{ specializationTitle }}</h3>
+                    <!-- <h5 class="m-t0 wt-title h5-md clr-black">Specializations Available</h5> -->
+                    <p>Specializations Available</p>
+               </div>
+
+               <div class="specialization-grid row justify-content-center g-4">
+                    <div class="col-sm-6 col-lg-4" *ngFor="let spec of specializationItems; let i = index">
+                         <div class="specialization-card">
+                              <div class="specialization-card-media">
+                                   <img [src]="spec.image" [alt]="spec.title" loading="lazy">
+                                   <span class="specialization-card-index" *ngIf="specializationItems.length >= 3">{{ i
+                                        + 1 }}</span>
+                              </div>
+                              <div class="specialization-card-body">
+                                   <h6 class="specialization-card-title">{{ spec.title }}</h6>
+                                   <span class="specialization-card-line"></span>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </div>
+     <!-- SPECIALIZATION SECTION END -->
+
+     <!-- CONTENT-7
+			============================================= -->
+     <section id="content-7" class="bg-light-red content-section division">
+          <img class="img-responsive img-fluid" style="width: 100%;" src="assets/images/admission/PackageStrip.webp"
+               width="1600" height="742" loading="lazy" decoding="async" alt="Admission Package" />
+     </section>
+     <!-- END CONTENT-7 -->
+     <!-- WELCOME SECTION START -->
+     <div class="section-full p-t60 p-b60 bg-gray overflow-hide home-2-about-outer">
+          <div class="container">
+               <div class="text-center">
+                    <h3 class="m-t0 wt-title h3-md clr-red">CAREER SUPPORT & CENTRAL PLACEMENT CELL</h3>
+                    <p>With the mission of “Career choice for every MM Group student”, an exclusive division for career
+                         development, trainings and placements had been brought into existence in the year 1995. Today,
+                         this division is called the Central Placement
+                         Cell (CPC) which works in close coordination with different constituent institutes & group
+                         campuses. The CPC operates in a hub-spoke model</p>
+               </div>
+               <!-- SERVICES-3 WRAPPER -->
+               <div class="sbox-3-wrapper">
+                    <div class="row">
+
+
+                         <!-- SERVICE BOX #1 -->
+                         <div class="col-sm-6 col-lg-4">
+                              <div class="sbox-3 " data-wow-delay="0.4s">
+                                   <!-- Icon -->
+                                   <div class="sbox-3-ico">
+                                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                                   </div>
+
+                                   <!-- Text -->
+                                   <div class="sbox-3-txt">
+                                        <h6 class="h6-md">93%</h6>
+                                        <p class="grey-color">Overall Placements</p>
+                                   </div>
+                              </div>
+                         </div>
+
+
+                         <!-- SERVICE BOX #2 -->
+                         <div class="col-sm-6 col-lg-4">
+                              <div class="sbox-3 " data-wow-delay="0.6s">
+
+                                   <!-- Icon -->
+                                   <div class="sbox-3-ico">
+                                        <i class="fa-solid fa-money-bill" aria-hidden="true"></i>
+                                   </div>
+
+                                   <!-- Text -->
+                                   <div class="sbox-3-txt">
+                                        <h6 class="h6-md">46 LPA</h6>
+                                        <p class="grey-color">Highest Salary Package</p>
+                                   </div>
+
+                              </div>
+                         </div>
+
+
+                         <!-- SERVICE BOX #3 -->
+                         <div class="col-sm-6 col-lg-4">
+                              <div class="sbox-3 " data-wow-delay="0.8s">
+
+                                   <!-- Icon -->
+                                   <div class="sbox-3-ico">
+                                        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                                   </div>
+
+                                   <!-- Text -->
+                                   <div class="sbox-3-txt">
+                                        <h6 class="h6-md">1500+</h6>
+                                        <p class="grey-color">Annual Placements</p>
+                                   </div>
+
+                              </div>
+                         </div>
+
+
+                         <!-- SERVICE BOX #4 -->
+                         <div class="col-sm-6 col-lg-4">
+                              <div class="sbox-3 " data-wow-delay="1s">
+
+                                   <!-- Icon -->
+                                   <div class="sbox-3-ico">
+                                        <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                   </div>
+
+                                   <!-- Text -->
+                                   <div class="sbox-3-txt">
+                                        <h6 class="h6-md">650+</h6>
+                                        <p class="grey-color">Prime Recruiters</p>
+                                   </div>
+
+                              </div>
+                         </div>
+
+
+                         <!-- SERVICE BOX #5 -->
+                         <div class="col-sm-6 col-lg-4">
+                              <div class="sbox-3 " data-wow-delay="1.2s">
+
+                                   <!-- Icon -->
+                                   <div class="sbox-3-ico">
+                                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                                   </div>
+
+                                   <!-- Text -->
+                                   <div class="sbox-3-txt">
+                                        <h6 class="h6-md">MANY FORTUNE 500</h6>
+                                        <p class="grey-color">Companies Visit us For Placements</p>
+                                   </div>
+
+                              </div>
+                         </div>
+
+
+                         <!-- SERVICE BOX #6 -->
+                         <div class="col-sm-6 col-lg-4">
+                              <div class="sbox-3 " data-wow-delay="1.4s">
+
+                                   <!-- Icon -->
+                                   <div class="sbox-3-ico">
+                                        <i class="fa-solid fa-thumbs-up" aria-hidden="true"></i>
+                                   </div>
+
+                                   <!-- Text -->
+                                   <div class="sbox-3-txt">
+                                        <h6 class="h6-md">55000+</h6>
+                                        <p class="grey-color">Success Stories</p>
+                                   </div>
+
+                              </div>
+                         </div>
+
+
+                    </div>
+                    <!-- End row -->
+               </div>
+               <!-- END SERVICES-3 WRAPPER -->
+          </div>
+          <div class="container">
+               <div class="section-content">
+                    <div class="row">
+
+                         <div class="col-xl-12 col-lg-12 col-md-12">
+                              <div class="home-2-about-slider-outer">
+                                   <div class="owl-carousel home-2-about owl-btn-vertical-center"
+                                        *ngIf="placementCarouselItems.length">
+                                        <div class="item" *ngFor="let career of placementCarouselItems">
+                                             <div class="home-2-about-slider hbox-1">
+                                                  <div class="wt-media img-reflection">
+                                                       <img [src]="career.image"
+                                                            [alt]="career.title || 'Placement highlight'" loading="lazy"
+                                                            decoding="async">
+                                                  </div>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+
+                    </div>
+               </div>
+          </div>
+     </div>
+     <!-- WELCOME  SECTION END -->
+
+     <!-- CONTENT-7
+			============================================= -->
+     <section id="content-7" class="content-7 bg-light-red content-section division">
+          <img class="img-responsive img-fluid" style="width: 100%;" src="assets/images/admission/wall-of-fame.webp"
+               width="1920" height="1152" loading="lazy" decoding="async" alt="Wall of Fame" />
+     </section>
+     <!-- END CONTENT-7 -->
+
+     <!-- OUR PROJECTS SECTION START -->
+     <div class="section-full  p-t80 p-b80 bg-secondry">
+          <div class="container">
+               <div class="section-head clearfix">
+                    <div class="text-white text-center">
+                         <h2 class="m-b5">WHAT OUR STUDENT'S SPEAK</h2>
+                    </div>
+               </div>
+          </div>
+
+          <div class="section-content">
+
+               <div class="container">
+                    <div class="projects-slider-two">
+                         <div class="owl-carousel video-carousel-two owl-btn-vertical-center">
+
+                              <!-- Click-to-load YouTube facade: avoids loading the YouTube embed JS for all videos up front -->
+                              <div class="item brdr" *ngFor="let v of videos">
+                                   <div class="mm-video-facade" *ngIf="activeVideoId !== v.id" (click)="playVideo(v.id)"
+                                        role="button" tabindex="0" [attr.aria-label]="'Play video: ' + v.title"
+                                        (keyup.enter)="playVideo(v.id)">
+                                        <img [src]="videoThumbnail(v.id)" [alt]="v.title" loading="lazy"
+                                             decoding="async">
+                                        <span class="mm-video-play-btn">
+                                             <i class="fa-solid fa-play"></i>
+                                        </span>
+                                   </div>
+                                   <iframe *ngIf="activeVideoId === v.id" class="mm-video" [src]="getEmbedUrl(v.id)"
+                                        [title]="v.title" frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </div>
+
+     </div>
+     <!-- OUR PROJECTS SECTION END -->
+
+     <!-- CONTENT-7
+			============================================= -->
+     <section id="content-7" class="bg-light-red content-section division">
+
+          <img class="img-responsive img-fluid" style="width: 100%;" src="assets/images/admission/prime-recruiters.webp"
+               width="1481" height="663" loading="lazy" decoding="async" alt="Prime Recruiters" />
+
+     </section>
+     <!-- END CONTENT-7 -->
+
+     <!-- FOOTER START -->
+     <footer class="site-footer footer-large  footer-light">
+          <!-- FOOTER BLOCKES START -->
+          <div class="footer-top">
+               <div class="overlay-main"></div>
+               <div class="container">
+                    <div class="row">
+
+                         <div class="col-xl-6 offset-xl-3 
+                col-lg-6 offset-lg-3 
+                col-md-8 offset-md-2 
+                col-sm-10 offset-sm-1">
+
+                              <div class="widget widget_about text-center">
+                                   <img class="img-responsive img-fluid" style="width: 90%;"
+                                        src="assets/images/admission/logo-white.png" width="1825" height="422"
+                                        loading="lazy" decoding="async" alt="MM(DU) Logo" />
+
+
+                                   <div class="social-icons text mt-20">
+                                        <a href="https://www.facebook.com/MMDUMullana" target="_blank"
+                                             aria-label="Facebook">
+                                             <i class="fa-brands fa-facebook"></i>
+                                        </a>
+                                        <a href="https://www.instagram.com/mmdumullana/" target="_blank"
+                                             aria-label="Instagram">
+                                             <i class="fa-brands fa-instagram"></i>
+                                        </a>
+                                        <a href="https://x.com/MMDUmullana" target="_blank" aria-label="Twitter">
+                                             <i class="fa-brands fa-youtube"></i>
+                                        </a>
+                                        <a href="https://www.linkedin.com/school/maharishi-markandeshwar-university-mullana/"
+                                             target="_blank" aria-label="LinkedIn">
+                                             <i class="fa-brands fa-linkedin-in"></i>
+                                        </a>
+                                        <a href="https://api.whatsapp.com/send?phone=8059930001" target="_blank"
+                                             aria-label="LinkedIn">
+                                             <i class="fa-brands fa-whatsapp"></i>
+                                        </a>
+                                   </div>
+                              </div>
+
+                         </div>
+
+                    </div>
+
+
+               </div>
+          </div>
+          <!-- FOOTER COPYRIGHT -->
+          <div class="footer-bottom">
+               <div class="container">
+                    <div class="footer-logo-bar">
+                         <span class="copyrights-text text-center text-white">© MM(DU). All Rights Reserved Designed by
+                              IT CELL MM(DU)</span>
+                    </div>
+               </div>
+          </div>
+     </footer>
+     <!-- FOOTER END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<!-- END PAGE CONTENT -->

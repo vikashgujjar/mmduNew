@@ -38,7 +38,7 @@
           @for (discription of this.eventDiscription; track discription) {
             <div class="eventDetails">
               @if (discription.type == 'paragraph') {
-                <p class="text-justify">{{discription.discription}}</p>
+                <p class="text-justify" [innerHTML]="discription.discription"></p>
               }
               @if (discription.type == 'list') {
                 <ul class="mt-3">
@@ -50,8 +50,7 @@
                 </ul>
               }
               @if (discription.type == 'link') {
-                <a href="{{discription.discription}}" target="_blank" class="mt-3">
-                {{discription.title}}</a>
+                <a href="{{discription.discription}}" target="_blank" class="mt-3" [innerHTML]="discription.title"></a>
               }
               @if (discription.type == 'PDF') {
                 <a href="{{discription.discription}}" target="_blank"

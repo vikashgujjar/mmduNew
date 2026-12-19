@@ -1,8 +1,9 @@
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
-import { finalize, tap } from 'rxjs/operators';
+import { finalize, retry, tap } from 'rxjs/operators';
 import { LoaderService } from './loader.service';
 @Injectable({ providedIn: 'root' })
 export class ServiceHeaderService {
@@ -26,7 +27,11 @@ export class ServiceHeaderService {
       'x-api-key': '1971c179-68gh-lm42-2gh5-15d25cf8'
     };
     this.loaderService.show();
+    // On the server (SSR / prerender) a dropped request would publish an empty page,
+    // so retry transient failures before giving up.
+    const retries = isPlatformServer(this.platformId) ? 3 : 0;
     return this.http.post(environment.APIurl, body).pipe(
+      retry({ count: retries, delay: 1500 }),
       tap((data: any) => this.normalizeUrls(data)),
       finalize(() => this.loaderService.hide())
     );

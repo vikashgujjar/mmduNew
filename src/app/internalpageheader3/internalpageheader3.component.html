@@ -51,13 +51,16 @@
                                     } @else {
                                     <a href="{{CL3.component_level3_link}}">{{CL3.component_level3_title}}</a>
                                     }
-                                    <div style="list-style:none;margin-left:-10px;">
+                                    <!-- Must be a <ul>: an <li> directly inside the parent <li> is invalid HTML, and the
+                                         browser's parser then re-nests the server-rendered menu outside <nav> (raw list
+                                         flash on first load until Angular re-renders). -->
+                                    <ul class="mega-l4-list">
                                       @for (CL4 of CL3.component_level4; track CL4) {
                                       <li>
                                         <a href="{{CL4.component_level4_link}}">{{CL4.component_level4_title}}</a>
                                       </li>
                                       }
-                                    </div>
+                                    </ul>
                                   </li>
                                   }
                                 }

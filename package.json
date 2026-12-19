@@ -54,6 +54,8 @@
     "jquery-tabs": "^0.5.3",
     "jquery-ui": "^1.13.1",
     "jquery.easing": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
     "linearicons": "^1.0.2",
     "magic-snowflakes": "^7.0.2",
     "material-design-iconic-font": "^2.2.0",

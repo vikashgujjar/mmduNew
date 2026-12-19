@@ -11,7 +11,9 @@ const { series, parallel } = require("gulp");
 gulp.task("css", () => {
     return gulp
         .src(["dist/mmdu/browser/*.css", "dist/mmdu/browser/assets/css/*.css"])
-        .pipe(purify(["dist/mmdu/browser/*.js", "dist/mmdu/browser/index.html"], {
+        // Scan every prerendered page, not just the home page, so classes used
+        // only on inner pages (or in CMS HTML rendered into them) are kept.
+        .pipe(purify(["dist/mmdu/browser/*.js", "dist/mmdu/browser/**/*.html"], {
             info: true,
             minify: true,
             rejected: true,
@@ -78,15 +80,68 @@ gulp.task("copy-op-css", () => {
 const fs = require('fs');
 const path = require('path');
 
-// #6 | Update index.html paths
-gulp.task("update-index", (done) => {
-    const indexPath = path.join(__dirname, "dist/mmdu/browser/index.html");
-    if (fs.existsSync(indexPath)) {
-        let content = fs.readFileSync(indexPath, "utf8");
-        content = content.replace(/src="(?!(http|https|\/\/))([^"]+\.js)"/g, 'src="js/$2"');
-        content = content.replace(/href="(?!(http|https|\/\/))([^"]+\.css)"/g, 'href="css/$2"');
-        fs.writeFileSync(indexPath, content);
+// #6 | Point every HTML file at the moved JS/CSS
+// Covers the root index.html, index.csr.html, all prerendered route pages
+// (dist/mmdu/browser/<route>/index.html) and the SSR template in dist/mmdu/server.
+// Only bare filenames that were actually moved into js/ or css/ are rewritten,
+// in both src= and href= (script tags, stylesheets, preload/modulepreload links),
+// so paths such as assets/fonts/stylesheet.css are left alone.
+const BROWSER_DIR = path.join(__dirname, "dist/mmdu/browser");
+const SERVER_DIR = path.join(__dirname, "dist/mmdu/server");
+
+function listFiles(dir) {
+    return fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+}
+
+function htmlFiles(dir, recursive) {
+    const out = [];
+    for (const entry of listFiles(dir)) {
+        const full = path.join(dir, entry);
+        const stat = fs.statSync(full);
+        if (stat.isDirectory()) {
+            if (recursive && entry !== "assets" && entry !== "js" && entry !== "css") out.push(...htmlFiles(full, true));
+        } else if (entry.endsWith(".html")) {
+            out.push(full);
+        }
     }
+    return out;
+}
+
+gulp.task("update-index", (done) => {
+    const movedJs = new Set(listFiles(path.join(BROWSER_DIR, "js")));
+    const movedCss = new Set(listFiles(path.join(BROWSER_DIR, "css")));
+    const ref = /\b(src|href)=(["'])(\/?)([^"'\/?#]+\.(?:js|css))\2/g;
+
+    const files = [...htmlFiles(BROWSER_DIR, true), ...htmlFiles(SERVER_DIR, false)];
+    let changed = 0;
+    for (const file of files) {
+        const before = fs.readFileSync(file, "utf8");
+        const after = before.replace(ref, (m, attr, q, slash, name) => {
+            if (name.endsWith(".js") && movedJs.has(name)) return `${attr}=${q}${slash}js/${name}${q}`;
+            if (name.endsWith(".css") && movedCss.has(name)) return `${attr}=${q}${slash}css/${name}${q}`;
+            return m;
+        });
+        if (after !== before) {
+            fs.writeFileSync(file, after);
+            changed++;
+        }
+    }
+    console.log(`[update-index] rewrote asset paths in ${changed} of ${files.length} HTML files`);
+    done();
+});
+
+// #6b | Rebuild ngsw.json so the service worker's file list and hashes match
+// the moved JS and the purified CSS (otherwise the SW fails to install).
+gulp.task("ngsw", (done) => {
+    if (!fs.existsSync(path.join(BROWSER_DIR, "ngsw.json"))) return done();
+    const { execFileSync } = require("child_process");
+    execFileSync(process.execPath, [
+        // Not listed in the package's "exports", so require.resolve() can't reach it.
+        path.join(__dirname, "node_modules/@angular/service-worker/ngsw-config.js"),
+        "dist/mmdu/browser",
+        "ngsw-config.json",
+        "/"
+    ], { cwd: __dirname, stdio: "inherit" });
     done();
 });
 
@@ -103,5 +158,6 @@ exports.default = series(
     parallel("clear-root-js", "clear-ng-css"),
     "copy-op-css",
     "update-index",
+    "ngsw",
     "clear-temp"
 );

@@ -31,7 +31,13 @@ if (typeof window === 'undefined') {
   globalAny.getComputedStyle = () => ({
     getPropertyValue: () => ''
   });
-  globalAny.navigator = { userAgent: 'Node.js' };
+  // Node 21+ defines a global `navigator` as a getter-only accessor,
+  // so direct assignment throws. Redefine the property instead.
+  Object.defineProperty(globalAny, 'navigator', {
+    value: { userAgent: 'Node.js' },
+    writable: true,
+    configurable: true,
+  });
   globalAny.Node = class {};
 
   // Global jQuery Shim for SSR

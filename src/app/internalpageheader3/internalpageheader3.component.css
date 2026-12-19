@@ -820,6 +820,28 @@
   opacity: 1;
 }
 
+/* L4 list: a <ul> only so the HTML is valid. The global theme treats every
+   `.main-menu__list li ul` as a hidden absolute flyout, so undo that here
+   and keep it laid out exactly like the plain block it replaced. */
+.mega-l3-col .L3 ul.mega-l4-list {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  min-width: 0;
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+  z-index: auto;
+  background-color: transparent;
+  box-shadow: none;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 -10px;
+}
+
 /* ---- Image Column ---- */
 .mega-img-col .menuWrapper {
   height: 100%;

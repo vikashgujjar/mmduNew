@@ -3,13 +3,13 @@ import { RouterModule, Routes } from '@angular/router';
 import { PageDataResolver } from './service/page-data.resolver';
 
 const routes: Routes = [
-  { 
-    path: '', 
+  {
+    path: '',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
     resolve: { pageData: PageDataResolver }
   },
-  { 
-    path: ":page", 
+  {
+    path: ":page",
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
     resolve: { pageData: PageDataResolver }
   },

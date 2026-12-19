@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, ChangeDetectionStrategy, ChangeDetectorRef, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, ChangeDetectionStrategy, ChangeDetectorRef, Inject, PLATFORM_ID, ExperimentalPendingTasks } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ServiceHeaderService } from 'src/app/service/service-header.service';
 import { ActivatedRoute } from '@angular/router';
@@ -6,6 +6,7 @@ import { Title, Meta } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { LoadingComponent } from 'src/app/loading/loading.component';
+import { SeoService } from 'src/app/service/seo.service';
 
 @Component({
   selector: 'app-home',
@@ -163,6 +164,8 @@ export class HomeComponent implements OnInit {
     "placeMentHighlights": () => import('src/app/homecomponent/placement-highlights/placement-highlights.component').then(m => m.PlacementHighlightsComponent),
     "WelcomeModal": () => import('src/app/welcome-modal/welcome-modal.component').then(m => m.WelcomeModalComponent),
     "AppEnquiryPanelComponent": () => import('src/app/app-enquiry-panel/app-enquiry-panel.component').then(m => m.AppEnquiryPanelComponent),
+    "AdmissionModule": () => import('src/app/dmission-module/dmission-module.component').then(m => m.DmissionModuleComponent),
+    "ExamDateSheetRow": () => import('src/app/datesheet/datesheet.component').then(m => m.DatesheetComponent),
   };
 
   constructor(
@@ -172,6 +175,8 @@ export class HomeComponent implements OnInit {
     private titleService: Title,
     public meta: Meta,
     private cdr: ChangeDetectorRef,
+    private seo: SeoService,
+    private pendingTasks: ExperimentalPendingTasks,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
@@ -223,11 +228,27 @@ export class HomeComponent implements OnInit {
     if (newDataStr !== currentDataStr) {
       console.log('Data updated, publishing components');
       this.pageData = newData;
+      this.updateCanonical();
       this.pagepublish().catch(err => console.error('Update pagepublish error', err));
       this.cdr.markForCheck();
     }
   }
 
+
+  /**
+   * Self-referencing canonical for every page, built from the route params.
+   * A CanonicalComponent in the page data overrides it once created.
+   * 404 pages get no canonical.
+   */
+  private updateCanonical() {
+    const is404 = this.pageData.some(vl => (vl?.component_type || '').toString().trim() === 'Page404Component');
+    if (is404) {
+      this.seo.removeCanonical();
+      return;
+    }
+    const p = this.param.snapshot.paramMap;
+    this.seo.setCanonical(this.seo.canonicalFor([p.get('page'), p.get('v1'), p.get('v2'), p.get('v3')]));
+  }
 
   private publishVersion = 0;
 
@@ -241,21 +262,28 @@ export class HomeComponent implements OnInit {
 
     if (!isPlatformBrowser(this.platformId)) {
       // Server-side: render each component synchronously.
+      // The pending task keeps SSR/prerender from serializing the page until
+      // every lazy import() has resolved — zone.js does not track them.
       // Wrap in try/catch — Angular may destroy the injector (NG0205) before
       // all async imports resolve; stop gracefully instead of crashing.
-      for (const vl of this.pageData) {
-        const key = (vl.component_type || '').toString().trim();
-        const loader = key ? this.comp[key] : null;
-        if (loader) {
-          try {
-            const compClass = await loader();
-            const compRef: any = this.placeholder.createComponent(compClass);
-            if (compRef?.instance) compRef.instance.componentData = vl;
-          } catch (e: any) {
-            // NG0205: injector destroyed mid-render — stop cleanly
-            if (e?.code === 205) return;
+      const removeTask = this.pendingTasks.add();
+      try {
+        for (const vl of this.pageData) {
+          const key = (vl.component_type || '').toString().trim();
+          const loader = key ? this.comp[key] : null;
+          if (loader) {
+            try {
+              const compClass = await loader();
+              const compRef: any = this.placeholder.createComponent(compClass);
+              if (compRef?.instance) compRef.instance.componentData = vl;
+            } catch (e: any) {
+              // NG0205: injector destroyed mid-render — stop cleanly
+              if (e?.code === 205) return;
+            }
           }
         }
+      } finally {
+        removeTask();
       }
       return;
     }
